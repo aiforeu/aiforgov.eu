@@ -34,20 +34,31 @@
   text-decoration: none;
 }
 .traffic-research-partners a:hover { opacity: .78; }
+.traffic-research-partners a:focus-visible {
+  outline: 2px solid var(--traffic-action);
+  outline-offset: 4px;
+}
 .traffic-research-aiforeu {
   gap: 13px;
-  font: 600 28px/1.2 var(--body);
+  font: 600 33px/1.2 var(--body);
   letter-spacing: -.025em;
 }
 .traffic-research-aiforeu img {
-  width: 38px;
+  width: 44px;
   height: auto;
 }
-.traffic-research-iotec img {
+.traffic-research-partner-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px clamp(20px, 2.4vw, 36px);
+}
+.traffic-research-partner-row img {
   display: block;
-  width: 162px;
   height: auto;
 }
+.traffic-research-iotec img { width: 124px; }
+.traffic-research-transformit img { width: 135px; }
 .page-traffic .traffic-research-partners p {
   border-top: 1px solid var(--traffic-line);
   padding-top: 24px;
@@ -55,18 +66,27 @@
   line-height: 1.6;
   color: var(--traffic-copy);
 }
+.traffic-research-funding-note { width: min(100%, 440px); }
+.traffic-research-partners .traffic-research-press {
+  min-height: 32px;
+  margin-top: 5px;
+  gap: 4px;
+  color: var(--traffic-copy);
+  font: 500 13px/1.5 var(--body);
+}
+.traffic-research-press span:first-child {
+  text-decoration: underline;
+  text-decoration-color: var(--traffic-line);
+  text-underline-offset: .2em;
+}
+.traffic-research-press:is(:hover, :focus-visible) span:first-child { text-decoration-color: currentColor; }
 @media (max-width: 760px) {
   .traffic-research-layout { grid-template-columns: minmax(0, 1fr); }
-  .traffic-research-partners {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 24px 32px;
-  }
-  .traffic-research-aiforeu { font-size: 23px; }
-  .traffic-research-aiforeu img { width: 31px; }
-  .traffic-research-iotec img { width: 125px; }
-  .traffic-research-partners p { flex-basis: 100%; }
+  .traffic-research-partners { gap: 24px; }
+  .traffic-research-aiforeu { font-size: 27px; }
+  .traffic-research-aiforeu img { width: 37px; }
+  .traffic-research-iotec img { width: 104px; }
+  .traffic-research-transformit img { width: 116px; }
   .page-traffic .traffic-research-copy p { font-size: 16px; }
 }
 
