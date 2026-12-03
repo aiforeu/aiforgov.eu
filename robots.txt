@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /statistik/
 
 Sitemap: https://aiforgov.eu/sitemap.xml
