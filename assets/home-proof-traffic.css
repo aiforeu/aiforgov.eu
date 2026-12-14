@@ -142,7 +142,7 @@
   font: 550 clamp(44px, 4.1vw, 70px)/1.02 var(--cine-sans);
   letter-spacing: -.05em;
 }
-.home-traffic .traffic-copy > p:not(.chapter-name) { margin: 20px 0 0; max-width: 44ch; color: #e1e1e0; }
+.home-traffic .traffic-copy > p:not(.chapter-name) { margin: 20px 0 0; max-width: 44ch; color: #e1e1e0; text-wrap: pretty; }
 .home-traffic .traffic-copy .cine-link { color: white; text-decoration: underline; text-underline-offset: .25em; }
 .home-traffic-credit {
   margin-block: 0;
