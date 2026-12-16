@@ -1,0 +1,41 @@
+/* Press release AI4EU-Traffic: kicker, partner and co-funding logos, launch film. */
+.presse-kicker { margin: 0; color: var(--muted); font: 600 12px/1.4 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.presse-artikel .blog-kopf h1 { margin-top: 12px; }
+.presse-logos {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px 40px;
+  max-width: 520px;
+  margin: 40px 0 0;
+  padding: 28px 30px 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+.presse-logos a { display: inline-flex; align-items: center; min-height: 44px; color: #111; text-decoration: none; }
+.presse-logos a:hover { opacity: .78; }
+.presse-logo-aiforeu { gap: 11px; font: 600 27px/1.2 var(--body); letter-spacing: -.025em; }
+.presse-logo-aiforeu img { width: 37px; height: auto; }
+.presse-logos img { display: block; height: auto; }
+.presse-logo-transformit img { width: 150px; }
+.presse-logos-rule { grid-column: 1 / -1; border-top: 1px solid var(--line); }
+.presse-logo-eu { width: 170px; }
+.presse-logo-nds { width: 140px; }
+.presse-logos p { grid-column: 1 / -1; margin: 0; color: var(--muted); font: italic 400 12px/1.5 var(--body); }
+.presse-film { margin: 40px 0 0; }
+.presse-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; }
+.presse-film figcaption { margin-top: 12px; color: var(--muted); font: 500 13px/1.5 var(--body); }
+.presse-ueber { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.65; color: var(--muted); }
+.presse-ueber > * + * { margin-top: 18px; }
+.presse-ueber strong { color: var(--ink); }
+@media (max-width: 600px) {
+  .presse-logos { padding: 22px 20px 20px; column-gap: 24px; }
+  .presse-logo-aiforeu { font-size: 23px; }
+  .presse-logo-aiforeu img { width: 32px; }
+  .presse-logo-transformit img { width: 124px; }
+  .presse-logo-eu { width: 140px; }
+  .presse-logo-nds { width: 116px; }
+}
+@media (max-width: 380px) { .presse-logos { grid-template-columns: auto; } }
