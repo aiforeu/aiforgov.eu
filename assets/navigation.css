@@ -155,3 +155,11 @@ html.global-menu-open { overflow: hidden; overscroll-behavior: none; }
     min-height: 44px;
   }
 }
+
+/* Partner logos in the footer, side by side. */
+[data-company-footer] .footer-funding .footer-partners { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 17px; padding-top: 18px; border-top: 1px solid #444; }
+[data-company-footer] .footer-partners .footer-partner { display: block; width: auto; margin: 0; padding: 0; border: 0; }
+[data-company-footer] .footer-partners .footer-partner img { display: block; width: auto; height: 34px; max-width: none; }
+[data-company-footer] .footer-partners .footer-partner-iotec img { height: 38px; }
+[data-company-footer] .footer-partners .footer-partner-tc img { height: 32px; }
+.page-traffic .site-footer .footer-partners { border-color: #50616d; }

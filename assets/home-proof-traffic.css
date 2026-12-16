@@ -193,3 +193,8 @@
   .home-quote figcaption a { font-size: 16px; }
   .home-quote figcaption div > span { font-size: 14px; }
 }
+
+/* The VerkehrsAI chapter's main action is a button, the map link stays a link. */
+.home-traffic .ive-net-links { align-items: center; row-gap: 14px; margin-top: 24px; }
+.home-traffic .traffic-copy .cine-button { color: #141414; background: #fff; text-decoration: none; }
+.home-traffic .traffic-copy .cine-button:hover { background: #dcdcdc; }

@@ -151,7 +151,7 @@
 
 /* Launch film of AI4EU-Traffic, under the project text. */
 .traffic-research-layout:has(.traffic-launchfilm) { align-items: start; }
-.traffic-launchfilm { margin: 36px 0 0; }
+.traffic-research-copy .traffic-launchfilm { margin: 40px 0 0; }
 .traffic-launchfilm video {
   display: block;
   width: 100%;
@@ -165,3 +165,15 @@
   color: var(--traffic-copy);
   font: 500 13px/1.5 var(--body);
 }
+
+/* Partners of AIFOREU that are not partners of the research project. */
+.traffic-more-partners { margin-top: 18px; }
+.page-traffic .traffic-more-partners p {
+  margin: 0 0 8px;
+  color: var(--traffic-copy);
+  font: 500 13px/1.5 var(--body);
+}
+.traffic-more-partners div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 30px; }
+.traffic-more-partners img { display: block; width: auto; }
+.traffic-more-partners a[href*="iotec"] img { height: 44px; }
+.traffic-more-partners a[href*="traffic-consult"] img { height: 32px; }
