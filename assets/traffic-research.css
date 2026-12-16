@@ -148,3 +148,20 @@
 }
 .traffic-quote-author:hover .traffic-quote-source { color: var(--traffic-action-hover); }
 .traffic-followup + .traffic-contact-section { padding-top: var(--section-space); }
+
+/* Launch film of AI4EU-Traffic, under the project text. */
+.traffic-research-layout:has(.traffic-launchfilm) { align-items: start; }
+.traffic-launchfilm { margin: 36px 0 0; }
+.traffic-launchfilm video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  background: #000;
+}
+.page-traffic .traffic-launchfilm figcaption {
+  margin-top: 12px;
+  color: var(--traffic-copy);
+  font: 500 13px/1.5 var(--body);
+}
