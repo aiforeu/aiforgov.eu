@@ -21,9 +21,8 @@
 .presse-logos img { display: block; height: auto; }
 .presse-logo-transformit img { width: 150px; }
 .presse-logos-rule { grid-column: 1 / -1; border-top: 1px solid var(--line); }
-.presse-logo-eu { width: 170px; }
-.presse-logo-nds { width: 140px; }
-.presse-logos p { grid-column: 1 / -1; margin: 0; color: var(--muted); font: italic 400 12px/1.5 var(--body); }
+.presse-logos .presse-logo-funding { grid-column: 1 / -1; width: 100%; contain: inline-size; }
+.presse-logos p { grid-column: 1 / -1; contain: inline-size; margin: 0; color: var(--muted); font: italic 400 12px/1.5 var(--body); }
 .presse-film { margin: 40px 0 0; }
 .presse-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; }
 .presse-film figcaption { margin-top: 12px; color: var(--muted); font: 500 13px/1.5 var(--body); }
@@ -35,7 +34,5 @@
   .presse-logo-aiforeu { font-size: 23px; }
   .presse-logo-aiforeu img { width: 32px; }
   .presse-logo-transformit img { width: 124px; }
-  .presse-logo-eu { width: 140px; }
-  .presse-logo-nds { width: 116px; }
 }
-@media (max-width: 380px) { .presse-logos { grid-template-columns: auto; } }
+@media (max-width: 380px) { .presse-logos { grid-template-columns: minmax(0, 1fr); } }

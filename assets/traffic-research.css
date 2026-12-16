@@ -32,7 +32,7 @@
 .traffic-research-card {
   display: grid;
   grid-template-columns: auto auto;
-  justify-content: start;
+  justify-content: space-between;
   align-items: center;
   gap: 22px clamp(28px, 3.4vw, 48px);
   width: min(100%, 460px);
@@ -68,10 +68,10 @@
   grid-column: 1 / -1;
   border-top: 1px solid var(--traffic-line);
 }
-.traffic-research-eu { width: 170px; }
-.traffic-research-nds { width: 140px; }
+.traffic-research-card .traffic-research-funding { grid-column: 1 / -1; width: 100%; contain: inline-size; }
 .page-traffic .traffic-research-card .traffic-research-funding-text {
   grid-column: 1 / -1;
+  contain: inline-size;
   margin: 0;
   color: var(--traffic-copy);
   font: italic 400 12px/1.5 var(--body);
@@ -94,13 +94,11 @@
   .traffic-research-aiforeu { font-size: 23px; }
   .traffic-research-aiforeu img { width: 32px; }
   .traffic-research-transformit img { width: 124px; }
-  .traffic-research-eu { width: 140px; }
-  .traffic-research-nds { width: 116px; }
   .page-traffic .traffic-research-copy p { font-size: 16px; }
 }
 
 @media (max-width: 380px) {
-  .traffic-research-card { grid-template-columns: auto; }
+  .traffic-research-card { grid-template-columns: minmax(0, 1fr); }
 }
 
 .traffic-followup {
