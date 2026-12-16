@@ -175,3 +175,20 @@
 .traffic-more-partners img { display: block; width: auto; }
 .traffic-more-partners a[href*="iotec"] img { height: 44px; }
 .traffic-more-partners a[href*="traffic-consult"] img { height: 32px; }
+
+/* Further partners stand beside the text that names them. */
+.traffic-followup .traffic-more-partners { margin-top: 30px; }
+.traffic-followup .traffic-more-partners div { gap: 10px 34px; }
+
+/* The research project follows "Ihr Bestand. Ihr Anwendungsfall.": one section gap, not two. */
+.bp-section + .traffic-research-section { padding-top: 0; }
+
+/* Narrow desktop windows: a button label that wraps shows both lines.
+   (The rolling label of lu-knopf.js is one line high and hid the second.) */
+@media (max-width: 560px) {
+  .page-traffic .lu-k .lu-k-text { height: auto; overflow: visible; }
+  .page-traffic .lu-k .lu-k-roll,
+  .page-traffic .lu-k:hover .lu-k-roll,
+  .page-traffic .lu-k:focus-visible .lu-k-roll { transform: none; }
+  .page-traffic .lu-k .lu-k-roll::after { display: none; }
+}
