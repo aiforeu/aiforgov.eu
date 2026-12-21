@@ -3,7 +3,9 @@
 .vc-page main .landing-hero {
   color:#141414;background:linear-gradient(180deg,#fff 0%,#fcfcfc 35%,#f2f2f2 54%,#cececf 68%,#626264 82%,#29292b 90%,#101012 99%);
 }
-.vc-page .landing-hero .hero-copy > p {color:#454547}
+.vc-page main .landing-hero .hero-copy > p,.vc-page main .landing-hero .vc-phrases{grid-area:2/1}
+.vc-page main .landing-hero .hero-copy > p{color:#454547}
+.vc-page main .landing-hero .hero-copy h1 {text-wrap:balance}
 .pickup-hidden {
   position:absolute!important;overflow:hidden!important;clip-path:inset(50%)!important;
   width:1px!important;height:1px!important;white-space:nowrap!important;padding:0!important;margin:0!important;
@@ -93,7 +95,6 @@
 
 .vc-page .voice-more > details > p{max-width:65ch;color:#434347;line-height:1.55;font-size:clamp(16px,1.34vw,20px);margin:0 0 26px}
 .vc-page .voice-more > details > .local-privacy{display:inline-flex;align-items:center;gap:8px;margin-bottom:25px;font-weight:550}
-.vc-page .landing-hero .hero-copy .vc-eyebrow{letter-spacing:0;font:530 15px/1.35 var(--body)}
 .vc-page .landing-hero:has(.reading) {background:linear-gradient(180deg,#fff 0%,#f7f7f7 65%,#101012 99%)}
 .vc-page .landing-hero .pickup .demo-tabs {z-index:1}
 .vc-page .landing-hero+.home-audio {display:none}
@@ -101,7 +102,6 @@
 .vc-page .voice-more > details > summary{font-size:clamp(19px,2.1vw,30px)}
 .vc-page .voice-more > details > summary:after{font-size:1.04em}
 .vc-page .voice-more .calculator button{color:#161616}
-@media (max-width:445px){.vc-page .hero-copy .vc-eyebrow{font-size:13px}}
 @media (max-width:379px){
  #demo.pickup .pickup-sound{gap:9px}
  #demo.pickup .pickup-sound .button{padding-inline:13px}

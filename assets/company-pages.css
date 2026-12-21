@@ -54,3 +54,7 @@
 .company-page .aiforeu-testimonial { color: var(--ink); }
 .company-page .aiforeu-quote-mark { color: var(--line); }
 .company-page :is(.aiforeu-testimonial figcaption span, .aiforeu-trust > p) { color: var(--muted); }
+.company-page .aiforeu-trust>p.references-caption{font:400 14px/1.5 var(--body);text-transform:none;letter-spacing:normal;text-align:center;margin:20px auto 0}
+.company-page-cta h2{margin:0;letter-spacing:-.04em}
+.company-page-cta .book-direct{font:inherit;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.company-page-cta .book-direct:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:1px}

@@ -7,23 +7,19 @@ a.wf-onward {
 a.wf-onward:focus-visible {outline:2px solid white;outline-offset:-6px}
 .wf-onward>span {
   width:min(calc(100% - 2*var(--wf-gutter,var(--vc-gutter,5vw))),1240px);
-  display:flex;align-items:center;margin:auto;
+  display:flex;align-items:center;justify-content:center;margin:auto;
   padding-block:clamp(29px,3vw,54px);gap:clamp(17px,3vw,50px);
 }
-.wf-onward .wf-next {
-  display:flex;align-items:center;gap:12px;color:#ddd;letter-spacing:-.01em;flex:none;max-width:28%;
-}
-.wf-onward .wf-next::before {content:"";height:1px;width:28px;background:#bdbdbd;flex-shrink:0}
 .wf-onward strong {
   color:#fff;font:540 clamp(32px,4.35vw,69px)/1.07 'Schibsted Grotesk',system-ui,sans-serif;
-  letter-spacing:-.043em;max-width:52%;
+  letter-spacing:-.043em;min-width:0;max-width:68%;text-wrap:balance;
 }
 .wf-onward .wf-to {
   color:#f7f7f7;display:block;flex:none;
   font:400 clamp(29px,3.8vw,60px)/1 system-ui,sans-serif;
 }
 .wf-onward .wf-pass {
-  flex:1;position:relative;display:flex;align-items:center;justify-content:center;
+  flex:none;position:relative;display:flex;align-items:center;justify-content:center;
   min-width:90px;isolation:isolate;
 }
 .wf-onward .wf-pass::before {
@@ -34,13 +30,11 @@ a.wf-onward:focus-visible {outline:2px solid white;outline-offset:-6px}
   background-image:var(--next-atlas);background-position:var(--x) var(--y);background-size:800% 900%;
 }
 @media (max-width:760px) {
-  .wf-onward>span {display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding-block:24px 32px}
-  .wf-onward .wf-next {grid-area:1/1;max-width:none;min-width:0;font-size:14px}
-  .wf-onward .wf-next::before {width:19px}
-  .wf-onward .wf-pass {grid-area:1/2;width:99px;min-width:0}
+  .wf-onward>span {gap:clamp(9px,3vw,20px);padding-block:26px}
+  .wf-onward .wf-pass {width:clamp(65px,19vw,108px);min-width:0}
   .wf-onward .wf-pass::before {width:100%}
-  .wf-onward strong {font-size:clamp(26px,8.2vw,45px);grid-row:2;grid-column:1/-1;padding-right:41px;max-width:none;min-width:0}
-  .wf-onward .wf-to {grid-area:2/2;justify-self:end}
+  .wf-onward strong {font-size:clamp(23px,7vw,45px);max-width:none}
+  .wf-onward .wf-to {font-size:clamp(22px,6vw,32px)}
 }
 @media (prefers-reduced-motion:no-preference) {
   .wf-onward .wf-to {transition:transform .36s ease}
