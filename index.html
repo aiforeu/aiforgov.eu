@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="assets/brand-colors.css?v=7c7f5326cc4d">
 <link rel="stylesheet" href="assets/cinema-home.css?v=e1f32b335af1"><link rel="stylesheet" href="assets/agentario-produktbilder.css?v=da794c5112d2"><link rel="stylesheet" href="assets/agentario-overview.css?v=286152558875"><link rel="stylesheet" href="assets/automation-hero.css?v=b855a46b0d3c"><link rel="stylesheet" href="assets/team-profiles.css?v=0b87d4c8ddbf"><link rel="stylesheet" href="assets/film-card.css?v=c203a70eb58a"><link rel="stylesheet" href="assets/home-proof-traffic.css?v=d050860369a0">
 <link rel="stylesheet" href="assets/studio-shell.css?v=36d53443a368">
-<link rel="stylesheet" href="assets/navigation.css?v=f32a3be894ed">
+<link rel="stylesheet" href="assets/navigation.css?v=00822116d771">
 <script>document.documentElement.classList.add('js')</script>
 <!-- shared-language:start -->
 <link rel="stylesheet" href="assets/languages.css?v=b75cbfe2fddf">
@@ -39,11 +39,11 @@
 })();</script>
 <script src="assets/languages.js?v=8152d4f78368" defer></script>
 <!-- shared-language:end -->
-<link rel="stylesheet" href="assets/wizard.css?v=96b9b02fc272">
+<link rel="stylesheet" href="assets/wizard.css?v=97fdc92f2772">
 <link rel="stylesheet" href="assets/showcase.css?v=bdec88bde258">
-<link rel="stylesheet" href="/assets/order.css?v=8162222ddd59">
+<link rel="stylesheet" href="/assets/order.css?v=c66c65989b12">
 <script defer src="/assets/sound-focus.js?v=775b5f2af3ca"></script>
-<link rel="stylesheet" href="/assets/portfolio.css?v=ec0e73a036ae">
+<link rel="stylesheet" href="/assets/portfolio.css?v=352e42bbfa77">
 </head>
 <body class="cinema-home studio-shell">
 <a class="global-skip" href="#inhalt" data-source-language="de">Zum Inhalt springen</a>
@@ -99,9 +99,9 @@
         <div class="opening-vignette" data-wizard="hello">
           <picture><source data-pose-start media="(scripting: enabled) and (prefers-reduced-motion: no-preference)" srcset="assets/wizard/hello-start.webp?v=be19a1b95e6c"><img src="assets/wizard/hello.webp?v=4a3c21b4f6ef" alt="" width="1512" height="864" fetchpriority="high"></picture>
           <video muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1" data-src="assets/wizard/hello.mp4?v=3560d57f38a0" data-small="assets/wizard/hello-mobile.mp4?v=cd49d5d1b918"></video>
-          <button type="button" class="wizard-cue" aria-controls="workforce-preview" aria-expanded="false" aria-label="Workflow zeigen" data-i18n-ignore hidden></button>
+          <button type="button" class="wizard-cue" aria-controls="workforce-preview" aria-expanded="false" aria-label="Workflow zeigen" hidden></button>
         </div>
-        <div id="workforce-preview" class="workforce-preview" role="img" aria-label="AIFOREU Voice übernimmt die Gesprächsdaten und trägt den Termin für Donnerstag um 14:30 Uhr im Kalender ein." data-i18n-ignore>
+        <div id="workforce-preview" class="workforce-preview" role="img" aria-label="Die Workforce übernimmt die Gesprächsdaten und trägt den Termin für Donnerstag um 14:30 Uhr im Kalender ein.">
           <img alt="" class="workflow-still" data-src="assets/workflow-preview/johanna.webp?v=4949ddb565d8" width="928" height="522">
           <div class="workflow-path" aria-hidden="true">
             <img alt="" class="workflow-call" data-src="assets/workflow-preview/listening.webp?v=242387ec4375" width="1986" height="756">
@@ -128,7 +128,7 @@
         <p>Im Auftrag steht Donnerstag. Das Lager hat den Termin noch nicht bestätigt.</p>
         <audio preload="none" data-call-audio src="voice/assets/audio/demo-uebergabe.mp3?v=c7acaf2e60ab"></audio>
         <a role="button" class="listen-example" data-call-play href="/voice/?beispiel=uebergabe#demo">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="handset" stroke="currentColor" stroke-width="1.85" d="M7 3H4Q2 3 3 8Q5 18 16 21Q21 22 21 19V17L16 14L13.5 16Q10 14 8 10.5L10 8Z" stroke-linejoin="round"/><path class="listen" stroke="currentColor" stroke-width="1.7" d="M15 3Q20 4 21 9M15 7Q17 7 17.5 9.5" stroke-linecap="round"/><path class="stop" fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+          <span class="listen-handset" data-i18n-ignore aria-hidden="true">📞</span><svg class="listen-pause" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
           <span data-call-action="play">
             <span data-call-prompt="start">Anruf anhören</span>
             <span data-call-prompt="resume" hidden>Fortsetzen</span>
@@ -153,21 +153,21 @@
         <div class="ap-visual ap-voice" data-product-scene="voice" aria-hidden="true">
   <img src="assets/agentario-product-scenes/voice.webp" alt="" width="960" height="640" loading="lazy" decoding="async">
 </div>
-        <h3 id="ap-voice-name"><a href="/voice/?beispiel=uebergabe#demo">Anruf annehmen <span aria-hidden="true">↗</span></a></h3>
+        <h3 id="ap-voice-name"><a href="/voice/?beispiel=uebergabe#demo">Anruf annehmen</a></h3>
         <p>Die Workforce nimmt die Frage des Kunden auf.</p>
       </article>
       <article class="ap-product" id="platz-anyuse" aria-labelledby="ap-desktop-name">
         <div class="ap-visual ap-desktop" data-product-scene="desktop" aria-hidden="true">
   <img src="assets/agentario-product-scenes/desktop.webp" alt="" width="960" height="640" loading="lazy" decoding="async">
 </div>
-        <h3 id="ap-desktop-name"><a href="/workforce/desktop/?beispiel=lieferung">Auftrag prüfen <span aria-hidden="true">↗</span></a></h3>
+        <h3 id="ap-desktop-name"><a href="/workforce/desktop/?beispiel=lieferung">Auftrag prüfen</a></h3>
         <p>Sie gleicht den Wunschtermin im Auftrag mit der Bestätigung aus dem Lager ab.</p>
       </article>
       <article class="ap-product" aria-labelledby="ap-workflows-name">
         <div class="ap-visual ap-workflows" data-product-scene="workflows" aria-hidden="true">
   <img src="assets/agentario-product-scenes/workflows.webp" alt="" width="960" height="640" loading="lazy" decoding="async">
 </div>
-        <h3 id="ap-workflows-name"><a href="/workforce/workflows/?beispiel=lieferung">Team fragen <span aria-hidden="true">↗</span></a></h3>
+        <h3 id="ap-workflows-name"><a href="/workforce/workflows/?beispiel=lieferung">Team fragen</a></h3>
         <p>Fehlt die Bestätigung, bekommt Ihr Team die Frage zusammen mit dem Auftrag.</p>
       </article>
     </div>
@@ -181,23 +181,25 @@
   <div class="chapter-heading">
     <h2 id="tools-title">Und wenn unser Programm keine Schnittstelle hat?</h2>
     <div class="chapter-intro">
-      <p>Sie arbeiten weiter in Ihrer Software. Wir machen die Funktionen für die Workforce zugänglich, die Ihr Team heute von Hand bedient.</p>
+      <p>Sie öffnen Auftrag 1042 in Ihrem Programm und prüfen, ob das Lager den Donnerstag bestätigt hat. Dabei erkennt die Workforce, welche Funktionen Sie nutzen. Sie braucht dafür keine Screenshots.</p>
+      <p>So kann die Workforce auch in einem Programm ohne Schnittstelle den nächsten Auftrag prüfen.</p>
+      <a class="cine-link" href="/workforce/desktop/?beispiel=lieferung">Aufgabe zeigen</a>
     </div>
   </div>
-  <article class="ive-spot" id="platz-ive" aria-labelledby="ive-title">
+</section>
+<section class="ive-spot cine-width" id="platz-ive" aria-labelledby="ive-title">
    <div class="ive-spot-copy">
-    <h3 id="ive-title">Softwareentwicklung mit KI-Agenten</h3>
+    <h2 id="ive-title">Wir entwickeln die Workforce mit IVE</h2>
     <p>Wenn mehrere Agenten parallel an einer Anwendung arbeiten, zeigt IVE Ihrem Team, wo eine Entscheidung ansteht.</p>
-    <a class="cine-link" href="/projekte/ive/">IVE entdecken <span aria-hidden="true">↗</span></a>
+    <a class="cine-link" href="/projekte/ive/">IVE entdecken</a>
    </div>
    <div class="ive-live ive-live-compact" data-ive-task="compact" id="ive-anfrage">
    <div class="ive-print"><picture>
         <source media="(max-width: 349px)" srcset="/assets/ive/posters/workspace-280.webp?v=6601df4c121e" width="560" height="774">
         <source media="(max-width: 649px)" srcset="/assets/ive/posters/workspace-360.webp?v=31463592bcf1" width="720" height="876">
         <source media="(max-width: 1000px)" srcset="/assets/ive/posters/workspace-852.webp?v=ad0287ff281b" width="1704" height="1116">
-        <img src="/assets/ive/posters/workspace-1216.webp?v=7bfa3440fb45" width="2432" height="1480" alt="Mehrere Aufgaben. Ein gemeinsamer Überblick." loading="lazy" decoding="async"></picture></div>
+        <img src="/assets/ive/posters/workspace-1216.webp?v=7bfa3440fb45" width="2432" height="1480" alt="IVE zeigt vier laufende Sitzungen im selben Projekt." loading="lazy" decoding="async"></picture></div>
   </div>
-  </article>
 </section>
 <div class="project-reel">
   <div class="film-hero-media" aria-hidden="true" inert>
@@ -215,7 +217,7 @@
         <figcaption>
           <img class="home-quote-portrait" src="assets/company/jan-nintemann.webp" width="2048" height="1152" loading="lazy" decoding="async" alt="">
           <div>
-            <a href="unternehmen.html#erfahrung"><span data-i18n-ignore>Jan Nintemann</span> <span aria-hidden="true">↗</span></a>
+            <a href="unternehmen.html#erfahrung"><span data-i18n-ignore>Jan Nintemann</span></a>
             <span>CEO, TransformIT Europe GmbH</span>
           </div>
         </figcaption>
@@ -238,10 +240,10 @@
     <div class="traffic-copy">
       <h2 id="traffic-title">Was steht im Verkehrsplan?</h2>
       <p>Gemeinsam mit Verkehrsplanern untersuchen wir, wie KI Lage- und Signalpläne für die Prüfung einer Kreuzung zusammenführt.</p>
-      <div class="home-traffic-actions"><a class="cine-button" href="/projekte/traffic/">AIFOREU Traffic kennenlernen <span aria-hidden="true">↗</span></a> <a class="cine-link home-traffic-secondary" href="kontakt.html?thema=AIFOREU+Traffic&amp;angebot=kreuzung">Eine Kreuzung kostenlos auswerten lassen <span aria-hidden="true">↗</span></a></div>
+      <div class="home-traffic-actions"><a class="cine-button" href="/projekte/traffic/">AIFOREU Traffic kennenlernen</a> <a class="cine-link home-traffic-secondary" href="kontakt.html?thema=AIFOREU+Traffic&amp;angebot=kreuzung">Eine Kreuzung kostenlos auswerten lassen</a></div>
     </div>
     <div class="home-traffic-meta">
-      <a class="cine-link" href="pressemitteilung-ai4eu-traffic.html">Pressemitteilung ansehen <span aria-hidden="true">↗</span></a>
+      <a class="cine-link" href="pressemitteilung-ai4eu-traffic.html">Pressemitteilung ansehen</a>
     <p class="home-traffic-credit"><span data-i18n-ignore>AI4EU-Traffic · </span>Forschungsprojekt mit TransformIT Europe und ioengineering<br><span data-i18n-ignore><a href="https://commons.wikimedia.org/wiki/File:Barbarossaplatz_K%C3%B6ln_von_oben_%E2%80%93_ruhiger_Verkehr_April_2020.webm">Barbarossaplatz, Köln</a> · <a href="assets/traffic-film/koeln-barbarossaplatz.txt">© Maximilian Schönherr</a> · <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></p>
     <img class="home-traffic-funding" src="voice/assets/eu-kofinanziert.png" alt="Kofinanziert von der Europäischen Union – Europa für Niedersachsen" width="1200" height="118" loading="lazy">
     </div>
@@ -250,7 +252,7 @@
 </div>
 
 <section class="story-dawn" id="kontakt" aria-labelledby="landing-contact-title">
-  <div class="story-dawn-copy cine-width"><h2 id="landing-contact-title"><a class="book-direct" href="/kontakt.html?thema=AIFOREU%20Workforce#termin" data-source-language="de">Demo buchen <span aria-hidden="true">↗</span></a></h2></div>
+  <div class="story-dawn-copy cine-width"><h2 id="landing-contact-title"><a class="book-direct" href="/kontakt.html?thema=AIFOREU%20Workforce#termin" data-source-language="de">Demo buchen</a></h2></div>
   <div class="story-dawn-foot cine-width"><span>Osnabrück &amp; Berlin</span><a href="mailto:contact@aiforgov.eu">contact@aiforgov.eu <span aria-hidden="true">↗</span></a></div>
 </section>
 
@@ -265,9 +267,9 @@
  <p class="footer-wordmark" aria-hidden="true" data-i18n-ignore>AI<span class="wizard-perch">F<span class="wizard-wave" data-wizard="wave"><picture><img src="assets/wizard/wave.webp?v=5e54b87fc3aa" alt="" width="560" height="400" decoding="async" loading="lazy"></picture><video muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1" data-src="assets/wizard/wave.mp4?v=6c822edbca43"></video></span></span>OREU</p>
  <div class="wrap footer-bottom"><span>© 2026 AIFOREU GmbH</span><div><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="#cookie-auswahl" data-cookie-einstellungen hidden>Cookie-Einstellungen</a><a href="#inhalt">Nach oben ↑</a></div></div>
 </footer>
-<link rel="stylesheet" href="/assets/cookie-auswahl.v1.css?v=a38006098030">
+<link rel="stylesheet" href="/assets/cookie-auswahl.v1.css?v=4bb0eb67d8a7">
 <section id="cookie-auswahl" aria-labelledby="cookie-frage" data-source-language="de" hidden>
- <h2 id="cookie-frage" tabindex="-1">Dürfen wir Statistik-Cookies verwenden?</h2>
+ <h2 id="cookie-frage" tabindex="-1"><span class="cookie-emoji" aria-hidden="true" data-i18n-ignore>🍪</span>Dürfen wir Statistik-Cookies verwenden?</h2>
  <h2 id="cookie-verwaltung" tabindex="-1" hidden>Ihre Cookie-Einstellungen</h2>
  <p>Mit Ihrer Zustimmung zählen wir Aufrufe unserer Produktseiten, gestartete Audio-Demos und wie oft die Terminwahl geöffnet wird.</p>
  <p class="cookie-hinweis">Cloudflare und GitHub können Anfragedaten in den USA verarbeiten. Sie können Ihre Einwilligung jederzeit widerrufen.</p>
@@ -279,7 +281,7 @@
 <script defer src="/assets/cookie-auswahl.v1.js?v=e08854d8f9ee"></script>
 <script src="assets/navigation.js?v=93862acc1d81"></script>
 <script src="assets/page-film.js?v=cc0a3df5e465" defer></script><script src="assets/wizard.js?v=1771a73f83ef" defer></script>
-<script defer src="assets/showcase.js?v=f927e7c244a0"></script>
+<script defer src="assets/showcase.js?v=fee7ba262a22"></script>
 <script src="assets/order.js?v=de9031f1afc2" defer></script>
 <script type="module" src="/assets/ive/demo/approval.js?v=3b45df4f920c"></script>
 </body>

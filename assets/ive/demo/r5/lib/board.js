@@ -59,7 +59,7 @@ export function tileBrief(s, messages = [], { permission = null } = {}) {
   if (s.state === 'running') { cls = 'is-running'; label = steps ? 'Working on your request' : 'Waiting for a response'; last = lastUser ? lastUser.text : ''; }
   else if (s.state === 'waiting') { cls = 'is-waiting'; label = 'Your answer is needed'; last = lastReply ? (lastReply.brief || lastReply.text) : (lastUser ? lastUser.text : ''); }
   const plain = String(last).replace(/`/g, '');
-  return html`<section class="ive-session-brief" aria-label="Session overview" data-session-brief="true"><div class="ive-session-brief-line"><button type="button" class="ive-brief-toggle" aria-expanded="false"><span class="ive-brief-dot ${cls}"></span><strong>${label}</strong>${ic('chevron-down', 14)}</button><span class="ive-brief-last" title="${plain}">${plain}</span>${permission ? html`<button class="ive-brief-link">Review request${ic('arrow-up-right', 13)}</button>` : ''}</div></section>`;
+  return html`<section class="ive-session-brief" aria-label="Session overview" data-session-brief="true"><div class="ive-session-brief-line"><button type="button" class="ive-brief-toggle" aria-expanded="false"><span class="ive-brief-dot ${cls}"></span><strong>${label}</strong>${ic('chevron-down', 14)}</button><span class="ive-brief-last" title="${plain}">${plain}</span>${permission ? html`<button class="ive-brief-link">Review request</button>` : ''}</div></section>`;
 }
 
 /** The strip above a tile's conversation (the app keeps the full strip; its CSS trims it in tiles). */

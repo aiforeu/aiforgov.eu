@@ -401,7 +401,7 @@ a{display:inline-flex;align-items:center;min-width:44px;min-height:44px}
 .call-person{display:flex;align-items:center;gap:14px;flex:none}
 .call-avatar{width:54px;height:54px;display:grid;place-items:center;border:1px solid var(--accent-soft);border-radius:16px;background:var(--paper);color:var(--muted)}
 .call-avatar svg{width:26px;height:26px}
-.call-person[data-call-speaker="AIFOREU Voice"] .call-avatar{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.call-person[data-call-speaker="Workforce"] .call-avatar{background:var(--accent);border-color:var(--accent);color:var(--card)}
 .call-person strong{display:block;font-size:1rem;font-weight:600;line-height:1.6}
 .call-person small{display:block;font-size:.8125rem;color:var(--muted);line-height:1.6;min-width:90px}
 .call-person.is-speaking .call-avatar{outline:2px solid var(--accent-soft);outline-offset:4px}
@@ -436,11 +436,11 @@ a{display:inline-flex;align-items:center;min-width:44px;min-height:44px}
 .call-route::after{content:'';position:absolute;right:0;top:-3px;width:7px;height:7px;border:1px solid var(--accent);border-radius:50%;background:var(--card)}
 [data-call-phase="ringing"] .call-keys{opacity:0}
 [data-call-phase="ringing"] .call-route{transform:scaleX(.7)}
-[data-call-phase="ringing"] [data-call-speaker="AIFOREU Voice"] .call-avatar::before,
-[data-call-phase="ringing"] [data-call-speaker="AIFOREU Voice"] .call-avatar::after{animation:call-ring 1.15s ease-out infinite;animation-play-state:paused}
-[data-call-phase="ringing"].is-playing [data-call-speaker="AIFOREU Voice"] .call-avatar::before,
-[data-call-phase="ringing"].is-playing [data-call-speaker="AIFOREU Voice"] .call-avatar::after{animation-play-state:running}
-[data-call-phase="ringing"] [data-call-speaker="AIFOREU Voice"] .call-avatar::after{animation-delay:-.4s}
+[data-call-phase="ringing"] [data-call-speaker="Workforce"] .call-avatar::before,
+[data-call-phase="ringing"] [data-call-speaker="Workforce"] .call-avatar::after{animation:call-ring 1.15s ease-out infinite;animation-play-state:paused}
+[data-call-phase="ringing"].is-playing [data-call-speaker="Workforce"] .call-avatar::before,
+[data-call-phase="ringing"].is-playing [data-call-speaker="Workforce"] .call-avatar::after{animation-play-state:running}
+[data-call-phase="ringing"] [data-call-speaker="Workforce"] .call-avatar::after{animation-delay:-.4s}
 [data-call-phase="connected"] .call-keys,[data-call-phase="complete"] .call-keys{opacity:0}
 [data-call-phase="connected"] .call-route,[data-call-phase="complete"] .call-route{transform:scaleX(1)}
 [data-call-phase="connected"] .call-route::after,[data-call-phase="complete"] .call-route::after{background:var(--accent)}
@@ -448,7 +448,7 @@ a{display:inline-flex;align-items:center;min-width:44px;min-height:44px}
 @keyframes call-ring{0%{opacity:.8;transform:scale(.82)}100%{opacity:0;transform:scale(1.28)}}
 @keyframes call-confirm{from{opacity:0;transform:translateY(6px) scale(.6)}to{opacity:1;transform:none}}
 @media(max-width:600px){.call-cast{grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);gap:10px;padding:32px 16px 16px}.call-avatar{width:54px;height:54px;border-radius:18px}.call-person{gap:12px}.call-keys{gap:5px}.call-keys i{width:16px;height:20px}.call-phase-label{font-size:.625rem}.call-connection{height:54px}.call-person small{min-width:0}}
-@media(prefers-reduced-motion:reduce){[data-call-phase="ringing"] [data-call-speaker="AIFOREU Voice"] .call-avatar::before{opacity:.7;transform:none}.demo-result.is-confirmed .demo-result-title::before{animation:none}}
+@media(prefers-reduced-motion:reduce){[data-call-phase="ringing"] [data-call-speaker="Workforce"] .call-avatar::before{opacity:.7;transform:none}.demo-result.is-confirmed .demo-result-title::before{animation:none}}
 /* E-mail draft of the pilot form. */
 .cf-draft{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
 .cf-draft h3{font-size:1.05rem;line-height:1.4;letter-spacing:0;margin:0;padding:0}

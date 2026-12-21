@@ -20,10 +20,10 @@ html[data-wizard-landing] { scroll-behavior: auto; }
 /* The visitor reaches him again just above the F in the existing wordmark. */
 .site-footer[data-company-footer]:has(.wizard-perch) { overflow: clip; }
 .site-footer[data-company-footer] .footer-wordmark:has(.wizard-perch) {
-  --wave-width: clamp(102px, 13vw, 174px);
+  --wave-width: clamp(54px, 6.5vw, 87px);
   color: #656568;
   overflow: visible; direction: ltr; white-space: nowrap;
-  padding-top: calc(var(--wave-width)*.62 - 27px);
+  padding-top: calc(var(--wave-width)*.62 - 12px);
 }
 .wizard-perch { position: relative; display: inline-block; vertical-align: baseline; line-height: inherit; }
 .wizard-perch .wizard-wave {

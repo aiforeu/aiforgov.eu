@@ -2,7 +2,7 @@
 .portfolio,.ive-show,.ive-spot,.ive-live{box-sizing:border-box;color:#141414;font-family:var(--body,system-ui,sans-serif);text-align:left}
 .portfolio *,.ive-show *,.ive-spot *{box-sizing:border-box;min-width:0}
 .portfolio,.ive-show{width:min(1440px,100% - 2 * clamp(22px,4.4vw,80px));margin:auto;padding-block:clamp(48px,5.5vw,88px) clamp(74px,8.5vw,144px)}
-.portfolio h1,.ive-show h1,.ive-spot h3,.portfolio h2{color:#141414;margin:0;font:560 clamp(48px,5.1vw,80px)/1.045 var(--display,system-ui,sans-serif);letter-spacing:-.052em;text-wrap:balance;overflow-wrap:anywhere}
+.portfolio h1,.ive-show h1,.ive-spot h2,.portfolio h2{color:#141414;margin:0;font:560 clamp(48px,5.1vw,80px)/1.045 var(--display,system-ui,sans-serif);letter-spacing:-.052em;text-wrap:balance;overflow-wrap:anywhere}
 .portfolio h1{margin-bottom:clamp(32px,3.8vw,60px)}
 .portfolio-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,54px)}
 .portfolio-index article,.ive-spot,.ive-live{scroll-margin-block-start:calc(var(--global-header-height,80px) + 32px)}
@@ -36,7 +36,7 @@
 .ive-show .ive-actions .film-hero-button:hover{background:#343434}
 .ive-show .ive-actions .film-hero-link:hover{text-decoration:underline;text-underline-offset:4px}
 .ive-spot{grid-template-columns:minmax(0,.81fr) minmax(0,1.19fr);align-items:center;margin-block:clamp(52px,6.2vw,96px) 0;padding-block:clamp(50px,5.5vw,88px);border-block-start:1px solid #dcdcdc}
-.ive-spot h3{line-height:1.12;letter-spacing:-.04em;font-size:clamp(32px,3.15vw,50px);max-width:18ch}
+.ive-spot h2{line-height:1.12;letter-spacing:-.04em;font-size:clamp(32px,3.15vw,50px);max-width:18ch}
 .ive-spot-copy p{margin-block:20px;max-width:45ch}
 @media(min-width:901px) and (max-height:820px){
  .ive-show{padding-top:clamp(18px,3svh,25px)}
@@ -185,11 +185,10 @@ html:has(.iv-stage:modal){overflow:hidden}
 .software-actions a+a:hover{text-decoration:underline;text-underline-offset:.18em}
 .software-project ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,4vw,82px);border-top:1px solid #dcdcdc}
 .software-project li{min-width:0}
-.software-project li a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline;padding:clamp(28px,3vw,54px) 0 16px}
+.software-project li a{display:grid;grid-template-columns:minmax(0,1fr);align-items:baseline;padding:clamp(28px,3vw,54px) 0 16px}
 .software-project li img{display:block;width:100%;height:clamp(146px,15vw,232px);object-fit:contain;grid-column:1/-1;margin-bottom:clamp(24px,3vw,46px)}
 .software-project li:first-child img{scale:.93;filter:drop-shadow(0 10px 8px #0001)}
 .software-project h2{font-size:clamp(21px,1.87vw,30px);letter-spacing:-.032em;line-height:1.2}
-.software-project li span{font-size:clamp(18px,1.6vw,24px)}
 .software-project li a:is(:hover,:focus-visible) h2{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
 @media(max-width:980px){
  .software-project header{grid-template-columns:1fr;gap:24px}
@@ -199,7 +198,7 @@ html:has(.iv-stage:modal){overflow:hidden}
 }
 @media(max-width:720px){
  .software-project ul{display:block}
- .software-project li a{padding:18px 0;align-items:center;grid-template-columns:minmax(72px,23%) minmax(0,1fr) auto;gap:clamp(10px,4vw,24px);border-bottom:1px solid #ddd}
+ .software-project li a{padding:18px 0;align-items:center;grid-template-columns:minmax(72px,23%) minmax(0,1fr);gap:clamp(10px,4vw,24px);border-bottom:1px solid #ddd}
  .software-project li img{grid-column:auto;width:100%;height:clamp(72px,17vw,109px);margin:0}
  .software-project h1{font-size:clamp(28px,8.35vw,47px)}
  .software-project h2{font-size:clamp(18px,4.8vw,22px)}

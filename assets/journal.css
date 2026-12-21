@@ -6,14 +6,12 @@
 .journal summary:after{content:"+";font:400 27px/1 var(--body)}
 .journal[open] summary:after{content:"−"}
 .blog-uebersicht .journal .blog-liste{margin:0 0 34px;padding:0}
-.journal .blog-eintrag a{display:grid;grid-template-columns: minmax(155px,.36fr) minmax(0,1.64fr) auto;grid-template-rows:auto;align-items:baseline;gap:10px 24px;padding:20px 0}
+.journal .blog-eintrag a{display:grid;grid-template-columns: minmax(155px,.36fr) minmax(0,1.64fr);grid-template-rows:auto;align-items:baseline;gap:10px 24px;padding:20px 0}
 .journal .blog-eintrag time{font:450 14px/1.45 var(--body);color:#545457}
 .journal .blog-eintrag strong{font:520 clamp(17px,1.38vw,22px)/1.35 var(--body);letter-spacing:-.02em;text-wrap:pretty;overflow-wrap:break-word}
-.journal .blog-eintrag b{grid-row:1;align-self:start;padding:0}
 @media(max-width:670px){
- .journal .blog-eintrag a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 16px}
+ .journal .blog-eintrag a{display:grid;grid-template-columns:minmax(0,1fr);gap:5px 0}
  .journal .blog-eintrag strong{grid-column:1;grid-row:2}
- .journal .blog-eintrag b{grid-column:2;grid-row:2}
  .journal summary h2{font-size:clamp(22px,6.1vw,29px)}
  .journal .blog-eintrag time{font-size:13px}
 }

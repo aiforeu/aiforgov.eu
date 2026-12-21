@@ -64,10 +64,6 @@
   justify-content: start; text-align: left;
 }
 .vc-page main :is(.button.secondary,.text-link):hover { text-decoration: underline; text-underline-offset: .26em; }
-.vc-page main .button.primary::after,
-.vc-page main a.button.secondary::after { content: '↗'; font: 500 17px/1 system-ui; }
-.vc-page main .button[href^="#"]::after { content: '↓'; }
-.vc-page main .button:has(svg)::after { content: none; }
 .vc-page main .section { padding-block: var(--vc-space); }
 .vc-page main .tint-section { background: var(--vc-bg); border-block: 0; }
 .vc-page :is(.section-heading,.trust-grid,.contact-layout) { column-gap: var(--vc-column); }

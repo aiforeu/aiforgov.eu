@@ -217,6 +217,7 @@
     }
   ],
   "local_adjustments": [
-    "frame.html: visually hidden document heading for standalone accessibility; preview runtime unchanged."
+    "frame.html: visually hidden heading for standalone accessibility.",
+    "r5/lib/board.js and r5/lib/taskflow.js: internal review controls use plain labels. Hashes above describe the source files."
   ]
 }

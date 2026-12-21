@@ -107,7 +107,7 @@ const feld=(()=>{
 })();
 
 /* Aufgabenwähler, Karten, Reiter */
-const PROD={auto:['Automatisierung','Beispiel aus dem Büro'],voice:['AIFOREU Voice','Pilot anfragen'],verkehrsos:['VerkehrsOS','Pilotfähiger Prototyp'],ive:['IVE','Open Source · Mac-App'],anyuse:['AnyUse','Open Source · Alpha']};
+const PROD={auto:['Automatisierung','Beispiel aus dem Büro'],voice:['Telefonie','Pilot anfragen'],verkehrsos:['VerkehrsOS','Pilotfähiger Prototyp'],ive:['IVE','Open Source · Mac-App'],anyuse:['AnyUse','Open Source · Alpha']};
 const marke=$('.k-marke'),tabs=$$('[role=tab]');
 function flip(el,aendern){const a=el.getBoundingClientRect();aendern();const b=el.getBoundingClientRect();
  if(b.width)anim(el,[{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scaleX(${a.width/b.width})`},{transform:'none'}],650)}

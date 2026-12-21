@@ -143,7 +143,7 @@
     direct.className = 'lf-failed';
     direct.href = '/assets/ai4eu-traffic/launchfilm-' + media.dataset.cut + '.mp4';
     direct.dataset.i18nIgnore = '';
-    direct.textContent = tr('In neuem Tab öffnen') + ' ↗';
+    direct.textContent = tr('In neuem Tab öffnen');
     direct.rel = 'noopener';
     direct.target = '_blank';
     film.append(direct);

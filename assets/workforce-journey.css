@@ -14,10 +14,6 @@ a.wf-onward:focus-visible {outline:2px solid white;outline-offset:-6px}
   color:#fff;font:540 clamp(32px,4.35vw,69px)/1.07 'Schibsted Grotesk',system-ui,sans-serif;
   letter-spacing:-.043em;min-width:0;max-width:68%;text-wrap:balance;
 }
-.wf-onward .wf-to {
-  color:#f7f7f7;display:block;flex:none;
-  font:400 clamp(29px,3.8vw,60px)/1 system-ui,sans-serif;
-}
 .wf-onward .wf-pass {
   flex:none;position:relative;display:flex;align-items:center;justify-content:center;
   min-width:90px;isolation:isolate;
@@ -34,9 +30,4 @@ a.wf-onward:focus-visible {outline:2px solid white;outline-offset:-6px}
   .wf-onward .wf-pass {width:clamp(65px,19vw,108px);min-width:0}
   .wf-onward .wf-pass::before {width:100%}
   .wf-onward strong {font-size:clamp(23px,7vw,45px);max-width:none}
-  .wf-onward .wf-to {font-size:clamp(22px,6vw,32px)}
-}
-@media (prefers-reduced-motion:no-preference) {
-  .wf-onward .wf-to {transition:transform .36s ease}
-  .wf-onward:is(:hover,:focus-visible) .wf-to {transform:translate(4px,-4px)}
 }

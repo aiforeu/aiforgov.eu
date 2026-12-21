@@ -12,14 +12,7 @@
   const samples={"de-auskunft":["assets/workflow-samples/de-auskunft/johanna.webp?v=6d95f82eebb6","assets/workflow-samples/de-auskunft/listening.webp?v=a544f9b810c3","assets/workflow-samples/de-auskunft/request.webp?v=bdc6727b858c","assets/workflow-samples/de-auskunft/time.webp?v=7e4c98112a44","assets/workflow-samples/de-auskunft/calendar.webp?v=8ec2fbc1dfcc","assets/workflow-samples/de-auskunft/booked.webp?v=d26b306d1868"],"de-uebergabe":["assets/workflow-samples/de-uebergabe/johanna.webp?v=1ed0a027c399","assets/workflow-samples/de-uebergabe/listening.webp?v=ec36dac818f7","assets/workflow-samples/de-uebergabe/request.webp?v=f9de05b341f3","assets/workflow-samples/de-uebergabe/time.webp?v=391d05ce5b1c","assets/workflow-samples/de-uebergabe/calendar.webp?v=ddbd239e7326","assets/workflow-samples/de-uebergabe/booked.webp?v=7d4a3cfc5150"],"en-termin":["assets/workflow-samples/en-termin/johanna.webp?v=b68a83293dde","assets/workflow-samples/en-termin/listening.webp?v=a8465a4dadeb","assets/workflow-samples/en-termin/request.webp?v=20c32c4b3edf","assets/workflow-samples/en-termin/time.webp?v=bf9cafe17786","assets/workflow-samples/en-termin/calendar.webp?v=f9274d433d49","assets/workflow-samples/en-termin/booked.webp?v=f16db80fe598"],"en-auskunft":["assets/workflow-samples/en-auskunft/johanna.webp?v=3dff3e7f58f6","assets/workflow-samples/en-auskunft/listening.webp?v=0054f0fecb65","assets/workflow-samples/en-auskunft/request.webp?v=1ea15933311a","assets/workflow-samples/en-auskunft/time.webp?v=6d6f93e6fb95","assets/workflow-samples/en-auskunft/calendar.webp?v=3bd9c2e73a5b","assets/workflow-samples/en-auskunft/booked.webp?v=0588ce308245"],"en-uebergabe":["assets/workflow-samples/en-uebergabe/johanna.webp?v=257c4e8e5c45","assets/workflow-samples/en-uebergabe/listening.webp?v=86f7d2dc6cc9","assets/workflow-samples/en-uebergabe/request.webp?v=aeb14b3f9e02","assets/workflow-samples/en-uebergabe/time.webp?v=11242d127217","assets/workflow-samples/en-uebergabe/calendar.webp?v=4bb458e2ea07","assets/workflow-samples/en-uebergabe/booked.webp?v=7c9959098eea"]};
   const slots=[still,...cards], stock=slots.map(image=>image.dataset.src);
   const names=['termin','auskunft','uebergabe'];
-  const captions={
-    de:['Die Workforce trägt den Termin für Donnerstag um 14:30 Uhr ein.',
-        'Die Workforce prüft die Öffnungszeiten für Donnerstag und antwortet am Telefon.',
-        'Die Workforce gibt die Frage zum Liefertermin an den Service weiter.'],
-    en:['Workforce books the appointment for Thursday at 2:30 pm.',
-        'Workforce looks up the opening hours for Thursday and answers the call.',
-        'Workforce passes the delivery question to the service team.']
-  };
+  const captions=["Die Workforce übernimmt die Gesprächsdaten und trägt den Termin für Donnerstag um 14:30 Uhr im Kalender ein.", "Die Workforce prüft die Öffnungszeiten für Donnerstag und antwortet am Telefon.", "Die Workforce gibt die Frage zum Liefertermin an den Service weiter."];
   const locale=()=>document.documentElement.lang==='de'?'de':'en';
   let live=true,shown=false,frame=0,request=0,loaded='',selected=-1,deck=[];
   function choose(){
@@ -32,10 +25,8 @@
     selected=deck.shift();
   }
   function updateCopy(){
-    const de=locale()==='de';
-    const action=de?'Workflow zeigen':'Show workflow';
-    cue.setAttribute('aria-label',shown?(de?'Nächstes Beispiel':'Next example'):action);
-    preview.setAttribute('aria-label',captions[locale()][Math.max(0,selected)]);
+    cue.setAttribute('aria-label',shown?'Nächstes Beispiel':'Workflow zeigen');
+    preview.setAttribute('aria-label',captions[Math.max(0,selected)]);
   }
   function prepare(){
     const code=locale()+'-'+names[selected],simple=!!rest();

@@ -35,6 +35,14 @@
   letter-spacing:-.036em;
   text-wrap:balance;
 }
+#cookie-auswahl #cookie-frage:not([hidden]) { display:flex; align-items:flex-start; }
+#cookie-auswahl .cookie-emoji {
+  font: normal 1.1em/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  letter-spacing: 0;
+  display: inline-block;
+  margin-inline-end: .36em;
+  flex:none;
+}
 #cookie-auswahl p {grid-column:1;margin:0;color:#363638;font:inherit;text-wrap:pretty}
 #cookie-auswahl .cookie-hinweis {color:#505052;font-size:13px}
 #cookie-auswahl .cookie-aktionen {

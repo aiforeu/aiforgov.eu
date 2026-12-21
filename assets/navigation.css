@@ -124,7 +124,7 @@ html.global-menu-open { overflow: hidden; overscroll-behavior: none; }
 [data-company-footer] .footer-funding img { display: block; width: 100%; height: auto; max-width: 240px; }
 [data-company-footer] .footer-partner { display: block; margin-top: 17px; padding-top: 18px; border-top: 1px solid #444; }
 [data-company-footer] .footer-partner img { max-width: 140px; }
-[data-company-footer] .footer-wordmark { color: #343434; font: 600 clamp(55px,19.8vw,310px)/.85 var(--nav-font); letter-spacing: -.075em; text-align: center; margin: 0; padding: 0 12px 30px; overflow: hidden; }
+[data-company-footer] .footer-wordmark { color: #343434; font: 600 clamp(27.5px,9.9vw,155px)/.85 var(--nav-font); letter-spacing: -.075em; text-align: center; margin: 0; padding: 0 12px 30px; overflow: hidden; }
 [data-company-footer] .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 24px; border-top: 1px solid #363636; padding-block: 22px; font: 400 13px/1.5 var(--nav-font); color: #bdbdbd; }
 [data-company-footer] .footer-bottom > div { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 @media (max-width: 900px) { [data-company-footer] .footer-top { grid-template-columns: 1fr 1fr; gap: 30px; } [data-company-footer] .wrap { padding-inline: 24px; } }
@@ -169,3 +169,50 @@ html.global-menu-open { overflow: hidden; overscroll-behavior: none; }
   .global-navigation .nav-panel-projects {width:212px;padding:8px;inset-inline-start:-20px}
   .nav-panel-projects .nav-links a {min-height:44px;padding-inline:11px}
 }
+
+/* A quiet underline identifies text links even on touch screens. */
+body main :is(a.cine-link, a.book-direct, .home-quote figcaption a, .ap-product h3 a, a.contact-person-link, a.traffic-research-press, .blog-vertrauen-teil a, a.local-privacy, .portfolio-link h2, .software-project li a h2, .case-index-list a, .wf-neighbor, .wf-neighbors a, a.wf-link, a.wf-onward strong, .journal .blog-eintrag strong) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 36%, transparent);
+  text-underline-offset: .21em;
+  text-decoration-skip-ink: auto;
+}
+body main :is(a.cine-link, a.book-direct, .home-quote figcaption a, .ap-product h3 a, a.contact-person-link, a.traffic-research-press, .blog-vertrauen-teil a, a.local-privacy, .case-index-list a, .wf-neighbor, .wf-neighbors a, a.wf-link):is(:hover,:focus-visible),
+body main :is(.portfolio-link, .software-project li a, a.wf-onward, .journal .blog-eintrag a):is(:hover,:focus-visible) :is(h2,strong) {
+  text-decoration-color: currentColor;
+}
+
+/* The receiver appears when the first spoken line begins. */
+.appointment-art .call-object > * {grid-area:1/1}
+.appointment-art .call-handset {
+  font: normal min(37cqw,184px)/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",emoji;
+  letter-spacing:0;
+  filter:drop-shadow(0 1px 12px #fff2);
+  user-select:none;
+}
+.appointment-art .call-object:not([data-answered="true"]) .call-handset,
+.appointment-art .call-object[data-answered="true"] .co-object {visibility:hidden}
+@media (prefers-reduced-motion:no-preference) {
+ .appointment-art .call-object > * {transition:opacity .2s ease,visibility .2s}
+ .appointment-art .call-object:not([data-answered="true"]) .call-handset,
+ .appointment-art .call-object[data-answered="true"] .co-object {opacity:0}
+}
+
+/* Keep the active state of section links and the selected case, with no trailing glyph. */
+body main .manual-contents a span:only-child,
+body main .case-order button>span:only-child {
+  opacity:1;
+  font:inherit;
+  margin:0;
+  transform:none;
+  transition:none;
+}
+body main .manual-contents a:is([aria-current],:hover,:focus-visible),
+body main .case-order button:is(:hover,:focus-visible)>span {
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.2em;
+}
+body main .case-order button {grid-template-columns:minmax(0,1fr)}
+body main .wf-neighbor span:only-child {margin:0}

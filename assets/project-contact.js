@@ -14,7 +14,8 @@
   const params=new URLSearchParams(location.search);
   const integration=params.get('integration')?.trim().replace(/[\r\n]/g,' ').slice(0,80);
   const offer=params.get('angebot')==='kreuzung';
-  const name=params.get('thema');
+  const topicName=params.get('thema');
+  const name=/^voice(?: besprechen)?$/i.test(topicName) ? 'Telefonie' : topicName;
   const requested=offer||['VerkehrsOS','VerkehrsAI'].includes(name)?'AIFOREU Traffic':name;
   if(requested){
     const option=[...topic.options].find(o=>o.value.toLowerCase().startsWith(requested.toLowerCase()));
