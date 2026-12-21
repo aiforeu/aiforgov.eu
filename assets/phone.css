@@ -1,0 +1,121 @@
+/* One call, one set of controls. The chapter below the wand is continuous. */
+.vc-page {--vc-signal:#39393c;--vc-bg:#f5f5f4;--vc-surface:#f6f6f5;--night:#101012;--tint:#f6f6f5;--vc-accent:#171719}
+.vc-page main .landing-hero {
+  color:#141414;background:linear-gradient(180deg,#fff 0%,#fcfcfc 35%,#f2f2f2 54%,#cececf 68%,#626264 82%,#29292b 90%,#101012 99%);
+}
+.vc-page .landing-hero .hero-copy > p {color:#454547}
+.pickup-hidden {
+  position:absolute!important;overflow:hidden!important;clip-path:inset(50%)!important;
+  width:1px!important;height:1px!important;white-space:nowrap!important;padding:0!important;margin:0!important;
+}
+#demo.pickup{
+ position:relative;display:grid;grid-template-columns:100%;justify-items:center;align-content:center;
+ margin:19px auto 0;width:min(100%,650px);padding:0;scroll-margin-top:100vh;color:#151518
+}
+#demo.pickup [hidden],.vc-page main [data-product-scene][hidden]{display:none!important}
+#demo.pickup button{color:inherit;background:transparent;border:none;box-shadow:none;text-decoration:none;border-radius:0;cursor:pointer}
+#demo.pickup button:focus-visible{outline:2px solid #141414;outline-offset:4px}
+#demo.pickup .pickup-sound{position:relative;display:flex;align-items:center;justify-content:center;gap:14px}
+#demo.pickup .pickup-sound .button{margin:0;min-height:51px;justify-content:center}
+#demo.pickup .demo-play{
+ display:grid;place-items:center;flex:none;padding:0;width:54px;height:54px;
+ border-radius:50%;background:#fff;color:#161616;border:1px solid #1616163d;
+ transition:transform .28s ease,background .26s;position:relative
+}
+#demo.pickup .demo-play:is(:hover,:focus-visible),#demo.pickup.is-playing .demo-play{transform:scale(1.05);background:#1b1b1d;color:white}
+#demo.pickup .demo-play:active{transform:scale(.97)}
+#demo.pickup .demo-play:before{display:none}
+#demo.pickup .pickup-bell{display:block;width:94%;height:auto;overflow:visible}
+.pickup-handle {transform-origin:center}
+.pickup-pause,.pickup:is(.is-playing,[data-call-phase="paused"]) .pickup-chime,
+.pickup.is-playing .pickup-handle {display:none}
+.pickup.is-playing .pickup-pause {display:block}
+#demo.pickup .demo-tabs {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px clamp(18px,2.4vw,36px);padding:0;margin:8px 0 0;border:none;background:none;width:100%}
+#demo.pickup .demo-tabs button {display:block;flex:0 1 auto;padding:10px 0;min-height:44px;width:auto;color:#474747;font:520 15px/1.35 var(--body);white-space:normal;overflow-wrap:anywhere;letter-spacing:0;border-bottom:1px solid transparent}
+#demo.pickup .demo-tabs button[aria-pressed=true],#demo.pickup .demo-tabs button:hover {color:#101010;border-bottom-color:currentColor}
+#demo.pickup .demo-tabs button::after,#demo.pickup .demo-read::after {display:none}
+#demo.pickup .demo-read {position:absolute;top:4px;right:clamp(0px,5%,24px);width:40px;display:grid;place-items:center;min-height:44px;color:#454547;margin:0;padding:0}
+#demo.pickup[data-call-phase=idle]:not(.reading) .demo-read:not(:focus-visible) {opacity:0;pointer-events:none}
+#demo.pickup .demo-read:is(:hover,[aria-expanded=true]) {color:#000}
+#demo.pickup .demo-stage {
+  width:min(100%,630px);background:none;box-shadow:none;border:0;padding:0 20px;overflow:auto;
+  max-height:min(42vh,392px);height:auto;margin:14px 0 0;outline-offset:6px;background:#fff;border:1px solid #1112;border-radius:6px;overscroll-behavior:contain;
+}
+#demo.pickup .demo-conversation {padding:0;margin:0;display:block;list-style:none}
+#demo.pickup .demo-line {padding:0;border:0;display:block;opacity:1;text-align:center;background:none}
+#demo.pickup .demo-line p {color:#141414;font:480 clamp(20px,2.15vw,32px)/1.33 var(--body);letter-spacing:-.025em;margin:8px 0 0;text-wrap:balance}
+#demo.pickup .demo-speaker {color:#515154;font:500 14px/1.4 var(--body);display:block;text-transform:none;letter-spacing:0}
+#demo.pickup:not(.reading) .demo-stage {min-height:7.8em}
+#demo.pickup:not(.reading) .demo-line:not(.is-speaking) {display:none}
+#demo.pickup.reading .demo-stage {outline:none}
+#demo.pickup.reading .demo-line {text-align:left;border-top:1px solid #0002;padding-block:16px}
+#demo.pickup.reading .demo-line p {font-size:clamp(16px,1.25vw,19px);margin-top:5px;text-wrap:pretty}
+#demo.pickup .demo-error {margin:24px 0 0;text-align:center;color:#151515}
+@keyframes receive-call {0%,6%,20%,27%,40%,100% {transform:rotate(0)}9%,15%,30%,36%{transform:rotate(-11deg)}12%,18%,33%,39%{transform:rotate(9deg)}}
+@keyframes chime {0%,6%,26%,45%,100%{opacity:0}13%,21%,32%,39%{opacity:1}}
+@media(prefers-reduced-motion:no-preference) {
+ .pickup[data-call-phase="idle"]:not(.reading) .pickup-handle {animation:receive-call 3.65s ease infinite}
+ .pickup[data-call-phase="idle"]:not(.reading) .pickup-chime path {animation:chime 3.65s ease infinite}
+ .pickup[data-call-phase="idle"] .pickup-chime path:nth-child(2) {animation-delay:.105s}
+ .pickup[data-call-phase="idle"] .pickup-chime path:nth-child(3) {animation-delay:.21s}
+}
+.vc-page .tint-section,.vc-page .scene-light {background-color:#f6f6f5}
+.vc-page .tint-section .usecase-summary article {background:none;box-shadow:none}
+.vc-page .voice-more {width:min(1120px,calc(100% - 2 * clamp(24px,6vw,84px)));margin:auto;padding:clamp(55px,7vw,100px) 0}
+.voice-more > details {border-top:1px solid #d5d5d5;margin:0;scroll-margin-top:calc(var(--global-header-height,80px) + 10px)}
+.voice-more > details:last-child {border-bottom:1px solid #d5d5d5}
+.voice-more > details > summary {
+ cursor:pointer;list-style:none;padding:26px 0;display:flex;gap:20px;justify-content:space-between;align-items:center;
+ color:#171717;font:540 clamp(23px,2.4vw,36px)/1.19 var(--vc-heading);letter-spacing:-.035em;
+}
+.voice-more > details > summary::-webkit-details-marker {display:none}
+.voice-more > details > summary:after {content:"+";font:350 29px/1 var(--vc-heading)}
+.voice-more > details[open] > summary:after {content:"−"}
+.voice-more section, .voice-more .wrap {width:100%;max-width:none;padding-inline:0;margin-inline:auto;min-width:0}
+.voice-more > details > section {padding-block:26px 44px}
+.voice-more .tint-section {background:none}
+.voice-more .section-heading h2,.voice-more .feature-copy h2 {font-size:clamp(22px,2.5vw,36px)}
+.voice-more .faq-layout {align-items:start}
+.voice-more .faq-item p {font-size:16px}
+.voice-more .calculator * {accent-color:#212122}
+.voice-more .calculator :is(.calculator-inputs,.calculator-results,article) {box-shadow:none}
+.vc-page .closing .closing-inner {justify-content:space-between;align-items:center}
+.vc-page .closing .closing-inner h2 {max-width:16ch}
+@media(max-width:600px){
+ #demo.pickup {margin-top:15px;padding-inline:0}
+ #demo.pickup .demo-read {right:0}
+ #demo.pickup .demo-tabs {gap:4px 20px}
+ #demo.pickup .demo-tabs button {font-size:14px}
+ #demo.pickup .demo-stage {margin-top:24px}
+ .voice-more>details>summary {padding:19px 0}
+}
+@media(prefers-reduced-motion:reduce){#demo.pickup .demo-play {transition:none}}
+
+.vc-page .voice-more > details > p{max-width:65ch;color:#434347;line-height:1.55;font-size:clamp(16px,1.34vw,20px);margin:0 0 26px}
+.vc-page .voice-more > details > .local-privacy{display:inline-flex;align-items:center;gap:8px;margin-bottom:25px;font-weight:550}
+.vc-page .landing-hero .hero-copy .vc-eyebrow{letter-spacing:0;font:530 15px/1.35 var(--body)}
+.vc-page .landing-hero:has(.reading) {background:linear-gradient(180deg,#fff 0%,#f7f7f7 65%,#101012 99%)}
+.vc-page .landing-hero .pickup .demo-tabs {z-index:1}
+.vc-page .landing-hero+.home-audio {display:none}
+.vc-page main .landing-hero .vc-phrases q{line-height:1.32}
+.vc-page .voice-more > details > summary{font-size:clamp(19px,2.1vw,30px)}
+.vc-page .voice-more > details > summary:after{font-size:1.04em}
+.vc-page .voice-more .calculator button{color:#161616}
+@media (max-width:445px){.vc-page .hero-copy .vc-eyebrow{font-size:13px}}
+@media (max-width:379px){
+ #demo.pickup .pickup-sound{gap:9px}
+ #demo.pickup .pickup-sound .button{padding-inline:13px}
+ #demo.pickup .demo-read{width:32px}
+ #demo.pickup .demo-tabs{gap:14px}
+}
+#demo.pickup .pickup-sound [data-continue-call] {
+  white-space:normal;overflow-wrap:anywhere;text-wrap:balance;line-height:1.3;
+  min-height:50px;height:auto;padding-block:12px;
+}
+#demo.pickup .pickup-sound [data-continue-call]:focus-visible {outline:2px solid #171717;outline-offset:4px}
+#demo.pickup .pickup-sound {max-width:calc(100% - 78px)}
+#demo.pickup .demo-play {flex-shrink:0}
+@media (max-width:380px) {
+ #demo.pickup .pickup-sound {max-width:calc(100% - 62px)}
+ #demo.pickup .pickup-sound [data-continue-call] {font-size:14px;padding-inline:12px}
+}

@@ -13,7 +13,6 @@
   <url><loc>https://aiforgov.eu/blog-verkehrszaehlung-kamera-datenschutz.html</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://aiforgov.eu/blog-verkehrszaehlung-knotenstrom.html</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://aiforgov.eu/anyuse.html</loc></url>
-  <url><loc>https://aiforgov.eu/automatisierungen.html</loc></url>
   <url><loc>https://aiforgov.eu/blog-workforce-plattform.html</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://aiforgov.eu/blog-angebotspruefung-automatisieren.html</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://aiforgov.eu/blog-code-aenderungen-ki-agenten-pruefen.html</loc><lastmod>2026-11-24</lastmod></url>
@@ -32,24 +31,22 @@
   <url><loc>https://aiforgov.eu/blog.html</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://aiforgov.eu/datenschutz.html</loc></url>
   <url><loc>https://aiforgov.eu/impressum.html</loc></url>
-  <url><loc>https://aiforgov.eu/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://aiforgov.eu/ive.html</loc></url>
-  <url><loc>https://aiforgov.eu/kontakt.html</loc></url>
-  <url><loc>https://aiforgov.eu/projekte.html</loc></url>
-  <url><loc>https://aiforgov.eu/terminbeispiel.html</loc></url>
-  <url><loc>https://aiforgov.eu/unternehmen.html</loc></url>
-  <url><loc>https://aiforgov.eu/verkehrsai.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://aiforgov.eu/workflow-beispiele.html</loc></url>
-  <url><loc>https://aiforgov.eu/workforce/about/</loc></url>
+  <url><loc>https://aiforgov.eu/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://aiforgov.eu/projekte/ive/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://aiforgov.eu/kontakt.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://aiforgov.eu/projekte/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://aiforgov.eu/unternehmen.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://aiforgov.eu/projekte/traffic/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://aiforgov.eu/workflow-beispiele.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://aiforgov.eu/workforce/compare/</loc></url>
-  <url><loc>https://aiforgov.eu/workforce/desktop/</loc></url>
+  <url><loc>https://aiforgov.eu/workforce/desktop/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://aiforgov.eu/workforce/features/</loc></url>
   <url><loc>https://aiforgov.eu/workforce/for/developers/</loc></url>
   <url><loc>https://aiforgov.eu/workforce/for/founders/</loc></url>
   <url><loc>https://aiforgov.eu/workforce/for/operations/</loc></url>
   <url><loc>https://aiforgov.eu/workforce/for/sales/</loc></url>
   <url><loc>https://aiforgov.eu/workforce/for/support/</loc></url>
-  <url><loc>https://aiforgov.eu/workforce/</loc></url>
+  <url><loc>https://aiforgov.eu/workforce/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://aiforgov.eu/workforce/security/</loc></url>
   <url><loc>https://aiforgov.eu/workforce/use-cases/api-for-everything/</loc></url>
   <url><loc>https://aiforgov.eu/workforce/use-cases/customer-support/</loc></url>
@@ -57,17 +54,12 @@
   <url><loc>https://aiforgov.eu/workforce/use-cases/enterprise-helpdesk/</loc></url>
   <url><loc>https://aiforgov.eu/workforce/use-cases/generate-knowledge/</loc></url>
   <url><loc>https://aiforgov.eu/workforce/use-cases/healthcare/</loc></url>
-  <url><loc>https://aiforgov.eu/workforce/use-cases/</loc></url>
+  <url><loc>https://aiforgov.eu/workforce/use-cases/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://aiforgov.eu/workforce/use-cases/invoice-processing/</loc></url>
   <url><loc>https://aiforgov.eu/workforce/use-cases/livechat/</loc></url>
   <url><loc>https://aiforgov.eu/workforce/use-cases/personal-assistant/</loc></url>
   <url><loc>https://aiforgov.eu/workforce/use-cases/sales-booking/</loc></url>
-  <url><loc>https://aiforgov.eu/workforce/workflows/</loc></url>
-  <url><loc>https://aiforgov.eu/voice/faq.html</loc></url>
-  <url><loc>https://aiforgov.eu/voice/funktionen.html</loc></url>
-  <url><loc>https://aiforgov.eu/voice/</loc></url>
-  <url><loc>https://aiforgov.eu/voice/pilot.html</loc></url>
-  <url><loc>https://aiforgov.eu/voice/roi-rechner.html</loc></url>
-  <url><loc>https://aiforgov.eu/voice/sicherheit.html</loc></url>
+  <url><loc>https://aiforgov.eu/workforce/workflows/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://aiforgov.eu/voice/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://aiforgov.eu/pressemitteilung-ai4eu-traffic.html</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>

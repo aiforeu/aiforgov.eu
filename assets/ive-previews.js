@@ -37,7 +37,7 @@
     frame.tabIndex = -1;
     frame.setAttribute('aria-hidden', 'true');
     frame.inert = true;
-    const params = new URLSearchParams({ scene: p.host.dataset.ivePreview, theme: p.host.dataset.iveTheme || 'light', minScale: '1' });
+    const params = new URLSearchParams({ scene: p.host.dataset.ivePreview, theme: p.host.dataset.iveTheme || 'light', minScale: String(p.host.clientWidth < 350 ? .55 : p.host.clientWidth < 630 ? .62 : .74) });
     frame.src = `assets/ive/demo/r5/frame.html?${params}`;
     p.frame = frame;
     p.host.append(frame);

@@ -1,0 +1,60 @@
+/* One window for the four views of IVE. */
+.page-ive .ive-intro, .page-ive .dev-ive-hero > .wrap {
+  width:min(1220px,calc(100% - 2 * clamp(24px,6vw,92px)));
+  max-width:none; margin-inline:auto;padding-inline:0;
+}
+.ive-intro {display:grid;grid-template-columns:1.04fr 1fr;gap:6%;align-items:end;padding-block:clamp(50px,6vw,96px) clamp(38px,4vw,70px)}
+.ive-intro img {width:86px;height:auto;display:block;margin:0 0 16px -5px}
+.page-ive .ive-intro h1 {margin:0;max-width:14ch; font:550 clamp(42px,4.75vw,73px)/1.045 var(--display);letter-spacing:-.05em;color:#121212;text-wrap:balance;overflow-wrap:normal;hyphens:manual}
+.page-ive .ive-intro .film-hero-lead {max-width:45ch;margin:0;color:#464646;font:400 clamp(17px,1.4vw,20px)/1.52 var(--body);text-wrap:pretty}
+.ive-actions {display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin:26px 0 5px}
+.page-ive .ive-actions a {display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;text-decoration:none;min-height:48px;color:#161616;font:550 15px/1.35 var(--body)}
+.page-ive .ive-actions .film-hero-button {background:#121212;color:white;border-radius:4px;padding:12px 20px}
+.page-ive .ive-actions .film-hero-button:hover {background:#373737}
+.page-ive .ive-actions .film-hero-link {padding:0;background:none}
+.page-ive .ive-actions .film-hero-link:hover {text-decoration:underline;text-underline-offset:.28em}
+.page-ive .dev-ive-hero {background:#fff;margin:0;padding:0 0 clamp(20px,4vw,52px);border:0}
+.page-ive #ive-entdecken {background:none;border:0;box-shadow:none;padding:0;border-radius:0;color:#151515;overflow:visible}
+.page-ive #ive-entdecken .dev-tabs {display:flex;flex-wrap:wrap;background:none;padding:0;border:0;gap:4px clamp(16px,2.4vw,36px);margin:0 0 14px}
+#ive-entdecken .dev-tabs[hidden] {display:none!important}
+.page-ive #ive-entdecken .dev-tabs button {font:540 15px/1.35 var(--body);padding:8px 0 12px;min-height:46px;color:#646464;background:none;border:0;border-radius:0;box-shadow:none;text-align:left;flex:0 1 auto}
+.page-ive #ive-entdecken .dev-tabs :is(button:hover,button[aria-selected="true"]) {color:#121212;box-shadow:inset 0 -2px #141414}
+.page-ive #ive-entdecken :focus-visible {outline:2px solid #222;outline-offset:3px}
+#ive-entdecken .dev-screen-panel figure {position:relative;background:transparent;margin:0}
+.page-ive #ive-entdecken .dev-screen-image {border-radius:9px;overflow:hidden;border:1px solid #d5d6d9;background:#f6f7f9;margin:0;width:100%;box-shadow:0 14px 40px -26px #16233442,0 2px 6px #16233408}
+.page-ive #ive-entdecken .dev-screen-image-focus {background:#f5f5f6}
+.page-ive #ive-entdecken .dev-screen-panel figcaption {min-height:0;padding:26px 24px 24px 0;background:none;border:0;display:block}
+.page-ive #ive-entdecken .dev-screen-panel figcaption h2 {color:#161616;font:580 clamp(19px,1.6vw,24px)/1.25 var(--display);letter-spacing:-.02em}
+.page-ive #ive-entdecken .dev-screen-panel figcaption :is(p,a) {color:#4d4d4d;max-width:68ch;font:400 16px/1.5 var(--body);margin:8px 0 0}
+#ive-entdecken .ive-preview-toggle {color:#333}
+#ive-entdecken .dev-screen-panel figure:has(.ive-preview-toggle) {display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto}
+#ive-entdecken .dev-screen-image {grid-area:1/1/2/-1}
+#ive-entdecken .ive-preview-toggle {position:static;grid-area:2/2;align-self:start;margin:17px 0 0}
+.page-ive #ive-entdecken .dev-screen-panel figcaption {grid-area:2/1}
+@media(max-width:900px){
+ .ive-intro {grid-template-columns:1fr;gap:18px}
+ .page-ive .ive-intro h1 {max-width:20ch;font-size:clamp(39px,7vw,60px)}
+ .page-ive .ive-intro .film-hero-lead {max-width:53ch}
+ .ive-intro img {width:72px;margin-bottom:10px}
+ .ive-actions {margin:19px 0 0}
+ .page-ive .ive-actions a {font-size:14px}
+ .page-ive #ive-entdecken .dev-screen-image {aspect-ratio:1.53}
+}
+@media(max-width:649px) {
+ .ive-intro {padding-block:32px 26px}
+ .page-ive .ive-intro h1 {max-width:15ch;font-size:clamp(31px,9vw,45px)}
+ .page-ive .ive-intro .film-hero-lead {font-size:16px}
+ .ive-actions {gap:6px 16px}
+ .page-ive .ive-actions a {gap:8px;font-size:14px}
+ .page-ive .ive-actions .film-hero-button {padding:10px 14px}
+ .page-ive #ive-entdecken .dev-tabs {display:grid;grid-template-columns:auto auto;column-gap:18px;row-gap:0;margin-bottom:12px}
+ .page-ive #ive-entdecken .dev-tabs button {font-size:14px;min-height:44px;white-space:normal;overflow-wrap:anywhere;justify-content:start;padding:9px 0}
+ .page-ive #ive-entdecken .dev-screen-panel figcaption {padding:18px 0;grid-area:3/1/4/-1}
+ #ive-entdecken .ive-preview-toggle {min-height:44px;margin:4px 0 -14px}
+ .page-ive #ive-entdecken .dev-screen-image {aspect-ratio:360/438;min-height:0}
+ .page-ive #ive-entdecken .dev-screen-image-focus {min-height:425px}
+}
+@media(max-width:349px) {
+ .page-ive #ive-entdecken .dev-screen-image {aspect-ratio:280/387}
+ .page-ive #ive-entdecken .dev-tabs {grid-template-columns:minmax(85px,1fr) minmax(0,1.57fr);gap:0 9px}
+}

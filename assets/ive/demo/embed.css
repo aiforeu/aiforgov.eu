@@ -1,0 +1,98 @@
+/* In the site window, use the whole viewport for the editor. All controls
+   that run, pause or inspect a workflow are the demo's own buttons. */
+[data-demo=editor]>.x-panel{margin:0;border:0;border-radius:0;box-shadow:none}
+[data-demo=editor]>.x-panel>:first-child,[data-demo=zoom],
+[data-demo=editor]>.x-panel>:nth-child(2)>:last-child>:not([data-demo]),
+[data-demo=deactivate],[data-demo=save],[data-demo=delete],
+[data-demo=canvas]+div{display:none}
+[data-demo=canvas]{cursor:default}
+[data-demo=canvas]>div:has(>[data-demo^=node-]){transition:none!important}
+[data-demo=editor]>.x-panel>:nth-child(2){min-height:54px}
+[data-demo=editor]>.x-panel>:nth-child(2) button{min-height:31px}
+[data-demo=editor]>.x-panel>:nth-child(2) :is(input,button){font-size:13px}
+[data-demo=editor]>.x-panel>:nth-child(2) button:focus-visible{outline:2px solid #224882}
+[data-demo=editor] input{min-width:0}
+@media(max-width:750px){
+ [data-demo=editor]>.x-panel>:nth-child(2){display:grid;grid-template-columns:1fr;gap:7px;padding:10px 12px}
+ [data-demo=editor]>.x-panel>:nth-child(2)>div{gap:7px}
+ [data-demo=editor]>.x-panel>:nth-child(2)>:first-child{padding-right:34px}
+ [data-demo=editor]>.x-panel>:nth-child(2)>:first-child>span{display:none}
+ [data-demo=editor] input{width:100%!important}
+ [data-demo=editor-close]{position:absolute;top:9px;right:10px;width:33px;display:grid;place-items:center}
+ [data-demo=editor] [data-demo=cycle]{font-size:11px}
+ [data-demo=run-window]>.x-panel{margin:0}
+}
+@media(max-width:470px){
+ [data-demo=editor] [data-demo=cycle]{display:none}
+ [data-demo=editor]>.x-panel>:nth-child(2) button{min-height:35px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+/* The board keeps its four conversations legible even when the embed is
+   shorter than an app window. Full tools are still available in each session. */
+.ive-grid-tile:has(.ive-chat-question) .ive-chat-composer--tile,
+.ive-grid-tile .ive-chat-question [data-choice-kind=persistent]{display:none}
+.ive-grid-tile .ive-chat-question{padding:12px 14px}
+.ive-grid-tile .ive-chat-question .ive-chat-question-choices{margin-top:7px;gap:6px}
+.ive-grid-tile .ive-chat-question button{min-height:30px}
+.ive-grid-tile .ive-chat-question-description{margin:4px 0}
+.ive-grid-tile .ive-chat-question [data-choice-kind]{padding-block:5px}
+@media (max-height:730px){
+ .ive-grid-tile .ive-chat-strip--tile,.ive-grid-tile .ive-aside-entry,
+ .x-sidebar .ive-nav-group--setup{display:none}
+ .ive-grid-tile .ive-conversation-layout{padding-block:6px}
+}
+@media(max-height:519px){
+ .ive-session-main .ive-chat-controls,.ive-session-main .ive-aside-entry,
+ .ive-session-main:has(.ive-chat-question) .ive-conversation>div.absolute:not([data-demo]){display:none}
+ .ive-session-main .ive-conversation:has(.ive-chat-question)>.overflow-y-auto{padding-bottom:10px!important}
+ .ive-session-main .ive-chat-question [data-choice-kind=persistent]{display:none}
+ .ive-session-main .ive-chat-question{padding:10px 12px}
+ .ive-session-main .ive-chat-question-description{margin-block:3px}
+ /* Keep the native two-file review and the diff visible together. */
+ div:has(>[data-demo-review-panel-diff]){min-height:0}
+ div:has(>div>[data-demo-review-panel-diff]){padding:8px;min-height:0}
+ div:has(>div>[data-demo-review-panel-diff])>div:first-child{margin-bottom:6px}
+ div:has(>div>[data-demo-review-panel-diff])>div:nth-child(2){max-height:82px;margin-bottom:6px}
+ div:has(>div>[data-demo-review-panel-diff])>div:nth-child(2)>:not(:has([data-demo-review-file])){display:none}
+ div:has(>[data-demo-review-panel-diff])>div:first-child{padding-block:1px}
+ [data-demo-review-panel-diff]{min-height:112px}
+}
+
+/* The original wide hero shows a single scrollable row. In this overview,
+   four simultaneous sessions stay in a stable two-by-two arrangement. */
+[data-terminal-grid]:has(>:nth-child(4)):not(:has(>:nth-child(5))){
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-auto-rows:minmax(210px,1fr)!important
+}
+@media(max-height:595px){
+ .x-sidebar .ive-nav-group:not(.ive-nav-group--setup) [data-nav=knowledge],
+ .x-sidebar .ive-nav-group:not(.ive-nav-group--setup) [data-nav=home]{display:none}
+ .ive-grid-tile .ive-chat-question{padding-block:7px}
+}
+[data-terminal-grid]>.ive-grid-tile:only-child:has(.ive-chat-question) .ive-terminal-expand,
+[data-terminal-grid]>.ive-grid-tile:only-child:has(.ive-chat-question) .ive-session-close{display:none}
+
+#stage:has([data-demo=cycle]) .ive-toasts{pointer-events:none}
+#stage:has([data-demo=cycle]) .ive-notice{pointer-events:none}
+#stage:has([data-demo=cycle]) .ive-notice-close{pointer-events:auto}
+[data-demo=cycle]{color:#575e69}
+@media(max-width:470px){
+ [data-demo=editor] [data-demo=cycle]:has(~[data-demo=run-detail]){order:1}
+ [data-demo=editor] [data-demo=run]~[data-demo=cycle]{display:block;max-width:107px;line-height:1.35}
+}
+
+/* Keep the command and both answers in the short bottom pane. Earlier
+   messages and exact request details remain accessible by scrolling. */
+.ive-grid-tile:not(:only-child) [data-session-scroll]{padding-block:3px}
+.ive-grid-tile:not(:only-child) .ive-conversation-layout{padding-block:0}
+.ive-grid-tile:not(:only-child) .ive-chat-question{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+ gap:3px 8px;padding:5px 12px;margin:6px 0 0
+}
+.ive-grid-tile:not(:only-child) .ive-chat-question-heading,
+.ive-grid-tile:not(:only-child) .ive-chat-request-details{grid-column:1/-1;margin:0}
+.ive-grid-tile:not(:only-child) .ive-chat-question-description{grid-area:2/1;margin:0}
+.ive-grid-tile:not(:only-child) .ive-chat-question-choices{grid-area:2/2;margin:0;gap:6px}
+.ive-grid-tile:not(:only-child) .ive-chat-question [data-choice-kind]{padding-inline:10px}

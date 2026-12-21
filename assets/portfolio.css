@@ -1,0 +1,171 @@
+/* Projects follow the same measure, type and white space as the landing page. */
+.portfolio,.ive-show,.ive-spot,.ive-live{box-sizing:border-box;color:#141414;font-family:var(--body,system-ui,sans-serif);text-align:left}
+.portfolio *,.ive-show *,.ive-spot *{box-sizing:border-box;min-width:0}
+.portfolio,.ive-show{width:min(1440px,100% - 2 * clamp(22px,4.4vw,80px));margin:auto;padding-block:clamp(48px,5.5vw,88px) clamp(74px,8.5vw,144px)}
+.portfolio h1,.ive-show h1,.ive-spot h3,.portfolio h2{color:#141414;margin:0;font:560 clamp(48px,5.1vw,80px)/1.045 var(--display,system-ui,sans-serif);letter-spacing:-.052em;text-wrap:balance;overflow-wrap:anywhere}
+.portfolio h1{margin-bottom:clamp(32px,3.8vw,60px)}
+.portfolio-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,54px)}
+.portfolio-index article,.ive-spot,.ive-live{scroll-margin-block-start:calc(var(--global-header-height,80px) + 32px)}
+.portfolio-link{display:block;color:inherit;text-decoration:none}
+.portfolio-cover{container:cover / inline-size;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:#efefef;aspect-ratio:1.55;border-radius:4px}
+.portfolio-cover .film-hero-media{position:absolute;inset:0;transform:none;width:100%;height:100%;margin:0;border-radius:0;animation:none;mask-image:none;opacity:1;max-width:none;box-shadow:none}
+.portfolio-cover .film-hero-media :is(img,video){object-position:72% 48%;filter:none}
+.portfolio-cover .film-hero-media:after,.portfolio-cover .film-hero-media:before{display:none}
+.portfolio-window{position:absolute;width:82%;background:#fff;box-shadow:0 6px 26px #0001,0 0 0 1px #0001;overflow:hidden;border-radius:clamp(6px,1.35cqi,12px);transform-origin:center}
+.portfolio-window picture,.portfolio-window img,.ive-print picture,.ive-print img{display:block;height:auto;width:100%}
+.portfolio h2{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 6px;font-size:clamp(26px,2.4vw,40px);letter-spacing:-.035em}
+.portfolio-arrow{font:400 .9em/1 var(--body);flex:none}
+.portfolio-link p{font:400 clamp(16px,1.3vw,20px)/1.45 var(--body);color:#545454;margin:0}
+.portfolio-credit{font:400 12px/1.5 var(--body);margin:clamp(30px,5vw,80px) 0 0;color:#626262;text-wrap:pretty}
+.portfolio-credit a{white-space:nowrap;color:inherit;text-decoration:underline;text-underline-offset:.18em}
+.portfolio-link:focus-visible,.ive-actions a:focus-visible,.iv-stage button:focus-visible{outline:2px solid #224882;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+ .portfolio-window,.portfolio-cover .film-hero-media,.portfolio-arrow{transition:transform .65s cubic-bezier(.16,.88,.26,1)}
+ .portfolio-link:is(:hover,:focus-visible) .portfolio-window{transform:translateY(-3%)}
+ .portfolio-link:is(:hover,:focus-visible) .film-hero-media{transform:scale(1.025)}
+ .portfolio-link:is(:hover,:focus-visible) .portfolio-arrow{transform:translate(2px,-2px)}
+}
+.ive-show{max-width:1220px;padding-top:clamp(30px,4.1svh,55px)}
+.ive-show > header,.ive-spot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:end;gap:clamp(38px,6.6vw,120px)}
+.ive-show > header{margin-bottom:clamp(26px,3.8svh,48px)}
+.ive-show h1{max-width:18ch;font-size:clamp(42px,3.6vw,55px);line-height:1.07;letter-spacing:-.046em}
+.ive-lockup{display:block;width:56px;height:auto;margin-bottom:14px}
+.ive-show-lead p,.ive-spot-copy p{color:#484848;text-wrap:pretty;overflow-wrap:anywhere;margin:0;max-width:52ch;font:400 clamp(16px,1.25vw,19px)/1.58 var(--body)}
+.ive-actions{margin-top:22px;display:flex;gap:10px 24px;align-items:center;flex-wrap:wrap}
+.ive-show .ive-actions a{display:inline-flex;align-items:center;gap:9px;min-height:45px;padding:0;color:#151515;font:550 15px/1.35 var(--body);text-decoration:none}
+.ive-show .ive-actions .film-hero-button{background:#121212;color:white;padding:11px 18px;border-radius:5px}
+.ive-show .ive-actions .film-hero-button:hover{background:#343434}
+.ive-show .ive-actions .film-hero-link:hover{text-decoration:underline;text-underline-offset:4px}
+.ive-spot{grid-template-columns:minmax(0,.81fr) minmax(0,1.19fr);align-items:center;margin-block:clamp(52px,6.2vw,96px) 0;padding-block:clamp(50px,5.5vw,88px);border-block-start:1px solid #dcdcdc}
+.ive-spot h3{line-height:1.12;letter-spacing:-.04em;font-size:clamp(32px,3.15vw,50px);max-width:18ch}
+.ive-spot-copy p{margin-block:20px;max-width:45ch}
+.ive-spot .ive-lockup{width:63px;margin-bottom:clamp(21px,1.6vw,32px)}
+@media(min-width:901px) and (max-height:820px){
+ .ive-show{padding-top:clamp(18px,3svh,25px)}
+ .ive-show>header{margin-bottom:22px;gap:4vw;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+ .ive-show h1{font-size:clamp(35px,3.2vw,41px)}
+ .ive-show .ive-lockup{width:47px;margin-bottom:10px}
+ .ive-show-lead p{font-size:16px;line-height:1.45;max-width:76ch}
+ .ive-show .ive-actions{margin-top:13px}
+}
+
+.ive-live{min-width:0;container:task / inline-size;isolation:isolate}
+.ive-live.has-ive .ive-print{display:none}
+.ive-print{border:1px solid #e1e2e4;border-radius:8px;overflow:hidden}
+.ive-live:has(.iv-stage) .ive-print{height:var(--demo-height)}
+.ive-live:has(.iv-stage) .ive-print :is(picture,img){height:100%;object-fit:cover;object-position:top}
+.ive-live-compact{width:min(100%,700px);justify-self:end}
+.iv-stage,.ive-print{--demo-height:clamp(520px,100svh - 329px,830px)}
+.iv-stage{
+ box-sizing:border-box;position:relative;inset:auto;display:none;
+ width:100%;height:var(--demo-height);max-width:none;max-height:none;
+ margin:0;padding:0;overflow:hidden;grid-template-rows:auto minmax(0,1fr);
+ color:#161616;background:#fff;border:1px solid #dcdde0;border-radius:10px;
+ box-shadow:0 12px 36px #16161609,0 1px 3px #16161609;
+ text-align:left;font:450 14px/1.4 var(--body);letter-spacing:-.01em;
+}
+@media(min-width:901px) and (max-height:820px){
+ .ive-live-workbench :is(.iv-stage,.ive-print){--demo-height:clamp(516px,100svh - 266px,565px)}
+}
+.ive-live-compact :is(.iv-stage,.ive-print){--demo-height:clamp(365px,67cqi,456px)}
+.ive-live.has-ive .iv-stage[open]{display:grid}
+.iv-stage:modal{position:fixed;inset:0;margin:auto;width:min(96vw,1830px);height:min(94dvh,1250px);box-shadow:0 23px 105px #0003}
+.iv-stage::backdrop{background:rgba(12,13,16,.68)}
+html:has(.iv-stage:modal){overflow:hidden}
+.ive-live:has(.iv-stage:modal){height:var(--resting-size)}
+.iv-stage button{cursor:pointer;appearance:none;display:flex;align-items:center;border:0;border-radius:0;color:inherit;background:transparent;font:inherit;text-align:start;padding:0;margin:0}
+.iv-stage button:focus-visible{outline-offset:-3px}
+.iv-tools{display:flex;align-items:stretch;gap:clamp(14px,2.4cqi,32px);padding-inline:clamp(14px,2.3cqi,28px) 8px;min-height:54px;border-bottom:1px solid #e2e3e5}
+.iv-tools .iv-view{font-weight:520;color:#5a5d61;position:relative}
+.iv-tools .iv-view:is([aria-pressed=true],:hover){color:#111}
+.iv-view[aria-pressed=true]::after{content:'';position:absolute;inset:auto 0 -1px;background:currentColor;height:2px}
+.iv-tools .iv-toggle{align-self:center;justify-content:center;flex:none;width:38px;height:38px;margin-inline-start:auto;border-radius:5px}
+.iv-toggle:hover{background:#f1f1f2}
+.iv-deck{position:relative;min-height:0;overflow:hidden;container:deck / inline-size}
+.iv-frame{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#fff}
+.iv-stage[data-tiles] .iv-frame{visibility:hidden}
+.iv-board:not([hidden]){display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;background:#f5f6f7;padding:0 10px 10px;overflow:auto;overscroll-behavior-x:contain}
+.iv-board-title,.iv-by,.iv-identity,.iv-indicator{display:flex;align-items:center}
+.iv-board-title{gap:10px;min-height:46px;padding:0 9px;color:#333}
+.iv-board-title strong{font-weight:600}
+.iv-count{font-size:12px;color:#64676d;padding-inline-start:10px;border-inline-start:1px solid #d0d1d2}
+.iv-cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(105px,1fr);gap:8px}
+.iv-board .iv-cell{display:grid;align-content:center;justify-items:start;gap:9px;padding:12px clamp(14px,3cqi,25px);
+ background:white;border:1px solid #e1e2e5;border-radius:6px;box-shadow:0 1px 2px #12121204}
+.iv-board .iv-cell:hover{border-color:#b4b6bb;background:#fdfdfd}
+.iv-by,.iv-indicator{font-size:12px;line-height:1.35;color:#565960;font-weight:450;gap:7px}
+.iv-name{font-size:clamp(15px,2.95cqi,20px);line-height:1.18;font-weight:540;letter-spacing:-.026em}
+.iv-indicator::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:#8c8f95}
+.iv-indicator[data-state=done]::before{background:none;border-radius:0;border:solid #2f7051;border-width:0 1.6px 1.6px 0;width:5px;height:9px;transform:translateY(-1px) rotate(45deg)}
+.iv-indicator[data-state=waiting]::before{background:#ac660d}
+.iv-indicator[data-state=running]::before{background:#2452cb}
+:is(.ive-live,.iv-overview) .ive-provider-logo{display:flex;flex:none;width:17px;height:17px}
+:is(.ive-live,.iv-overview) .ive-provider-logo img{max-width:100%;width:100%;height:100%;object-fit:contain;display:block}
+:is(.ive-live,.iv-overview) .ive-provider-logo .ive-provider-logo-dark{display:none}
+.iv-overview{padding:0 3.2cqi 1.5cqi;color:#222;font:520 clamp(11px,3.15cqi,21px)/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.02em}
+.iv-identity{height:11cqi;gap:2.8cqi}
+.iv-identity img{height:auto;width:9cqi}
+.iv-project{font-size:.92em;padding-inline-start:2.8cqi;border-inline-start:1px solid #dedfe1;color:#575859}
+.iv-summary{min-height:10.6cqi;border-top:1px solid #e6e6e6;display:flex;gap:1.75cqi;align-items:center}
+.iv-summary-task{flex:1}
+.iv-summary .iv-indicator{font-size:.82em;gap:1.3cqi}
+.iv-summary .iv-indicator::before{width:1.08cqi;height:1.08cqi}
+.iv-summary .iv-indicator[data-state=done]::before{width:.9cqi;height:1.65cqi}
+.iv-overview .iv-summary .ive-provider-logo{width:3.6cqi;height:3.6cqi}
+@media(prefers-reduced-motion:no-preference){
+ .iv-cell .iv-indicator[data-state=running]::before{animation:iv-pulse 2s ease-in-out infinite}
+ .iv-cell,.iv-view,.iv-toggle{transition:background .18s,border-color .18s,color .18s}
+}
+@keyframes iv-pulse{50%{opacity:.42}}
+@media(max-width:900px){
+ .ive-show > header,.ive-spot{grid-template-columns:1fr;gap:23px}
+ .ive-spot{gap:30px}
+ .ive-spot-copy p,.ive-show-lead p{max-width:60ch}
+ .ive-live-compact{width:100%;justify-self:stretch}
+ .ive-show .ive-lockup{width:52px;margin-bottom:12px}
+ .ive-actions{margin-top:18px}
+}
+@media(max-width:720px){
+ .ive-show>header{gap:15px;margin-bottom:24px}
+ .ive-show{padding-top:27px}
+ .ive-show .ive-actions{margin-top:13px}
+ .portfolio-index{grid-template-columns:1fr;gap:38px}
+ .portfolio h2{margin-top:16px}
+ .portfolio-cover{aspect-ratio:1.75}
+ .portfolio-window{width:88%}
+ .ive-show h1{font-size:clamp(36px,8vw,48px)}
+ .ive-show .ive-actions a{font-size:14px}
+ .ive-show .ive-actions .film-hero-button{padding:10px 14px}
+ .ive-actions{gap:7px 18px}
+ .ive-spot-copy p{margin-block:14px}
+ .ive-spot{padding-block:46px}
+}
+@container task (max-width:869px){
+ .ive-live :is(.iv-stage,.ive-print){--demo-height:clamp(407px,65cqi,535px)}
+ .iv-tools{min-height:49px}
+}
+@container task (max-width:509px){
+ .ive-live :is(.iv-stage,.ive-print){--demo-height:422px}
+ .iv-tools{font-size:13px;gap:14px;padding-inline:14px 5px}
+}
+@container task (max-width:340px){
+ .iv-tools{font-size:12px;gap:9px;padding-inline:10px 2px}
+ .iv-tools .iv-toggle{width:32px}
+}
+@container task (max-width:289px){
+ .iv-tools{font-size:11.5px;gap:7px;padding-inline:8px 0}
+ .iv-tools .iv-toggle{width:30px}
+}
+@container deck (max-width:509px){
+ .iv-cells{grid-template-columns:1fr;grid-auto-rows:minmax(71px,1fr);gap:6px}
+ .iv-board .iv-cell{grid-template-columns:auto 1fr;column-gap:13px;row-gap:5px;padding:8px 16px}
+ .iv-by{grid-row:span 2}
+ .iv-provider{display:none}
+ .iv-name{font-size:16px}
+ .iv-board-title{min-height:42px}
+ .iv-cell .iv-indicator{font-size:11.75px}
+}
+@media(max-width:599px){
+ .iv-stage:modal{width:100vw;height:100dvh;border-radius:0;padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom)}
+}
+@media print{.ive-live.has-ive .ive-print{display:block}.ive-live.has-ive .iv-stage[open]{display:none}}

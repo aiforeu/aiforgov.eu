@@ -1,0 +1,26 @@
+.wf-examples .offer-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+.wf-examples [data-offer-tab]{display:grid;justify-items:center;gap:8px;align-content:start;padding:4px 3px 14px;min-height:44px;font-size:clamp(15px,1.3vw,20px);overflow-wrap:anywhere;hyphens:auto}
+.wf-examples [data-offer-tab] img{width:clamp(86px,8vw,130px)}
+.wf-examples .wf-case-art img{width:min(72%,244px)}
+.wf-examples .review-transfer{min-width:0}
+.review-transfer .offer-transfer-stage,.review-transfer .offer-approval,.review-transfer .offer-exception{border-top:1px solid #d6d6d6;padding:20px 0}
+.review-transfer .offer-stage-label{font-size:12px;line-height:1.3;color:#616165;letter-spacing:.04em}
+.review-transfer h4{font:560 clamp(20px,1.9vw,28px)/1.2 var(--body);letter-spacing:-.03em;margin:8px 0 16px}
+.review-transfer :is(.offer-rule-list,.offer-record,.offer-approval-copy p,.offer-exception p){color:#48494a;line-height:1.55;font-size:16px;margin:6px 0 2px}
+.review-transfer .offer-record>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-block:2px}
+.review-transfer dd{margin:0;text-align:end;color:#121212;font-weight:530;overflow-wrap:anywhere}
+.review-transfer summary{cursor:pointer;line-height:1.5;font-weight:550}
+.wf-examples .wf-close .wf-width{grid-template-columns:minmax(0,1fr) max-content}
+@media(max-width:900px){
+ .wf-examples .offer-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 0}
+ .wf-examples [data-offer-tab]{padding:6px 2px 9px}
+ .wf-examples [data-offer-tab] img{display:none}
+}
+@media(max-width:520px){
+ .wf-examples [data-offer-tab]{font-size:14px;align-content:center}
+ .wf-examples .wf-case-art img{width:min(48%,180px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .wf-examples [data-enhanced] [data-offer-panel]:not([hidden]){animation:swap-example .36s ease-out both}
+ @keyframes swap-example{from{transform:translateY(5px);opacity:0}}
+}

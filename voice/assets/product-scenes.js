@@ -15,7 +15,7 @@
   const board=root.querySelector('.calendar-board'), packet=root.querySelector('.appointment-packet');
   const days=[...root.querySelectorAll('.calendar-day')], request=root.querySelector('.appointment-request'), event=root.querySelector('.appointment-event');
   const receipt=root.querySelector('.calendar-confirmation'), shadow=root.querySelector('.calendar-shadow'), orbit=root.querySelector('.appointment-orbit');
-  return {travel:1.8,draw(p,w,h){
+  return {travel:1.1,draw(p,w,h){
    const mobile=w<700, bw=Math.min(1000,w-(mobile?44:100)), bh=mobile?380:430;
    const unfold=step(p,.08,.48), dock=step(p,.38,.84), seal=step(p,.82,.97);
    const by=h*(mobile?.49:.52);
@@ -110,26 +110,88 @@
   }};
  }
 
- function handoff(root){
-  const fragments=[...root.querySelectorAll('.handoff-fragment')],envelope=root.querySelector('.handoff-envelope'),flap=root.querySelector('.envelope-flap'),content=root.querySelector('.envelope-content'),task=root.querySelector('.handoff-task');
-  const fields=[...root.querySelectorAll('.task-fields>div')],input=root.querySelector('.handoff-input-symbol'),team=root.querySelector('.handoff-team-symbol');
-  return {travel:2.05,draw(p,w,h){
-   const mobile=w<700,fw=mobile?280:340,ew=mobile?280:330,eh=mobile?180:205,assemble=step(p,.05,.42),close=step(p,.38,.59),transfer=step(p,.56,.82),arrive=step(p,.76,.98);
-   const startX=w*(mobile?.43:.29),endX=w*(mobile?.66:.73),cy=h*.56;
-   fragments.forEach((piece,i)=>{const gather=step(p,.07+i*.05,.37+i*.03),fromX=startX+[25,-15,15][i],fromY=cy+(i-1)*(mobile?99:122);
-    piece.style.transform=`translate(${mix(fromX,startX,gather)-fw/2}px,${mix(fromY,cy-55,gather)}px) rotate(${mix([-7,4,-3][i],0,gather)}deg) scale(${mix(1,.85,gather)})`;
-    opacity(piece,1-step(p,.37+i*.025,.50+i*.025));});
-   const x=bezier(startX,startX+w*.2,endX-w*.15,endX,transfer),y=cy+bezier(0,-85,-115,0,transfer);
-   envelope.style.transform=`translate(${x-ew/2}px,${y-eh/2}px) rotateZ(${Math.sin(transfer*Math.PI)*-8}deg) rotateY(${Math.sin(transfer*Math.PI)*20}deg) scale(${mix(1,.76,transfer)})`;
-   opacity(envelope,step(p,.25,.40)*(1-step(p,.83,.94)));
-   flap.style.transform=`translateZ(5px) rotateX(${mix(180,0,close)}deg)`;
-   content.style.transform=`translateZ(2px) translateY(${mix(-50,0,step(p,.28,.5))}px)`;
-   const tw=Math.min(370,mobile?w-44:370),th=task.offsetHeight,taskX=mobile?w/2:endX;
-   task.style.transform=`translate(${taskX-tw/2}px,${h*.55-th/2+(1-arrive)*25}px) rotateY(${(1-arrive)*-22}deg) scale(${mix(.91,1,arrive)})`;
-   task.style.clipPath=`inset(${(1-arrive)*100}% 0 0 0 round 16px)`;opacity(task,arrive);
-   fields.forEach((field,i)=>{const t=step(p,.80+i*.035,.91+i*.035);field.style.transform=`translateY(${(1-t)*13}px)`;opacity(field,t);});
-   opacity(input,1-step(p,.15,.38));opacity(team,1-step(p,.76,.9));
-  }};
+function handoff(root){
+  const office=root.querySelector('.post-office'), task=root.querySelector('.handoff-task');
+  const question=root.querySelector('.post-quote'),address=root.querySelector('.post-address');
+  const poster=root.querySelector('.post-pose'), canvas=root.querySelector('.post-delivery');
+  const still=poster.getAttribute('src'), start='/assets/wizard/letter-start.webp?v=682db60b6d10', urls=["/assets/wizard/letter-0.webp?v=b0defaf18044","/assets/wizard/letter-1.webp?v=59f48ebe2ec8","/assets/wizard/letter-2.webp?v=ffb97a6eb239","/assets/wizard/letter-3.webp?v=d818d837f29a","/assets/wizard/letter-4.webp?v=25fd3fc678d7","/assets/wizard/letter-5.webp?v=758a65836649","/assets/wizard/letter-6.webp?v=106bb79e60c0","/assets/wizard/letter-7.webp?v=27472c8202cb","/assets/wizard/letter-8.webp?v=6d7019438e61","/assets/wizard/letter-9.webp?v=a5a7c8741bce","/assets/wizard/letter-10.webp?v=83066affd599"];
+  const g=canvas.getContext('2d'), cache=new Map();
+  let active=false, near=false, broken=false, requested=-1, last=-1, current=0;
+  const allowed=()=>g&&!reduced.matches&&!printing&&!navigator.connection?.saveData&&!broken;
+  const index=n=>n<90?Math.floor(n/15):6+Math.floor((n-90)/12);
+  function paint(){
+   if(!active||requested===last)return;
+   const page=index(requested), item=cache.get(page);
+   if(!item?.ready)return;
+   const flight=page<6;
+   const cell=flight?requested%15:(requested-90)%12, columns=flight?5:3;
+   const width=flight?464:696;
+   g.clearRect(0,0,696,464);
+   g.drawImage(item.image,(cell%columns)*width,Math.floor(cell/columns)*464,width,464,0,0,width,464);
+   office.toggleAttribute('data-landed',!flight);
+   office.toggleAttribute('data-painted',true);
+   last=requested;
+  }
+  function load(page){
+   if(page<0||page>=urls.length||cache.has(page))return;
+   const image=new Image(), item={image,ready:false};
+   cache.set(page,item);
+   image.decoding='async';image.src=urls[page];
+   image.decode().then(()=>{
+     if(cache.get(page)!==item)return;
+     item.ready=true;paint();
+   }).catch(()=>{
+     if(cache.get(page)!==item)return;
+     broken=true;cache.clear();measure();draw(1);
+   });
+  }
+  function seek(frame) {
+   requested=frame;
+   const page=index(frame);
+   const direction=page>=current?1:-1;
+   current=page;
+   // Load only the current and neighbouring sheets. Seeking in either
+   // direction always uses the same captures and has no media clock.
+   if(near){
+    for(const n of cache.keys())if(Math.abs(n-page)>1)cache.delete(n);
+    load(page);load(page+direction);load(page-direction);paint();
+   }
+  }
+  const watch=new IntersectionObserver(entries=>{
+   near=entries[entries.length-1].isIntersecting;
+   if(near && active)seek(requested);
+   else if(!near)cache.clear();
+  },{rootMargin:'24% 0px'});
+  watch.observe(root.querySelector('.post-ground'));
+  function draw(p){
+   active=!!(allowed() && root.querySelector('.scene-track').classList.contains('is-pinned'));
+   office.toggleAttribute('data-motion',active);
+   if(!active) {
+    cache.clear();last=-1;requested=-1;
+    delete office.dataset.painted;delete office.dataset.landed;
+    if(poster.getAttribute('src')!==still)poster.src=still;
+    office.style.removeProperty('--position');office.style.removeProperty('--rise');
+    office.style.removeProperty('--cast');office.style.removeProperty('--shadow');
+    opacity(task,1);task.style.transform='none';return;
+   }
+   if(poster.getAttribute('src')!==start)poster.src=start;
+   // Scroll is the sole clock. A short hold leaves the result readable.
+   const f=clamp((p-.025)/.902)*149, pack=step(f,1,18);
+   const u=clamp((f-54)/33),jump=4*u*(1-u),stride=mix(u,ease(u),.28);
+   const reveal=step(f,125,146), greet=step(f,120,132);
+   office.style.setProperty('--position','calc(var(--origin) + (var(--land) - var(--origin)) * '+stride+')');
+   office.style.setProperty('--rise','calc(var(--unit) * '+(.345*jump)+')');
+   office.style.setProperty('--cast',1-.41*jump);
+   office.style.setProperty('--shadow',.72-.61*jump);
+   opacity(question,1-step(f,4,16));
+   question.style.transform='translateY(calc(var(--unit) * '+(.64*pack)+')) scale('+(1-.62*pack)+')';
+   opacity(address,1-greet);
+   address.style.transform='translateY('+(greet*10)+'px)';
+   opacity(task,reveal);
+   task.style.transform='translateY('+((1-reveal)*34)+'px) scale('+(1-.055*(1-reveal))+')';
+   seek(Math.round(f));
+  }
+  return {travel:1.55,draw,canPin:allowed};
  }
 
  const factories={calendar,knowledge,journey,handoff};
@@ -138,23 +200,51 @@
   const model=Object.assign(factory(root),{root,track:root.querySelector('.scene-track'),stage:root.querySelector('.scene-stage'),visible:false,p:-1,w:0,h:0,start:0,range:1});
   root.classList.add('scene-ready');controllers.push(model);
  });
+// WebKit can resolve the fragment before the mobile viewport and the
+// heights of the preceding scenes have settled. Follow layout shifts
+// on a fresh visit only, until the visitor starts interacting.
+function alignEntry(){
+ const target=controllers.find(item=>'#'+item.root.id===location.hash);
+ const nav=performance.getEntriesByType('navigation')[0];
+ if(!target||nav&&nav.type!=='navigate')return null;
+ const events=new AbortController(), {signal}=events;
+ let y,raf=0;
+ const stop=()=>{events.abort();cancelAnimationFrame(raf)};
+ for(const key of ['pointerdown','touchstart','keydown','wheel','pagehide','hashchange'])
+   window.addEventListener(key,stop,{signal,passive:true,capture:true});
+ window.setTimeout(stop,2000);
+ return ()=>{
+   if(signal.aborted)return;
+   const shift=y===undefined?0:target.start-y;
+   y=target.start;
+   if(Math.abs(shift)<12)return;
+   cancelAnimationFrame(raf);
+   raf=requestAnimationFrame(()=>{
+     if(!signal.aborted&&location.hash==='#'+target.root.id)
+       target.root.scrollIntoView({block:'start',behavior:'instant'});
+   });
+ };
+}
+const alignInitial=alignEntry();
+
  function measure(){
   measuring=true;
-  const header=document.querySelector('.site-header')?.offsetHeight||0,vh=Math.max(640,innerHeight-header);
+  const header=document.querySelector('.global-header,.site-header')?.offsetHeight||0,vh=Math.max(640,innerHeight-header);
   controllers.forEach(model=>{
-   const pinned=!reduced.matches&&!printing&&innerHeight>=700;
+   if(model.root.hidden){model.visible=false;model.p=-1;return}
+   const pinned=!reduced.matches&&!printing&&innerHeight>=700&&(!model.canPin||model.canPin());
    model.track.classList.toggle('is-pinned',pinned);model.root.classList.toggle('scene-static',!pinned);model.pinned=pinned;
    model.root.style.setProperty('--scene-vh',`${vh}px`);model.root.style.setProperty('--scene-top',`${header}px`);
    model.range=Math.round((innerHeight-header)*model.travel);model.root.style.setProperty('--scene-travel',`${model.range}px`);
    model.w=model.stage.clientWidth;model.h=model.stage.clientHeight;model.start=model.track.getBoundingClientRect().top+scrollY-header;
    model.p=-1;
   });
-  measuring=false;schedule();
+  measuring=false;alignInitial?.();schedule();
  }
  function draw(){
   frame=0;if(document.hidden)return;
   controllers.forEach(model=>{
-   if(!model.visible&&model.p>=0)return;
+   if(model.root.hidden||(!model.visible&&model.p>=0))return;
    const p=!model.pinned||reduced.matches||printing?1:clamp((scrollY-model.start)/model.range);
    if(p===model.p)return;
    model.p=p;model.root.dataset.sceneProgress=p.toFixed(4);model.root.classList.toggle('scene-engaged',p>.13&&model.pinned&&!reduced.matches);
@@ -167,7 +257,7 @@
  if(controllers.length){
   measure();
   let resizeFrame=0;const resize=new ResizeObserver(()=>{if(!resizeFrame)resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;if(!measuring)measure();});});controllers.forEach(model=>resize.observe(model.stage));resize.observe(document.querySelector('main'));
-  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',measure,{passive:true});
+  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',measure,{passive:true});window.addEventListener('aiforeu:call-scene',measure);
   reduced.addEventListener('change',()=>{controllers.forEach(model=>model.stop?.());measure();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;controllers.forEach(model=>model.stop?.());}else schedule();});
   window.addEventListener('beforeprint',()=>{printing=true;measure();draw();});window.addEventListener('afterprint',()=>{printing=false;measure();});

@@ -90,8 +90,8 @@
     async function load(){
       if(loading||data)return;loading=true;
       try{
-        const response=await fetch('assets/traffic-map/map-data.json');if(!response.ok)throw new Error('Map data unavailable');
-        const loaded=await response.json();const images=await Promise.all(loaded.frames.map(f=>readImage(f.src)));
+        const response=await fetch('/assets/traffic-map/map-data.json');if(!response.ok)throw new Error('Map data unavailable');
+        const loaded=await response.json();const images=await Promise.all(loaded.frames.map(f=>readImage(new URL('/'+f.src,location.origin).href)));
         loaded.frames.forEach((f,i)=>f.image=images[i]);data=loaded;paths=data.features.map(pathData).filter(p=>p.length>0);
         resize();host.classList.add('is-ready');sync();
       }catch(error){console.warn('Traffic illustration unavailable:',error);host.classList.add('is-unavailable');button.hidden=true;}

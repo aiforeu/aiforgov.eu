@@ -1,0 +1,109 @@
+/* The shared header, interactive note board and product experiences keep their own styles. */
+:is(.page-automations,.path-workforce) main {
+  --story-title: 'Schibsted Grotesk', -apple-system, system-ui, sans-serif;
+  --story-width: min(calc(100% - 2 * clamp(22px,5.6vw,110px)),1240px);
+  --story-line: #dce0e3;
+  --story-paper: #f5f6f7;
+  --story-accent: #3f6da5;
+  --story-ink: #151619;
+  --story-muted: #565b61;
+  color: var(--story-ink);
+}
+:is(.page-automations,.path-workforce) main :is(.agentario-example,.film-hero,.offer-width,.example-origin) {
+  width: var(--story-width); max-width: none; padding-inline: 0; margin-inline: auto;
+}
+:is(.page-automations,.path-workforce) :is(.example-origin,.agentario-case-intro > p) {
+  padding: clamp(14px,1.7vw,28px) 0 0; display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 6px 22px; color: var(--story-muted);
+}
+:is(.page-automations,.path-workforce) :is(.example-origin,.agentario-case-intro > p) a {
+  display: inline-flex; gap: 9px; align-items: center; min-height: 44px;
+  color: inherit; text-decoration: none; font: 520 14px/1.3 var(--story-title);
+  border: 0;
+}
+:is(.page-automations,.path-workforce) :is(.example-origin,.agentario-case-intro > p) a:hover {
+  text-decoration: underline; text-underline-offset: .24em;
+}
+.path-workforce main .agentario-example {
+  padding: 0 0 clamp(58px,6vw,90px); align-items: start;
+  gap: clamp(28px,4.2vw,66px) clamp(36px,6vw,94px);
+}
+.path-workforce .agentario-case-intro { display: contents; }
+.path-workforce .agentario-case-intro > p, .path-workforce .agentario-example > p { grid-column: 1/-1; margin: 0; }
+.path-workforce #workforce-example-title {
+  color: var(--story-ink); font: 570 clamp(45px,5.12vw,80px)/1.045 var(--story-title); letter-spacing: -.05em;
+  margin: 0; text-wrap: balance; overflow-wrap: anywhere;
+}
+.path-workforce .booking-lead { align-self: center; }
+.path-workforce .booking-lead > a {
+  display: inline-flex; align-items: center; min-height: 46px; gap: 12px; padding: 12px 19px;
+  background: var(--story-ink); margin-top: 26px; border-radius: 5px;
+  color: white; font: 560 15px/1.32 var(--story-title); text-decoration: none;
+}
+.path-workforce .booking-lead > a:hover { background: #35383d; }
+.path-workforce .agentario-case-steps li { border-color: var(--story-line); }
+.path-workforce .agentario-case-steps a {
+  display: grid; grid-template-columns: clamp(54px,6.2vw,87px) minmax(0,1fr) auto; gap: 6px 18px; padding-block: 25px;
+}
+.path-workforce .agentario-case-steps img { grid-area: 1 / 1 / span 3; align-self: center; width: 91%; height: auto; justify-self: center; }
+.path-workforce .agentario-case-steps :is(strong,.case-name,.case-note) { grid-column: 2; }
+.path-workforce .agentario-case-steps .case-arrow { grid-column: 3; }
+.path-workforce .agentario-case-steps strong { font: 530 clamp(20px,1.6vw,25px)/1.18 var(--story-title); letter-spacing: -.025em; }
+.path-workforce .agentario-case-steps .case-name { color: #284e80; }
+.path-workforce .agentario-example > p { border-top: 1px solid var(--story-line); padding-top: 23px; }
+.path-workforce .agentario-example > p .bp-link { font: 540 16px/1.45 var(--story-title); }
+.path-workforce main .lu-spielfeld { max-width: 832px; }
+.path-workforce .lu-spielfeld .lu-spielfeld-flaeche { height:clamp(294px,30vw,355px); }
+@media (min-width:701px) {
+  .path-workforce .lu-spielfeld .lu-spielfeld-ruhe { transform:scale(.66); }
+}
+body.page-automations main .film-hero {
+  padding-block: clamp(42px,5.4vw,82px) clamp(54px,6.6vw,99px);
+  grid-template-columns: minmax(0,.94fr) minmax(0,1.06fr); gap: clamp(30px,5vw,80px);
+}
+.page-automations main :is(.offer-width h2,.offer-width h3,.offer-width h4) { font-family: var(--story-title); }
+body.page-automations main #automation-title { font: 570 min(70px,12.85cqi)/1.055 var(--story-title); letter-spacing: -.048em; }
+.page-automations main .film-hero-lead { color: var(--story-muted); line-height: 1.55; font-size: clamp(17px,1.28vw,20px); }
+.page-automations main .film-hero-media {
+  padding: clamp(22px,2.8vw,46px); width: 100%; border: 0; border-radius: 10px;
+  background: radial-gradient(circle,#a1aec562 .7px,transparent .9px) 0 0/14px 14px,#f3f5f8;
+}
+.page-automations .film-hero-media .product-experience[data-product-experience] {
+  border-radius: 5px; background: white; border: 0; box-shadow: 0 7px 22px #19345812;
+}
+.page-automations .film-hero-media .experience-panel { padding: clamp(20px,2vw,33px); }
+.page-automations .film-hero-media .xp-caption { display: flex; align-items: center; gap: 10px; }
+.page-automations .film-hero-media .xp-caption::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #3f6da5; }
+.page-automations .film-hero-media .xp-caption::after { content: ''; width: 48px; height: 32px; margin-left: auto; background: url('workforce-series/station.webp') no-repeat center/contain; }
+.page-automations .film-hero-media .experience-panel h2 { font: 540 clamp(23px,2vw,32px)/1.13 var(--story-title); letter-spacing: -.03em; }
+.page-automations .film-hero-media .xp-source { margin-block: 20px; font: 400 clamp(22px,1.84vw,29px)/1.25 "Schibsted Grotesk", -apple-system, system-ui, sans-serif; }
+.page-automations main .film-hero-button, .page-automations main .offer-demo-button { border-radius: 5px; font-family: var(--story-title); }
+.page-automations main .offer-demo-button { background: var(--story-ink); color: white; }
+.page-automations main .offer-demo-button:hover { background: #35383d; }
+.page-automations main .offer-example-panel[data-example-state=approved] :is(.offer-result-state,.offer-live) { color: #246249; }
+.page-automations main .film-hero-media .experience-panel h2 { hyphens: manual; }
+.page-automations main .offer-tabs { gap: 0 24px; }
+.page-automations main .offer-tabs button {
+  font: 540 clamp(16px,1.31vw,21px)/1.34 var(--story-title); color: var(--story-muted); padding: 14px 0;
+  background: transparent; border: 0; border-radius: 0; border-bottom: 1px solid var(--story-line);
+}
+.page-automations main .offer-tabs button:is(:hover,[aria-selected=true]) {
+  color: var(--story-ink); border-color: var(--story-accent); box-shadow: 0 1px var(--story-accent);
+}
+.page-automations main .offer-transfer { border-color: var(--story-line); background: var(--story-paper); border-radius: 9px; }
+.page-automations main .offer-approval { padding-block: 28px 8px; }
+@media (max-width: 860px) {
+  .path-workforce main .agentario-example { grid-template-columns: minmax(0,1fr); }
+  body.page-automations main .film-hero { display: flex; flex-direction: column; align-items: start; }
+  .page-automations main .film-hero-media { order: 2; margin: 0; max-width: none; }
+  .page-automations main .film-hero-copy { order: 1; width: 100%; }
+}
+@media (max-width: 600px) {
+  .path-workforce #workforce-example-title { font-size: clamp(38px,10.4vw,54px); }
+  .path-workforce .agentario-case-steps a { gap: 4px 10px; grid-template-columns: min(16%,58px) minmax(0,1fr) 21px; padding-block: 20px; }
+  .path-workforce .agentario-case-steps .case-note { font-size: 14px; }
+  .path-workforce .agentario-case-steps strong { font-size: 18px; }
+  .page-automations main .film-hero-media { padding: 15px; }
+  .page-automations main .offer-tabs { gap: 4px 16px; }
+  .page-automations main .offer-tabs button { font-size: 15px; }
+}

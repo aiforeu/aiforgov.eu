@@ -3,7 +3,10 @@ import { createStudio } from './studio.js';
 // The animated switch uses the GPU canvas directly. The desks retain their still frames
 // in two 2D canvases, so hovering a desk costs a redraw only while its angle changes.
 export function mount(slots) {
-  const studio = createStudio();
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('webgl2', {alpha:true,antialias:true,powerPreference:'low-power'});
+  if (!context || context.isContextLost()) return;
+  const studio = createStudio({canvas,context});
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const tiles = slots.map(slot => {
     const direct = slot.dataset.productScene === 'workflows';
@@ -78,13 +81,14 @@ export function mount(slots) {
   for (const tile of tiles) {
     visibility.observe(tile.slot);
     size.observe(tile.slot);
-    tile.slot.addEventListener('pointermove', event => {
+    const hit = tile.slot.closest('.ap-product') || tile.slot;
+    hit.addEventListener('pointermove', event => {
       if (event.pointerType !== 'mouse' || motion.matches) return;
       const rect = tile.slot.getBoundingClientRect();
       tile.target = ((event.clientX - rect.left) / rect.width - .5) * .23;
       request();
     });
-    tile.slot.addEventListener('pointerleave', () => { tile.target = 0; request(); });
+    hit.addEventListener('pointerleave', () => { tile.target = 0; request(); });
   }
   motion.addEventListener('change', () => {
     for (const tile of tiles) { tile.dirty = true; tile.target = 0; if (motion.matches) tile.angle = 0; }

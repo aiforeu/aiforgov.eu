@@ -97,3 +97,4 @@
   line-height: 1.12;
   text-wrap: balance;
 }
+.blog-text ol,.blog-quellen ol{list-style-type:disc}

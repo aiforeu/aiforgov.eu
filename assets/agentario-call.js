@@ -30,7 +30,7 @@
 
     function render() {
       const duration = Number.isFinite(audio.duration) ? audio.duration : Number(seek.max);
-      const time = Math.min(pendingSeek ?? audio.currentTime, duration);
+      const time = audio.ended && pendingSeek == null ? Math.ceil(duration) : Math.min(pendingSeek ?? audio.currentTime, duration);
       const stamp = `${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, '0')}`;
       const playing = !audio.error && !audio.paused && !audio.ended;
       const action = audio.ended ? 'replay' : playing ? 'pause' : 'play';
@@ -38,7 +38,7 @@
       seek.value = String(time);
       seek.setAttribute('aria-valuetext', stamp);
       if (clock.value !== stamp) clock.value = stamp;
-      wave.style.setProperty('--heard', String(time / duration));
+      wave.style.setProperty('--heard', String(Math.min(1, time / duration)));
       root.toggleAttribute('data-playing', playing);
       for (const item of actions) item.hidden = item.dataset.callAction !== action;
       for (const line of lines) {

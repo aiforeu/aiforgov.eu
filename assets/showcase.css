@@ -1,0 +1,123 @@
+/* Align the lower left of the workflow with the light in the raised hand. */
+.opening-showcase [hidden] {display:none!important}
+.opening-showcase {
+  --nudge: -19%;
+  --cut: 17%;
+  --drop: 3.8%;
+  --size: .937;
+  --left: 52.3%;
+  --top: 2.4%;
+  --width: 45.7%;
+  position:relative; isolation:isolate; overflow:clip; container:stage / inline-size;
+  background:#0b0b0b;
+}
+.opening-showcase .wizard-sweep {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+.opening-showcase .opening-vignette {
+  position:absolute; inset:0; width:100%; height:100%;
+  transform-origin:center; pointer-events:none;
+  mix-blend-mode:lighten;
+}
+.opening-showcase[data-point] .opening-vignette {
+  --fade-edge: var(--cut);
+  transform:translate3d(var(--nudge),var(--drop),0) scale(var(--size));
+}
+.opening-showcase .wizard-cue {
+  position:absolute; inset:6% 32% 5%; appearance:none; padding:0; margin:0;
+  background:transparent; color:inherit; border:0; border-radius:44%;
+  touch-action:manipulation; cursor:pointer; pointer-events:auto;
+  -webkit-tap-highlight-color:transparent;
+}
+.opening-showcase .wizard-cue:focus-visible {outline:1.75px solid #c3d6e8;outline-offset:1px}
+.opening-showcase .workforce-preview {
+  position:absolute; top:var(--top); left:var(--left); width:var(--width);
+  --cycle:8.8s;
+  aspect-ratio:16 / 9; overflow:hidden; isolation:isolate; display:block;
+  visibility:hidden; pointer-events:none; opacity:0;
+  background:inherit; border-radius:clamp(5px,1cqi,10px);
+  /* Fade the connections into the same black as the hero at both ends. */
+  mask-image:linear-gradient(to right,transparent,#000 9% 91%,transparent);
+  transform-origin:0 100%; user-select:none;
+}
+.opening-showcase[data-preview] .workforce-preview {opacity:1;visibility:visible}
+.opening-showcase .workforce-preview img {
+  position:absolute; left:0; top:0; display:block; width:100%; max-width:none; height:auto;
+}
+.opening-showcase .workforce-preview[data-static] .workflow-still {top:auto;bottom:0}
+.workflow-path {
+  /* Positions in the captured software. The visible area is 464 × 261. */
+  --step:calc(100% * 529 / 464);
+  --up:calc(100% * 117 / 261);
+  --check:calc(100% * 143 / 261);
+  --done:calc(100% * 127 / 261);
+  position:absolute; inset:0; display:none; opacity:0;
+}
+.opening-showcase .workflow-path .workflow-call,
+.opening-showcase .workflow-path .workflow-calendar {width:calc(100% * 993 / 464)}
+.opening-showcase .workflow-path .workflow-call {top:calc(-1 * var(--up))}
+.opening-showcase .workflow-path :is(.workflow-request,.workflow-time) {
+  left:var(--step);top:calc(-1 * var(--up));
+}
+.opening-showcase .workflow-path .workflow-calendar {left:var(--step);top:calc(-1 * var(--check))}
+.opening-showcase .workflow-path .workflow-booked {left:calc(2 * var(--step));top:calc(-1 * var(--check))}
+@media (max-width:600px) and (orientation:portrait),(max-width:529px) {
+  .opening-showcase {--nudge:-23%;--cut:20.8%;--drop:4%;--size:.91;--width:49%;--left:50%;--top:6%}
+  .opening-showcase .wizard-cue {inset-inline:27%}
+}
+@media (prefers-reduced-motion:reduce) {
+  .opening-showcase *, [data-wizard] picture {transition:none!important}
+}
+.workforce-preview[data-paused] {--flow-state:paused}
+.opening-showcase[data-preview] .workforce-preview:is([data-static],:not([data-ready])) .workflow-still {
+  animation:read-still var(--cycle) both var(--flow-state,running);
+}
+@keyframes read-still {0%,95% {opacity:1} 100% {opacity:0}}
+@media(prefers-reduced-motion:reduce) {
+  /* No movement. Keep the same reading time despite the site's instant transitions. */
+  .opening-showcase[data-preview] .workforce-preview[data-static] .workflow-still {
+    animation:read-still var(--cycle) steps(1,end) both var(--flow-state,running) !important;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .opening-showcase[data-choreography] .opening-vignette {
+    transition:transform .94s cubic-bezier(.34,0,.14,1);
+  }
+  .opening-showcase[data-choreography][data-preview] .workforce-preview {
+    animation:window-open .69s cubic-bezier(.15,.72,.14,1) .25s both;
+  }
+  .opening-showcase[data-preview] .workforce-preview[data-ready]:not([data-static]) .workflow-path {
+    display:block; animation:follow-workflow var(--cycle) both var(--flow-state,running);
+  }
+  .opening-showcase[data-preview] .workforce-preview[data-ready]:not([data-static]) .workflow-still {
+    animation:caller-exit var(--cycle) both var(--flow-state,running);
+  }
+  .workflow-path :is(.workflow-request,.workflow-time,.workflow-calendar,.workflow-booked) {
+    animation:var(--cycle) both var(--flow-state,running);
+  }
+  .workflow-path .workflow-request {animation-name:request-filled}
+  .workflow-path .workflow-time {animation-name:time-filled}
+  .workflow-path .workflow-calendar {animation-name:calendar-check}
+  .workflow-path .workflow-booked {animation-name:calendar-booked}
+  @keyframes follow-workflow {
+    0%,11% {opacity:0;transform:none}
+    14%,18% {opacity:1;transform:none;animation-timing-function:cubic-bezier(.62,0,.24,1)}
+    34%,56% {transform:translate(calc(-1 * var(--step)),var(--up));animation-timing-function:cubic-bezier(.62,0,.24,1)}
+    72%,77% {transform:translate(calc(-2 * var(--step)),var(--check))}
+    81%,95% {opacity:1;transform:translate(calc(-2 * var(--step)),var(--done));animation-timing-function:cubic-bezier(.5,0,.36,1)}
+    100% {opacity:0;transform:translate(calc(-2 * var(--step) - 3%),calc(var(--done) + 4%))}
+  }
+  @keyframes caller-exit {
+    0%,15% {transform:none}
+    18%,100% {transform:translateX(100%)}
+  }
+  @keyframes request-filled {0%,33% {opacity:0} 35%,100% {opacity:1}}
+  @keyframes time-filled {0%,41% {opacity:0} 43%,100% {opacity:1}}
+  @keyframes calendar-check {0%,49% {opacity:0} 51%,100% {opacity:1}}
+  @keyframes calendar-booked {0%,77% {opacity:0} 80%,100% {opacity:1}}
+  @keyframes window-open {
+    from {opacity:0;transform:translate(-5%,5%) scale(.91);clip-path:inset(69% 71% 0 0 round 12px)}
+    48% {opacity:1}
+    to {opacity:1;transform:none;clip-path:inset(0 round 0)}
+  }
+}

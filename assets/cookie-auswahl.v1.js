@@ -13,6 +13,12 @@
   const demoSources = new WeakMap();
   let countedPath = '';
   let openedFromFooter = false;
+  const localPreview = location.protocol === 'http:' && ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+  const localNotice = 'aiforeu-preview-notice-dismissed';
+  function dismissedLocally() {
+    try { return localPreview && sessionStorage.getItem(localNotice) === '1'; }
+    catch { return false; }
+  }
 
   function decision() {
     try {
@@ -58,8 +64,8 @@
     let product;
     if (/^\/(workforce|agentario)(\/|$)/.test(path)) product = 'workforce';
     if (/^\/voice(\/|$)/.test(path) && !/\/(datenschutz|impressum|danke)\.html$/.test(path)) product = 'voice';
-    if (path === '/verkehrsai.html') product = 'verkehrsai';
-    if (path === '/ive.html') product = 'ive';
+    if (path === '/verkehrsai.html' || path === '/projekte/traffic') product = 'verkehrsai';
+    if (path === '/ive.html' || path === '/projekte/ive') product = 'ive';
     if (path === '/anyuse.html') product = 'anyuse';
     if (product) record('produkt-' + product);
   }
@@ -71,6 +77,9 @@
     if (!button) return;
     if (button.dataset.wahl) {
       try { document.cookie = `${key}=${button.dataset.wahl}; Path=/; Max-Age=${ttl}; Secure; SameSite=Lax`; } catch { /* Optional measurement stays off when storage is blocked. */ }
+      if (localPreview && !decision()) {
+        try { sessionStorage.setItem(localNotice,'1'); } catch { /* No storage available. */ }
+      }
       productView();
     }
     hide();
@@ -98,6 +107,6 @@
   });
   const stored = decision();
   if (location.hash === '#cookie-auswahl') show(true);
-  else if (!['ja','nein'].includes(stored) && !/\/(datenschutz|impressum)\.html$/.test(location.pathname)) show(false);
+  else if (!['ja','nein'].includes(stored) && !dismissedLocally() && !/\/(datenschutz|impressum)\.html$/.test(location.pathname)) show(false);
   productView();
 })();

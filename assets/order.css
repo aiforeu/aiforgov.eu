@@ -1,0 +1,79 @@
+/* One handoff, three steps. Preserve the existing studio lighting and objects. */
+.cinema-home .opening-card .opening-copy h1 {max-width:12ch;font-size:clamp(44px,5vw,81px);line-height:1.04;letter-spacing:-.043em}
+.cinema-home .opening-card .opening-lead {max-width:38ch;text-wrap:pretty}
+.cinema-home .opening-card .opening-actions {gap:8px clamp(18px,2.1vw,30px)}
+.cinema-home .opening-card .opening-inner {min-height:clamp(490px,calc(85svh - var(--global-header-height) - 2*var(--card-inset)),810px)}
+.home-example .chapter-intro {position:relative}
+.home-example h2,.home-approach h2 {text-wrap:balance;letter-spacing:-.042em}
+.listen-example {display:inline-flex;align-items:center;color:#161616;text-decoration:none;min-height:44px;margin-top:12px;font:580 16px/1.3 var(--body)}
+.listen-example {width:100%;max-width:375px;gap:10px;justify-content:flex-start}
+.listen-example > svg:first-child {flex:none}
+.listen-example > span {min-width:0;overflow-wrap:anywhere}
+.listen-example .listen-track {display:block;flex:0 1 124px;min-width:64px;max-width:41%;margin-left:auto;overflow:visible}
+.listen-example .listen-progress {clip-path:inset(-2px var(--remaining,100%) -2px 0)}
+.home-example[data-playing] .listen-progress {transition:clip-path .22s linear}
+.listen-example:focus-visible {outline:2px solid currentColor;outline-offset:4px}
+.home-field .ap-product h3 a:after {content:"";position:absolute;inset:0;z-index:2}
+.home-field .ap-product h3 a:focus-visible {outline:none}
+.home-field .ap-product h3 a:focus-visible:after {outline:2px solid #fff;outline-offset:6px;border-radius:4px}
+@media (prefers-reduced-motion:reduce) {.home-example[data-playing] .listen-progress {transition:none}}
+.listen-example:hover {text-decoration:underline;text-underline-offset:.26em}
+.listen-example [hidden], .home-example:not([data-playing]) .stop,.home-example[data-playing] .handset,.home-example[data-playing] .listen {display:none}
+.listen-lines {display:block;font:480 15px/1.36 var(--body);color:#333;position:absolute;top:calc(100% + 2px);max-width:100%}
+.listen-lines [hidden] {display:none}
+.home-example {padding-bottom:18px}
+.home-field .ap-overview {padding-bottom:clamp(34px,4vw,70px)}
+.home-field .ap-product {display:flex;flex-direction:column;position:relative}
+.home-field .ap-product h3 {border-top:1px solid #444447;padding-top:21px;position:static}
+.home-field .ap-product h3:before {content:"";display:block;position:relative;top:-22px;margin-bottom:-1px;width:100%;height:1px;background:#fff;transform:scaleX(0);transform-origin:0 50%;transition:transform .32s ease-out}
+.home-field .ap-product:is(:focus-within,:hover) h3:before,
+.ap-overview[data-step="0"] .ap-product:nth-child(1) h3:before,
+.ap-overview[data-step="1"] .ap-product:nth-child(2) h3:before,
+.ap-overview[data-step="2"] .ap-product:nth-child(3) h3:before {transform:scaleX(1)}
+.home-field .ap-product p {max-width:34ch;text-wrap:pretty}
+.home-approach {padding-block:clamp(72px,8vw,138px) 0}
+.home-approach .chapter-heading {align-items:start}
+.home-approach .chapter-intro p {color:#454547;text-wrap:pretty}
+@media(max-width:1100px) and (orientation:portrait),(max-width:529px) {
+  .cinema-home .opening-card .opening-copy h1 {font-size:clamp(36px,9vw,66px);max-width:15ch}
+  .cinema-home .opening-card .opening-inner {min-height:0}
+  .cinema-home .opening-card .opening-actions {gap:2px 17px}
+}
+@media(min-width:530px) and (max-width:930px) and (orientation:landscape) {
+  .cinema-home .opening-card .opening-copy h1 {font-size:clamp(32px,4.6vw,45px)}
+  .cinema-home .opening-card .opening-actions .cine-button {padding-inline:13px;font-size:14px}
+}
+@media(max-width:680px) {
+  .home-approach {padding-top:48px}
+  .home-field .ap-product h3 {padding-top:16px}
+  .home-field .ap-product h3:before {top:-17px}
+  .home-example {padding-bottom:34px}
+  .listen-lines {font-size:14px}
+  .cinema-home .opening-card .opening-actions :is(.cine-button,.cine-link) {font-size:14px}
+  .cinema-home .opening-card .opening-actions .cine-button {padding:11px 15px;min-height:45px}
+}
+@media(max-width:360px) {
+ .cinema-home .opening-card .opening-actions {gap:3px 12px}
+ .cinema-home .opening-card .opening-actions :is(.cine-button,.cine-link) {font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.home-field .ap-product h3:before {transition:none}}
+/* Keep all six references in view even where the wide wordmarks need two lines. */
+@media(max-width:1160px){
+ .project-reel .home-trust ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 5%;overflow:visible}
+ .project-reel .home-trust li{min-width:0;grid-template-columns:minmax(0,1fr)}
+ .project-reel .home-trust ul img{max-width:min(100%,152px);max-height:39px}
+}
+@media(max-width:615px){
+ .project-reel .home-trust ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px}
+ .project-reel .home-trust ul img{max-width:min(100%,124px);max-height:33px}
+}
+/* On portrait tablets put the job and the two actions before the illustration. */
+@media (min-width:601px) and (max-width:1100px) and (orientation:portrait) {
+ .cinema-home .opening-card .opening-inner {gap:0;justify-items:center;padding-block:clamp(34px,6vw,66px) 8px}
+ .cinema-home .opening-card .opening-copy {max-width:740px;text-align:center}
+ .cinema-home .opening-card .opening-origin {justify-content:center}
+ .cinema-home .opening-card .opening-copy h1 {margin-inline:auto;font-size:clamp(44px,7vw,72px);max-width:17ch;text-wrap:balance}
+ .cinema-home .opening-card .opening-lead {max-width:47ch;text-wrap:balance;margin-inline:auto}
+ .cinema-home .opening-card .opening-actions {justify-content:center}
+ .cinema-home .opening-card .opening-showcase {grid-row:2;max-width:min(100%,64svh)}
+}

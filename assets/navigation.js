@@ -16,6 +16,19 @@
   const pathnameOf = href => new URL(href, location.href).pathname;
 
   const siteRoot = new URL('.', header.querySelector('.global-brand').href);
+  // Brand labels such as AnyWatch stay untranslated. Their links still need
+  // the language from a shared URL, including when storage is disabled.
+  function localizeBrandLinks() {
+    const locale = window.AiforeuLanguage;
+    if (!locale?.ready) return;
+    for (const link of nav.querySelectorAll('a[href][data-i18n-ignore]')) {
+      const url = locale.localizedURL(link.href);
+      if (url && link.href !== url.href) link.setAttribute('href', url.pathname + url.search + url.hash);
+    }
+  }
+  window.addEventListener('aiforeu:language-ready', localizeBrandLinks);
+  localizeBrandLinks();
+
   function updateLocation() {
     const path = normalize(location.pathname);
     for (const link of [...nav.querySelectorAll('a[href]'), header.querySelector('.global-contact')]) {

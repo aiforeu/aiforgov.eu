@@ -23,9 +23,12 @@
 .presse-logos-rule { grid-column: 1 / -1; border-top: 1px solid var(--line); }
 .presse-logos .presse-logo-funding { grid-column: 1 / -1; width: 100%; contain: inline-size; }
 .presse-logos p { grid-column: 1 / -1; contain: inline-size; margin: 0; color: var(--muted); font: italic 400 12px/1.5 var(--body); }
-.presse-film { margin: 40px 0 0; }
-.presse-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; }
-.presse-film figcaption { margin-top: 12px; color: var(--muted); font: 500 13px/1.5 var(--body); }
+/* Keep the reading column and give just the film a wider frame. */
+.presse-artikel .lf-press {
+  --lf-width: min(1160px, 100vw - 2 * var(--gutter));
+  width: var(--lf-width);
+  margin: clamp(28px, 3.2vw, 44px) 0 0 calc(50% - var(--lf-width) / 2);
+}
 .presse-ueber { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.65; color: var(--muted); }
 .presse-ueber > * + * { margin-top: 18px; }
 .presse-ueber strong { color: var(--ink); }

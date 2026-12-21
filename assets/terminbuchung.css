@@ -1,91 +1,106 @@
-.contact-booking {
-  padding-bottom: clamp(44px, 7vw, 90px);
-}
+/* The #termin deep link brings the people, duration and availability together. */
+.contact-booking {padding-bottom:clamp(44px,6.6vw,94px)}
 .contact-booking-head {
-  border-top: 1px solid var(--line);
-  padding-top: clamp(20px, 3vw, 32px);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px 24px;
+ display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) auto;
+ align-items:center;gap:22px clamp(22px,3vw,54px);
+ background:#101012;color:#fff;border-radius:clamp(16px,2vw,30px);
+ padding:clamp(32px,3.8vw,60px) clamp(28px,4vw,70px);
 }
 .contact-booking h2 {
-  margin: 0;
-  font-size: clamp(25px, 3vw, 38px);
-  line-height: 1.12;
+ margin:0;color:#fff;font-size:clamp(36px,3.85vw,62px);
+ font-weight:550;letter-spacing:-.05em;line-height:1.04;text-wrap:balance;overflow-wrap:anywhere;
 }
 .contact-booking time {
-  display: block;
-  margin-top: 8px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+ display:block;margin-top:12px;color:#d4d4d6;font-variant-numeric:tabular-nums;
+ font:480 clamp(15px,1.16vw,18px)/1.4 var(--body);
 }
-.contact-booking-stage {
-  position: relative;
-  margin-top: 24px;
+.contact-booking .contact-people {margin:0;gap:10px 16px}
+.contact-booking .contact-person-link {color:#f5f5f5;font-weight:510;text-underline-offset:.32em}
+.contact-booking .contact-person-link::after {display:none}
+.contact-booking .contact-person-link:focus-visible {outline-color:#fff}
+body.contact-page .contact-booking .company-button {
+  background:#fff;color:#161616;border-radius:5px;border:1px solid #fff;gap:16px;
+  min-height:52px;padding:13px 22px;max-width:22em;text-decoration:none;
+  font:570 16px/1.35 var(--body);text-align:left;overflow-wrap:anywhere;
 }
+.contact-booking [data-terminwahl]::after {
+ content:"";width:20px;height:20px;flex:none;
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23161616' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M7 3v4m10-4v4M3 10h18M8 15h.2M12 15h.2M16 15h.2'/%3E%3C/svg%3E");
+}
+body.contact-page .contact-booking .company-button:hover {background:#ededee}
+.contact-booking-head :is(button,a):focus-visible {outline:2px solid #fff;outline-offset:5px}
+.contact-booking .contact-booking-actions {
+ display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;
+}
+.contact-booking-head:has([data-buchungsaktionen]:not([hidden])) {
+ grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding-block:26px;
+}
+.contact-booking-head:has([data-buchungsaktionen]:not([hidden])) h2 {font-size:clamp(27px,2.4vw,42px)}
+.contact-booking-head:has([data-buchungsaktionen]:not([hidden])) .contact-people {display:none}
+.contact-booking .contact-booking-alternate {
+ display:inline-flex;align-items:center;min-height:44px;
+ font:510 15px/1.4 var(--body);background:none;border:0;padding:0;color:#fff;cursor:pointer;
+ text-decoration:underline;text-underline-offset:.25em;text-align:left;overflow-wrap:anywhere;
+}
+.contact-booking .contact-booking-alternate:hover {text-decoration-thickness:2px}
+.contact-booking [data-buchungslink] {margin-inline-end:10px}
+.contact-booking .contact-booking-actions button {
+ position:relative;flex:0 0 44px;justify-content:center;gap:9px;
+ width:44px;border:1px solid #66666a;border-radius:50%;text-decoration:none;
+}
+.contact-booking .contact-booking-actions button:hover {background:#29292c;border-color:#aaa}
+.contact-booking .booking-label {
+ position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%);
+}
+.contact-booking:has(.contact-booking-stage[hidden]) [data-buchung-neuladen] {
+ flex:0 1 auto;width:auto;max-width:100%;padding:9px 14px;border-radius:5px;
+}
+.contact-booking:has(.contact-booking-stage[hidden]) [data-buchung-neuladen] .booking-label {
+ position:static;width:auto;height:auto;overflow:visible;white-space:normal;clip-path:none;
+}
+.contact-booking-stage {position:relative;margin-top:24px;scroll-margin-top:calc(var(--global-header-height,80px) + 10px)}
 .contact-booking-loading {
-  position: absolute;
-  inset: 18px 0 auto;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  max-width: 990px;
-  margin: 0 auto;
-  padding-inline: 16px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.5;
+ position:absolute;inset:18px 0 auto;z-index:1;display:flex;align-items:center;gap:10px;
+ max-width:990px;margin:0 auto;padding-inline:16px;color:var(--muted);font-size:15px;line-height:1.5;
 }
 .contact-booking-loading::before {
-  content: "";
-  flex: 0 0 44px;
-  height: 2px;
-  background: linear-gradient(currentColor, currentColor) 0 50% / 38% 100% no-repeat #dedede;
-  animation: booking-travel 1.25s ease-in-out infinite alternate;
+ content:"";flex:0 0 44px;height:2px;background:linear-gradient(currentColor,currentColor) 0 50% / 38% 100% no-repeat #dedede;
+ animation:booking-travel 1.25s ease-in-out infinite alternate;
 }
-@keyframes booking-travel {
-  to { background-position: 100% 50%; }
+@keyframes booking-travel {to{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce) {.contact-booking-loading::before {animation:none;background-position:50% 50%}}
+.contact-booking iframe {display:block;width:100%;height:680px;border:0;background:#fff}
+.contact-booking iframe[aria-busy="true"] {opacity:0;pointer-events:none;height:118px}
+.contact-booking [hidden] {display:none!important}
+@media (min-width:801px) and (max-width:1150px) {
+ .contact-booking-head {grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(min-content,auto);column-gap:20px;padding:32px 28px}
+ .contact-booking h2 {font-size:clamp(29px,3.65vw,44px)}
+ body.contact-page .contact-booking .company-button {padding-inline:16px;font-size:15px;max-width:205px}
+ .contact-booking .contact-person-link {font-size:13px}
 }
-@media (prefers-reduced-motion: reduce) {
-  .contact-booking-loading::before { animation: none; background-position: 50% 50%; }
+@media (max-width:800px) {
+ .contact-booking-head,.contact-booking-head:has([data-buchungsaktionen]:not([hidden])) {
+   grid-template-columns:minmax(0,1fr);gap:22px;padding:clamp(23px,5.4vw,40px);
+ }
+ .contact-booking-head:has([data-buchungsaktionen]:not([hidden])) {gap:10px;padding-block:20px 14px}
+ .contact-booking .contact-booking-actions {justify-content:flex-start;gap:8px}
+ .contact-booking [data-buchungslink] {flex:1 1 6rem;min-width:0;margin-inline-end:0}
+ .contact-booking .contact-people {display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
+ .contact-booking .contact-person-link {font-size:14px;line-height:1.5}
+ .contact-booking h2 {font-size:clamp(31px,8.5vw,47px)}
+ .contact-booking time {margin-top:7px}
+ body.contact-page .contact-booking .company-button {max-width:none;justify-content:space-between;font-size:15px;padding-inline:17px}
+ .contact-booking-stage {margin-top:16px}
+ .contact-booking-loading {padding-inline:4px}
+ .contact-booking iframe {height:800px}
+ .contact-booking .contact-booking-alternate {font-size:14px}
 }
-.contact-booking iframe {
-  display: block;
-  width: 100%;
-  height: 680px;
-  border: 0;
-  background: var(--paper);
+@media (max-width:350px) {
+ .contact-booking-head {padding:22px 18px}
+ .contact-booking .contact-people {grid-template-columns:1fr;gap:2px}
 }
-.contact-booking iframe[aria-busy="true"] {
-  opacity: 0;
-  pointer-events: none;
-}
-.contact-booking [hidden] {
-  display: none;
-}
-.contact-booking-alternate {
-  text-underline-offset: .2em;
-  text-decoration: underline;
-}
-.contact-booking-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-}
-button.contact-booking-alternate {
-  border: 0;
-  padding: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-@media (max-width: 600px) {
-  .contact-booking-stage { margin-top: 16px; }
-  .contact-booking-loading { padding-inline: 4px; }
-  .contact-booking iframe { height: 800px; }
-}
+body.contact-page.studio-shell .film-hero {border-bottom:0}
+body.contact-page.studio-shell .project-form {border-radius:0}
+.contact-booking .contact-person-link {display:inline;text-decoration:none}
+.contact-booking .contact-person-link:hover {text-decoration:underline}
+.contact-booking .contact-person-link span {display:inline-block;text-decoration:none}

@@ -40,3 +40,8 @@ body.studio-shell .film-hero-copy{animation:none}
 .studio-shell .aif-language-dialog :focus-visible { outline-color: var(--accent); }
 
 .studio-shell .aif-language-error button { background: var(--surface); color: var(--ink); }
+@media(max-width:760px){.tm-inventory :is(dt,dd){overflow-wrap:anywhere;hyphens:auto}}
+@media(max-width:380px){.tm-inventory{grid-template-columns:1fr;gap:0}.tm-inventory>div{flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0}.tm-inventory dd{text-align:right}}
+@media(max-width:600px){.company-page .aiforeu-trust li img{max-width:100%}}
+@media(max-width:440px){:is(.blog-artikel,.wrap.text) :is(p,li){overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}}
+@media(min-width:761px) and (max-width:960px){.traffic-research-layout{grid-template-columns:minmax(0,1fr)}.traffic-research-card{width:100%;max-width:460px}}

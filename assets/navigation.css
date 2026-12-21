@@ -163,3 +163,9 @@ html.global-menu-open { overflow: hidden; overscroll-behavior: none; }
 [data-company-footer] .footer-partners .footer-partner-iotec img { height: 38px; }
 [data-company-footer] .footer-partners .footer-partner-tc img { height: 32px; }
 .page-traffic .site-footer .footer-partners { border-color: #50616d; }
+/* Keep project names aligned with the Projects label and mobile navigation. */
+.global-navigation .nav-panel-projects {grid-template-columns:minmax(0,1fr);gap:0}
+@media (min-width:1001px) {
+  .global-navigation .nav-panel-projects {width:176px;padding:8px;inset-inline-start:-20px}
+  .nav-panel-projects .nav-links a {min-height:44px;padding-inline:11px}
+}
