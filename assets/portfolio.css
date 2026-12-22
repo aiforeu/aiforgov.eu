@@ -207,8 +207,3 @@ html:has(.iv-stage:modal){overflow:hidden}
  .software-actions{gap:4px 16px}
 }
 .cinema-home .home-trust #home-trust-title{margin:12px auto 0;font:400 14px/1.5 var(--body);text-align:center;color:#ddd;letter-spacing:normal;text-wrap:balance}
-.cinema-home .story-dawn{min-height:0;margin-top:0}
-.cinema-home .story-dawn-copy{padding-block:clamp(68px,8vw,130px) clamp(92px,10vw,155px)}
-.cinema-home .story-dawn-copy h2{max-width:none;overflow-wrap:anywhere}
-.story-dawn .book-direct{font:inherit;color:inherit;text-decoration:none}
-.story-dawn .book-direct:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:1px}
