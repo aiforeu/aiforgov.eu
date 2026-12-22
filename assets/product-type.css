@@ -210,6 +210,7 @@ html #root .wf-page.watch .watch-summary h1 {
 .case-content {display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:7%;padding-block:clamp(35px,4vw,76px)}
 .case-example {grid-area:1/1}
 .case-image {grid-area:1/2;display:grid;place-items:center;aspect-ratio:1.55;background:#f6f6f5;overflow:hidden;border-radius:6px}
+.case-image:has(img[src*="telephone-red"]) {background:transparent;overflow:visible;min-height:0;grid-template-rows:minmax(0,1fr)}
 .case-image .co-object {width:83%;margin:0;display:block}
 .case-image .co-object img {width:100%;height:auto;display:block}
 .case-book .case-image .co-object:has(img[src*="telephone-red"]){width:53%;filter:drop-shadow(0 11px 9px #1112)}
