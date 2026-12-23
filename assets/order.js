@@ -1,7 +1,7 @@
 // Preserve shared links to the team without repeating the directory on the homepage.
 function companyBookmark() {
   const name=location.hash.slice(1);
-  if(!['team','haltung','people-title','michael-ramich','maximilian-schwarz','jason-rickert','felix-schmidt'].includes(name))return;
+  if(!['team','haltung','people-title','michael-ramich','maximilian-schwarz','jason-rickert'].includes(name))return;
   const page=new URL('/unternehmen.html',location.origin);
   const language=new URLSearchParams(location.search).get('lang');
   if(language)page.searchParams.set('lang',language);
