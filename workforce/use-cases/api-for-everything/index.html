@@ -27,6 +27,9 @@
 <link rel="stylesheet" href="/assets/product-type.css?v=af2d5f06c036">
 <script defer src="/assets/wizard-onward.js?v=b90235203978"></script>
 <script defer src="/assets/sound-focus.js?v=775b5f2af3ca"></script>
+<link rel="stylesheet" href="/assets/praxis.css?v=6c4d39f5f5fd">
+<script type="application/ld+json" id="praxis-daten">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://aiforgov.eu/workforce/use-cases/api-for-everything/#seite","name":"Bestehende Anwendungen in Workflows einbinden · AIFOREU Workforce","description":"Wie ein Team einen klar abgegrenzten Vorgang in einer bestehenden Software für andere Arbeitsabläufe zugänglich machen kann.","url":"https://aiforgov.eu/workforce/use-cases/api-for-everything/","inLanguage":"de","dateModified":"2026-12-23","about":{"@id":"https://aiforgov.eu/workforce/#software"},"publisher":{"@id":"https://aiforgov.eu/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AIFOREU","item":"https://aiforgov.eu/"},{"@type":"ListItem","position":2,"name":"Workforce","item":"https://aiforgov.eu/workforce/"},{"@type":"ListItem","position":3,"name":"Einsatzfälle","item":"https://aiforgov.eu/workforce/use-cases/"},{"@type":"ListItem","position":4,"name":"Bestehende Anwendungen in Workflows einbinden","item":"https://aiforgov.eu/workforce/use-cases/api-for-everything/"}]},{"@type":"SoftwareApplication","@id":"https://aiforgov.eu/workforce/#software","url":"https://aiforgov.eu/workforce/","name":"AIFOREU Workforce","applicationCategory":"BusinessApplication","provider":{"@id":"https://aiforgov.eu/#organisation"}},{"@type":"Organization","@id":"https://aiforgov.eu/#organisation","name":"AIFOREU","legalName":"AIFOREU GmbH","url":"https://aiforgov.eu/"}]}</script>
+<script defer src="/assets/praxis.js?v=040e7628b8f1"></script>
 </head>
 <body>
  <!-- site-header:start -->
@@ -73,7 +76,12 @@
 
    <p><a href="/workforce/">AIFOREU Workforce im Überblick</a> · <a href="/workforce/use-cases/">Einsatzfälle erkunden</a> · <a data-source-language="de" href="/kontakt.html?thema=AIFOREU%20Workforce#termin">Demo buchen</a></p>
    <noscript><p>Diese Produktvorstellung benötigt JavaScript für die interaktiven Beispiele und die Sprachwahl.</p></noscript>
- </section></div></main>
+ </section></div>
+<section class="praxis" id="praxis" lang="de" data-source-language="de" aria-labelledby="praxis-frage">
+  <h2 id="praxis-frage">Wie lässt sich ein Programm ohne API anbinden?</h2>
+  <div><p>Im Kundenservice fehlt der aktuelle Lieferstatus. Er steht in einer älteren Auftragssoftware, die das Ticketsystem nicht direkt abfragen kann. Für die erste Verbindung reicht ein einzelner lesender Schritt.</p><details><summary>Was passiert, wenn sich die Maske ändert?</summary><p>Sie zeigen AIFOREU Workforce, wo Sie die Auftragsnummer eingeben und woran Sie eine bestätigte Lieferung erkennen. Für den Ablauf bestimmen Sie, welche Felder ausgelesen werden dürfen und welches Ergebnis zurück ins Ticket gehört.</p><p>Erscheinen zwei Treffer oder fehlt nach einem Update das Feld für die Bestätigung, soll der Vorgang an den Service gehen. Das Team erhält die Auftragsnummer und den offenen Prüfschritt. Ein leeres Feld ist keine Lieferzusage.</p><p>Testen Sie nach Änderungen an der Anwendung stets einen bekannten Auftrag mit und einen ohne Bestätigung. Wo eine zuverlässige Schnittstelle vorhanden ist, prüfen Sie zuerst, ob sie die benötigten Angaben liefert.</p></details><ul class="praxis-links"><li><a href="/workforce/desktop/">Aufgabe zeigen</a></li><li><a href="/blog-portal-ohne-api-automatisieren.html">Ein Portal ohne API anbinden</a></li><li><a href="/workforce/use-cases/customer-support/">Kundenservice am Telefon</a></li></ul></div>
+</section>
+</main>
  <!-- site-footer:start -->
 <footer class="site-footer" data-company-footer data-source-language="de">
  <div class="wrap footer-top">
