@@ -1,39 +1,41 @@
-/* Keep the first view and both choices accessible at once. */
+/* The first layer always includes the purpose and two equivalent choices. */
 #cookie-auswahl {
-  --edge:clamp(8px,1.4vw,20px);
+  --edge:clamp(8px,1.3vw,20px);
   position:fixed;
   z-index:1200;
   inset:auto max(var(--edge),env(safe-area-inset-right)) max(var(--edge),env(safe-area-inset-bottom)) max(var(--edge),env(safe-area-inset-left));
   box-sizing:border-box;
   width:auto;
-  max-width:1250px;
+  max-width:956px;
   max-height:80vh;
   max-height:80dvh;
   overflow:auto;
   overscroll-behavior:contain;
   margin-inline:auto;
   display:grid;
-  grid-template-columns:minmax(0,1fr) clamp(315px,29vw,396px);
+  grid-template-columns:minmax(0,1fr) clamp(302px,30vw,340px);
   align-items:center;
-  gap:5px clamp(24px,3vw,54px);
-  padding:17px 23px;
-  border:1px solid #d8d8d8;
-  border-radius:14px;
+  gap:4px clamp(18px,2.4vw,36px);
+  padding:14px 18px;
+  border:1px solid #dcdcdc;
+  border-radius:12px;
   background:#fff;
   color:#141414;
-  box-shadow:0 2px 8px #0000000a,0 12px 40px #00000014;
-  font:440 14px/1.42 'Schibsted Grotesk',Arial,sans-serif;
-  text-align:left;
+  box-shadow:0 2px 6px #00000008,0 8px 26px #00000013;
+  font:440 14px/1.39 'Schibsted Grotesk',Arial,sans-serif;
+  letter-spacing:-.012em;
+  text-align:start;
   color-scheme:light;
   overflow-wrap:anywhere;
 }
-#cookie-auswahl h2 {
+#cookie-auswahl .cookie-title {
   grid-column:1;
   margin:0;
   color:#111;
-  font:600 19px/1.17 'Schibsted Grotesk',Arial,sans-serif;
-  letter-spacing:-.036em;
-  text-wrap:balance;
+  font:600 17px/1.22 'Schibsted Grotesk',Arial,sans-serif;
+  letter-spacing:-.031em;
+  text-wrap:pretty;
+  min-width:0;
 }
 #cookie-auswahl #cookie-frage:not([hidden]) { display:flex; align-items:flex-start; }
 #cookie-auswahl .cookie-emoji {
@@ -43,61 +45,98 @@
   margin-inline-end: .36em;
   flex:none;
 }
-#cookie-auswahl p {grid-column:1;margin:0;color:#363638;font:inherit;text-wrap:pretty}
-#cookie-auswahl .cookie-hinweis {color:#505052;font-size:13px}
+#cookie-auswahl p {grid-column:1;margin:0;color:#3b3b3d;font:inherit;text-wrap:pretty}
 #cookie-auswahl .cookie-aktionen {
   grid-column:2;
-  grid-row:1/3;
-  align-self:end;
+  grid-row:1;
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:9px;
+  gap:8px;
 }
 #cookie-auswahl button {
   appearance:none;
   min-height:44px;
   min-width:0;
   margin:0;
-  padding:9px 10px;
-  border:1px solid #8a8a8c;
+  padding:9px 8px;
+  border:1px solid #9a9a9d;
   border-radius:5px;
   background:#fff;
   color:#161616;
   cursor:pointer;
-  font:590 14px/1.25 'Schibsted Grotesk',Arial,sans-serif;
+  font:580 14px/1.22 'Schibsted Grotesk',Arial,sans-serif;
   letter-spacing:-.015em;
   overflow-wrap:anywhere;
 }
 #cookie-auswahl button:is(:hover,:active) {background:#f4f4f4;border-color:#222}
-#cookie-auswahl .cookie-details {
-  grid-column:2;
-  grid-row:3;
-  justify-self:center;
-  align-self:start;
-  display:inline-block;
-  padding:3px;
+#cookie-auswahl details {
+  grid-column:1;
+  min-width:0;
+  border:0;
+  background:transparent;
+  padding:0;
+  margin:0;
+  font:inherit;
+  font-size:inherit;
+}
+#cookie-auswahl summary {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) fit-content(40%);
+  align-items:center;
+  gap:4px 9px;
+  padding:0;
   color:#383838;
+  font:inherit;
+  cursor:pointer;
+  list-style:none;
+}
+#cookie-auswahl summary::-webkit-details-marker {display:none}
+#cookie-auswahl .cookie-more {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:13px;
+  font-weight:520;
+  min-height:24px;
+}
+#cookie-auswahl .cookie-purpose {grid-column:1/-1;text-wrap:pretty}
+#cookie-auswahl .cookie-more::after {
+  content:"";
+  display:inline-block;
+  flex:none;
+  margin-top:-3px;
+  width:6px;
+  height:6px;
+  border:solid currentColor;
+  border-width:0 1.25px 1.25px 0;
+  transform:rotate(45deg);
+}
+#cookie-auswahl details[open] .cookie-more::after {transform:rotate(225deg);margin-top:3px}
+#cookie-auswahl .cookie-hinweis {color:#454547;margin:6px 0 0}
+#cookie-auswahl .cookie-details {
+  display:inline-block;
+  padding:3px 0;
+  color:#242426;
   text-decoration:underline;
   text-underline-offset:3px;
-  font-size:13px;
+  font:inherit;
 }
-#cookie-auswahl :is(button,.cookie-details):focus-visible {outline:2px solid #171717;outline-offset:3px}
-#cookie-auswahl h2:focus {outline:none}
-@media (max-width:890px) {
-  #cookie-auswahl {grid-template-columns:100%;padding:15px 17px;max-width:610px;gap:6px;font-size:13px;line-height:1.37}
-  #cookie-auswahl .cookie-aktionen {grid-column:1;grid-row:auto;margin-top:4px}
-  #cookie-auswahl .cookie-details {grid-column:1;grid-row:auto}
-  #cookie-auswahl h2 {font-size:clamp(16px,4.35vw,19px)}
-  #cookie-auswahl .cookie-hinweis {font-size:12.5px}
-}
-@media (max-width:440px) {
-  #cookie-auswahl {padding:13px 13px 8px;gap:5px}
+#cookie-auswahl :is(button,summary,.cookie-details):focus-visible {outline:2px solid #171717;outline-offset:2px}
+@media (max-width:810px) {
+  #cookie-auswahl {grid-template-columns:100%;padding:10px 13px 12px;max-width:480px;gap:6px;font-size:13px;line-height:1.35}
+  #cookie-auswahl .cookie-aktionen {grid-column:1;grid-row:auto;margin-top:2px}
+  #cookie-auswahl .cookie-title {font-size:clamp(15px,4vw,17px)}
   #cookie-auswahl button {font-size:13px;padding:8px 5px}
 }
+@media (max-width:360px) {
+  #cookie-auswahl {padding:9px 10px}
+  #cookie-auswahl .cookie-more {font-size:12px}
+  #cookie-auswahl summary {column-gap:5px}
+  #cookie-auswahl button {font-size:12.5px}
+}
 @media (max-height:490px) and (min-width:620px) {
-  #cookie-auswahl {grid-template-columns:minmax(0,1fr) 30%;max-width:none;padding:10px 15px;gap:4px 14px}
-  #cookie-auswahl h2 {font-size:16px}
-  #cookie-auswahl .cookie-aktionen {grid-column:2;grid-row:1/3;grid-template-columns:1fr;gap:5px;margin:0}
-  #cookie-auswahl .cookie-details {grid-column:2;grid-row:3;text-align:center}
+  #cookie-auswahl {grid-template-columns:minmax(0,1fr) 31%;max-width:none;padding:10px 15px;gap:3px 14px}
+  #cookie-auswahl .cookie-title {font-size:16px}
+  #cookie-auswahl .cookie-aktionen {grid-column:2;grid-row:1;grid-template-columns:1fr;gap:5px;margin:0}
 }
 #cookie-auswahl [hidden],#cookie-auswahl[hidden],[data-cookie-einstellungen][hidden] {display:none}

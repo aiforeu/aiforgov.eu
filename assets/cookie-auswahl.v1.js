@@ -37,7 +37,7 @@
     const heading = active ? settingsHeading : firstHeading;
     card.setAttribute('aria-labelledby', heading.id);
     card.hidden = false;
-    if (fromFooter) heading.focus({preventScroll: true});
+    if (fromFooter) card.querySelector('summary').focus({preventScroll: true});
   }
 
   function hide() {

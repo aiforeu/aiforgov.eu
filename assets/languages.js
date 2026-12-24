@@ -21,6 +21,17 @@
     try { const response = await fetch(url, { signal: controller.signal, cache: 'no-cache' }); if (!response.ok) throw new Error('Language file unavailable'); return await response.json(); }
     finally { clearTimeout(timeout); }
   }
+  const homeVersion = document.currentScript.dataset.homeCatalog;
+  async function catalog(code) {
+    if (homeVersion) {
+      try {
+        return await getJSON(new URL(`home-i18n/${code}.json?v=${homeVersion}`, assetRoot));
+      } catch {
+        // Old cached pages and partial updates can still use the shared file.
+      }
+    }
+    return getJSON(new URL(`i18n/${code}.json?v=${manifest.version}`, assetRoot));
+  }
   function translated(text, source = pageSource) {
     const value = normalize(text), key = `${source}\u0004${value}`;
     if (Object.hasOwn(dictionary, key)) return dictionary[key];
@@ -181,7 +192,7 @@
     if (code === language) return;
     html.dataset.languagePending = '';
     try {
-      const data = await getJSON(new URL(`i18n/${code}.json?v=${manifest.version}`, assetRoot));
+      const data = await catalog(code);
       language = code; remember(code); installDictionary(data); applyLanguage(); opener?.focus({ preventScroll: true });
     } catch {
       delete html.dataset.languagePending;
@@ -196,7 +207,7 @@
     manifest = await getJSON(new URL('i18n/manifest.json', assetRoot));
     const requested = new URLSearchParams(location.search).get('lang') || storedLanguage() || 'de';
     language = manifest.languages.some(item => item.code === requested) ? requested : 'de';
-    installDictionary(await getJSON(new URL(`i18n/${language}.json?v=${manifest.version}`, assetRoot)));
+    installDictionary(await catalog(language));
     applyLanguage();
     observer = new MutationObserver(records => {
       const roots = new Set();

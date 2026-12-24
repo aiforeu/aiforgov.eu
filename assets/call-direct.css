@@ -1,0 +1,44 @@
+/* Separate the optional real phone number from the recorded conversation. */
+.demo-line-slot[hidden]{display:none!important}
+.demo-line-slot{display:grid;justify-items:start;gap:0;max-width:100%;font:500 15px/1.35 'Schibsted Grotesk',sans-serif;letter-spacing:-.02em}
+#demo.pickup .demo-line-slot{margin-top:12px;justify-items:center;position:relative;z-index:1}
+.delivery-question .demo-line-slot{margin-top:2px}
+.demo-line-slot .call-direct{display:inline-flex;align-items:center;flex-wrap:wrap;gap:3px 14px;min-height:44px;color:#141414;font:inherit;text-decoration:none}
+#demo.pickup .call-direct{justify-content:center}
+.demo-line-slot .call-direct bdi{direction:ltr;unicode-bidi:isolate;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.demo-line-slot a bdi{text-decoration:underline;text-underline-offset:.23em;text-decoration-color:#8c8c8f;text-decoration-thickness:1px}
+.demo-line-slot a:hover bdi{text-decoration-color:currentColor}
+.demo-line-slot a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.demo-line-slot small{font-size:13px;font-weight:450;color:#545458;margin-top:-3px}
+@media (max-width:390px){.demo-line-slot .call-direct{font-size:14px;column-gap:9px}}
+@media(max-width:760px){.delivery-question .demo-line-slot:not([hidden]){padding-bottom:22px}}
+.demo-line-slot button.browser-call,#demo.pickup .demo-line-slot button.browser-call{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:10px 18px;font:560 15px/1.35 'Schibsted Grotesk',sans-serif;
+  letter-spacing:-.02em;color:white;background:#141414;border-radius:5px;border:1px solid #141414;
+  text-decoration:none;cursor:pointer;overflow-wrap:anywhere
+}
+.browser-call svg{display:block;width:16px;height:16px;flex-shrink:0}
+.demo-line-slot button.browser-call:hover{background:#373737}
+.demo-line-slot button.browser-call:focus-visible{outline:2px solid #141414;outline-offset:3px}
+#demo.pickup .demo-line-slot button.browser-call{min-height:51px;background:transparent;color:#141414;border-color:#aaa}
+#demo.pickup .demo-line-slot button.browser-call:hover{background:#f1f1f1;border-color:#676767}
+#demo.pickup .pickup-sound .demo-line-slot{margin:0}
+#demo.pickup .pickup-sound:has(.browser-call){max-width:100%;flex-wrap:wrap}
+#demo.pickup .call-samples{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:12px;max-width:100%}
+#demo.pickup .call-samples .demo-tabs{margin-top:0;width:auto}
+#demo.pickup .call-samples .demo-play{width:44px;height:44px;padding:12px}
+#demo.pickup .call-samples .demo-play .pickup-handle,#demo.pickup .call-samples .demo-play .pickup-chime{display:none}
+#demo.pickup .call-samples .pickup-bell{width:100%}
+#demo.pickup.is-playing .call-samples .sample-start{display:none}
+#demo.pickup:has(.call-samples) .demo-read{top:63px;right:0}
+@media(max-width:610px){
+ #demo.pickup .demo-line-slot button.browser-call{font-size:14px;padding:10px 14px}
+ #demo.pickup .call-samples{gap:13px}
+ #demo.pickup:has(.call-samples) .demo-read{position:static;margin:4px auto;grid-column:1}
+ #demo.pickup:has(.call-samples)[data-call-phase=idle]:not(.reading) .demo-read:not(:focus-visible){position:absolute}
+}
+@media(max-width:360px){
+ #demo.pickup .demo-line-slot button.browser-call{font-size:13px;padding:10px 8px;gap:6px}
+ #demo.pickup .call-samples .demo-tabs{column-gap:12px}
+}

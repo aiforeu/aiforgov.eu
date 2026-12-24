@@ -115,7 +115,8 @@
       busy = false;
       stage.dataset.screen = '';
       stage.dataset.state = 'running';
-      first?.remove();
+      // Leave the start poster selected behind the video. Removing the
+      // source would download the fallback picture after every successful start.
       if (conductor) {cancel();beat();}
     });
     video.addEventListener('error', () => {if (video.hasAttribute('src')) fallback(attempt);});

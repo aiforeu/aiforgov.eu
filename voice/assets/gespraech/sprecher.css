@@ -1,0 +1,135 @@
+html.in-browser-call,html.in-browser-call body{overflow:hidden;overscroll-behavior:none}
+.browser-call .call-language[hidden]{display:none!important}
+.browser-call .call-language{font-size:.77em;font-weight:600;opacity:.8}
+dialog.call-sheet{
+  position:fixed;inset:0;margin:auto;box-sizing:border-box;color-scheme:light;
+  width:min(500px,calc(100vw - 28px));max-width:100%;
+  max-height:calc(100vh - 26px);max-height:calc(100dvh - 26px);
+  overflow:auto;overscroll-behavior:contain;scroll-padding-bottom:111px;
+  border:none;border-radius:20px;box-shadow:0 12px 72px #0002;padding:0;
+  background:#fff;color:#141414;font:460 16px/1.45 'Schibsted Grotesk',sans-serif;
+  text-align:center;letter-spacing:-.02em;
+}
+dialog.call-sheet:not([open]),dialog.call-sheet [hidden],dialog.call-sheet audio{display:none!important}
+dialog.call-sheet::backdrop{background:rgba(12,13,16,.47);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.call-sheet *{box-sizing:border-box}
+.call-sheet .line-body{padding:27px 30px 19px;display:grid;grid-template-columns:100%;isolation:isolate}
+.call-sheet :is(h2,p,form,input,button,a){letter-spacing:inherit;text-transform:none;font:inherit;color:inherit;padding:0;margin:0;background:none;box-shadow:none;border:0;text-decoration:none}
+.call-sheet :is(button,input){appearance:none;border-radius:0}
+.call-sheet :is(button,a){cursor:pointer;touch-action:manipulation}
+.call-sheet :is(button,a,input):focus-visible{outline:2px solid #264c78;outline-offset:3px}
+.call-sheet button:disabled{cursor:default}
+.call-sheet :is(a,button):before,.call-sheet :is(a,button):after{display:none}
+.call-sheet .line-head,.call-sheet .line-brand{display:flex;align-items:center}
+.call-sheet .line-head{justify-content:space-between}
+.call-sheet .line-brand{gap:7px;letter-spacing:-.052em;font-size:21px;font-weight:680;line-height:1.1}
+.call-sheet .line-brand img{display:block;width:29px;height:20px}
+.call-sheet .line-clock{font:500 14px/1.4 'Schibsted Grotesk',sans-serif;font-variant-numeric:tabular-nums;color:#414146}
+.call-sheet #line-title{font-size:14px;letter-spacing:-.015em;font-weight:470;color:#5a5a60;text-align:left;outline:none;margin-top:6px}
+.call-sheet .line-levels{display:flex;justify-content:center;align-items:center;gap:3px;height:53px;margin:32px 0 15px}
+.call-sheet .line-levels i{width:3px;height:3px;border-radius:3px;background:#1a1b22;transition:height 80ms ease-out}
+.call-sheet .line-conversation{display:grid;align-content:center;min-height:84px;gap:11px;padding:0 6px}
+.call-sheet .line-answer{font-size:clamp(20px,4.35vw,25px);line-height:1.29;letter-spacing:-.035em;font-weight:525;text-wrap:pretty;overflow-wrap:anywhere}
+.call-sheet[data-topic="hallo"] .line-answer{font-size:clamp(24px,6vw,29px);line-height:1.17;letter-spacing:-.05em;text-wrap:balance}
+.call-sheet .line-question{font-size:14px;font-weight:470;line-height:1.42;max-width:100%;color:#606066;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.call-sheet .line-offers{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1px 22px;margin:22px 0 25px}
+.call-sheet .line-offers:empty{margin:12px 0}
+.call-sheet .line-offers button,.call-sheet .line-mail{
+  display:block;font-size:15px;line-height:1.32;font-weight:540;min-height:44px;
+  color:#19191b;text-decoration:underline;text-underline-offset:.25em;text-decoration-color:#9c9c9f;text-decoration-thickness:1px
+}
+.call-sheet .line-offers button:hover,.call-sheet .line-mail:hover{text-decoration-color:currentColor}
+.call-sheet .line-mail{margin-top:18px;justify-self:center;line-height:44px}
+.call-sheet .line-appointment{display:flex;flex-direction:column;align-items:center;gap:8px;margin:20px 0 0}
+.call-sheet .line-appointment~.line-offers{margin-top:9px}
+.call-sheet .line-appointment[hidden]~.line-offers{margin-top:22px}
+.call-sheet .line-appointment span,.call-sheet .line-note{font-size:13px;font-weight:445;line-height:1.35;color:#59595e;letter-spacing:-.012em}
+.call-sheet .line-calendar{
+ display:inline-flex;align-items:center;gap:10px;justify-content:center;
+ min-height:46px;padding:12px 22px;background:#141414;color:white;font-size:15px;font-weight:550;border-radius:6px
+}
+.call-sheet .line-calendar:hover{background:#38383a}
+.call-sheet svg{display:block;flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.call-sheet .line-calendar svg{width:14px;height:14px}
+.call-sheet .line-form{display:grid;grid-template-columns:1fr 44px;align-items:center;border:1px solid #d5d5d8;border-radius:10px;padding:3px;background:#fff}
+.call-sheet .line-form:focus-within{border-color:#46464b;outline:1px solid #46464b}
+.call-sheet .line-form input{font-size:16px;min-width:0;width:100%;height:44px;outline:none;padding:0 10px;text-align:left;line-height:1.4;letter-spacing:-.014em}
+.call-sheet .line-form input::placeholder{color:#69696d;opacity:1}
+.call-sheet .line-send{display:grid;place-items:center;justify-self:end;width:44px;height:44px;color:white;background:#17171a;border-radius:50%;border:5px solid white}
+.call-sheet .line-send:disabled{color:#88888e;background:#eeeef0}
+.call-sheet .line-send svg{width:18px;height:18px;stroke-width:2}
+.call-sheet .line-actions{display:grid;grid-template-columns:1fr 58px;gap:11px;margin:14px 0 12px}
+.call-sheet .line-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;min-height:52px;font-weight:570;font-size:15px}
+.call-sheet .line-mic{color:#141414;background:#f0f0f2}
+.call-sheet .line-mic:not(:disabled):hover{background:#e8e8ed}
+.call-sheet .line-mic[aria-pressed=true]{color:white;background:#1c1c1e}
+.call-sheet .line-mic[aria-pressed=true]:hover{background:#373739}
+.call-sheet .line-mic:disabled{color:#66666b}
+.call-sheet .line-actions .line-end{background:#db3026;color:white}
+.call-sheet .line-actions .line-end:hover{background:#c3281e}
+.call-sheet .line-end svg{width:27px;height:27px;stroke:none;fill:currentColor;transform:translateY(-1px)}
+.call-sheet .line-note{min-height:18px}
+@media(max-width:500px){
+  .call-sheet .line-body{padding:22px 18px 17px}
+  .call-sheet .line-brand{font-size:19px}
+  .call-sheet .line-brand img{width:27px}
+  .call-sheet .line-levels{margin:25px 0 12px;gap:3px}
+  .call-sheet .line-offers{gap:0 17px;margin-bottom:19px}
+  .call-sheet .line-offers button{font-size:14px}
+  .call-sheet .line-actions{grid-template-columns:1fr 55px}
+  .call-sheet .line-actions button{font-size:14px;letter-spacing:-.02em}
+}
+@media(max-width:355px){
+  .call-sheet .line-body{padding-inline:13px}
+  .call-sheet .line-actions button,.call-sheet .line-offers button{font-size:13px}
+  .call-sheet .line-actions{grid-template-columns:1fr 47px;gap:8px}
+  .call-sheet .line-levels{gap:2px}
+  .call-sheet .line-actions .line-mic{gap:4px}
+}
+@media(max-height:700px){
+  .call-sheet .line-body{padding-block:15px}
+  .call-sheet .line-levels{height:35px;margin:12px 0}
+  .call-sheet .line-conversation{min-height:58px}
+  .call-sheet .line-answer{font-size:20px}
+  .call-sheet .line-appointment[hidden]~.line-offers,.call-sheet .line-appointment{margin-top:10px}
+  .call-sheet .line-offers{margin:4px 0 13px}
+}
+/* The end and mute controls stay in reach when the keyboard or a landscape
+   viewport leaves too little room for the entire answer. */
+.call-sheet .line-body{padding-block-end:0}
+.call-sheet .line-footer{
+  position:sticky;bottom:0;z-index:2;background:#fff;padding-bottom:17px;
+  box-shadow:0 -6px 6px -2px #fff
+}
+@media(max-height:700px){
+  .call-sheet .line-footer{padding-bottom:12px}
+}
+@media(max-height:600px){
+  .call-sheet .line-body{padding-top:12px}
+  .call-sheet .line-head{grid-row:1}
+  .call-sheet .line-levels,.call-sheet #line-title{grid-area:2/1}
+  .call-sheet .line-levels{justify-self:end;width:40%;height:28px;gap:2px;margin:3px 0;overflow:hidden}
+  .call-sheet .line-levels i{width:2px}
+  .call-sheet .line-conversation{gap:4px;margin-top:3px}
+  .call-sheet .line-answer{font-size:18px}
+  .call-sheet .line-offers{margin-bottom:7px;column-gap:8px}
+  .call-sheet .line-offers button{flex:1 1 43%;text-wrap:balance}
+  .call-sheet .line-appointment{gap:4px}
+  .call-sheet .line-actions{margin:8px 0}
+  .call-sheet .line-actions button{min-height:46px}
+  .call-sheet .line-footer{padding-bottom:9px}
+}
+@media(min-width:700px) and (max-height:485px){
+  dialog.call-sheet{width:min(805px,calc(100vw - 28px))}
+  .call-sheet .line-body{grid-template-columns:1.26fr 1fr;column-gap:29px;align-items:center;padding:17px 23px 4px}
+  .call-sheet .line-head{grid-area:1/1}
+  .call-sheet .line-conversation{grid-area:3/1;padding:0;align-content:center}
+  .call-sheet .line-appointment,.call-sheet .line-mail{grid-area:4/1/6/2}
+  .call-sheet .line-offers,.call-sheet .line-appointment[hidden]~.line-offers{grid-area:1/2/4/3;display:grid;grid-template-columns:1fr;margin:0 0 7px}
+  .call-sheet .line-form{grid-area:4/2}
+  .call-sheet .line-footer{grid-area:5/2}
+  .call-sheet .line-mic{font-size:14px}
+  .call-sheet .line-note{font-size:12px}
+  .call-sheet:not([data-topic=demo]):has(.line-appointment[hidden]):has(.line-mail[hidden]) .line-conversation{grid-row-end:6;align-self:stretch;padding-bottom:24px}
+}
+@media(prefers-reduced-motion:reduce){.call-sheet .line-levels i{transition:none}}

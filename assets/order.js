@@ -18,7 +18,20 @@ window.addEventListener('hashchange',companyBookmark);
   const labels=[...action.querySelectorAll('[data-call-action]')];
   const prompts=[...action.querySelectorAll('[data-call-prompt]')];
   const trace=action.querySelector('.listen-progress');
-  const start=Math.max(0,Number(lines[0].dataset.at)-.11);
+  const clock=action.querySelector('.listen-time');
+  const start=0;
+  // The cut ends before the spoken answer. Switching the warehouse state
+  // therefore never contradicts what the visitor is hearing.
+  const options=block.querySelector('fieldset');
+  function chooseStatus() {
+    const confirmed=options.querySelector(':checked')?.value==='confirmed';
+    block.toggleAttribute('data-confirmed',confirmed);
+    block.querySelector('.delivery-open').setAttribute('aria-hidden',String(confirmed));
+    block.querySelector('.delivery-confirmed').setAttribute('aria-hidden',String(!confirmed));
+  }
+  options.addEventListener('change',chooseStatus);
+  window.addEventListener('pageshow',chooseStatus);
+  chooseStatus();
   let failed=false;
   function paint() {
     const speaking=!audio.paused&&!audio.ended&&!failed;
@@ -28,11 +41,14 @@ window.addEventListener('hashchange',companyBookmark);
     block.toggleAttribute('data-playing',speaking);
     labels.forEach(label=>{label.hidden=label.dataset.callAction!==state});
     prompts.forEach(label=>{label.hidden=label.dataset.callPrompt!==prompt});
-    const progress=audio.duration>start?Math.max(0,Math.min(1,(time-start)/(audio.duration-start))):0;
+    const duration=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:11;
+    const progress=Math.min(1,Math.max(0,time/duration));
+    const remaining=Math.ceil(audio.ended?duration:Math.max(0,duration-time));
+    clock.textContent='0:'+String(remaining).padStart(2,'0');
     trace.style.setProperty('--remaining',((1-progress)*100).toFixed(2)+'%');
-    const active=speaking?lines.reduce((index,line,i)=>Number(line.dataset.at)<=time?i:index,-1):-1;
+    const active=!audio.ended&&!failed?lines.reduce((index,line,i)=>Number(line.dataset.at)<=time?i:index,-1):-1;
     lines.forEach((line,i)=>{if(line.hidden===(active===i)) line.hidden=i!==active});
-    flow.dataset.step=!speaking?'':active<3?'0':active===3?'1':'2';
+    flow.dataset.step=!speaking?'':active<3?'0':'1';
   }
   function unavailable(){
     if(failed)return;
@@ -41,6 +57,7 @@ window.addEventListener('hashchange',companyBookmark);
     paint();
     action.removeAttribute('role');
     action.querySelector('.listen-track').setAttribute('hidden','');
+    clock.hidden=true;
     const target=new URL(action.href);
     target.searchParams.set('text','1');
     action.href=target.pathname+target.search+target.hash;

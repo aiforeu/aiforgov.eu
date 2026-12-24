@@ -166,7 +166,7 @@ html.global-menu-open { overflow: hidden; overscroll-behavior: none; }
 /* Keep project names aligned with the Projects label and mobile navigation. */
 .global-navigation .nav-panel-projects {grid-template-columns:minmax(0,1fr);gap:0}
 @media (min-width:1001px) {
-  .global-navigation .nav-panel-projects {width:212px;padding:8px;inset-inline-start:-20px}
+  .global-navigation .nav-panel-projects {width:max-content;min-width:216px;max-width:min(310px,calc(100vw - 32px));padding:8px;inset-inline-start:-20px}
   .nav-panel-projects .nav-links a {min-height:44px;padding-inline:11px}
 }
 

@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="assets/brand-colors.css?v=7c7f5326cc4d">
 <link rel="stylesheet" href="assets/cinema-home.css?v=e1f32b335af1"><link rel="stylesheet" href="assets/agentario-produktbilder.css?v=da794c5112d2"><link rel="stylesheet" href="assets/agentario-overview.css?v=286152558875"><link rel="stylesheet" href="assets/automation-hero.css?v=b855a46b0d3c"><link rel="stylesheet" href="assets/lu-schluss.css?v=c3b80848b375"><link rel="stylesheet" href="assets/team-profiles.css?v=5032edc0720f"><link rel="stylesheet" href="assets/film-card.css?v=c203a70eb58a"><link rel="stylesheet" href="assets/home-proof-traffic.css?v=d050860369a0">
 <link rel="stylesheet" href="assets/studio-shell.css?v=36d53443a368">
-<link rel="stylesheet" href="assets/navigation.css?v=00822116d771">
+<link rel="stylesheet" href="assets/navigation.css?v=d741faabe50b">
 <script>document.documentElement.classList.add('js')</script>
 <!-- shared-language:start -->
 <link rel="stylesheet" href="assets/languages.css?v=b75cbfe2fddf">
@@ -37,13 +37,15 @@
     document.documentElement.dataset.languagePending = '';
   }
 })();</script>
-<script src="assets/languages.js?v=8152d4f78368" defer></script>
+<script src="assets/languages.js?v=83c98569cd0a" data-home-catalog="550561eeef8cb67d" defer></script>
 <!-- shared-language:end -->
 <link rel="stylesheet" href="assets/wizard.css?v=97fdc92f2772">
 <link rel="stylesheet" href="assets/showcase.css?v=bdec88bde258">
 <link rel="stylesheet" href="/assets/order.css?v=c66c65989b12">
 <script defer src="/assets/sound-focus.js?v=775b5f2af3ca"></script>
 <link rel="stylesheet" href="/assets/portfolio.css?v=cef3c779ebac">
+<link rel="stylesheet" href="/assets/delivery.css?v=c82db26765f4">
+<link rel="stylesheet" href="/assets/call-direct.css?v=5be6a5695f5e">
 </head>
 <body class="cinema-home studio-shell">
 <a class="global-skip" href="#inhalt" data-source-language="de">Zum Inhalt springen</a>
@@ -66,7 +68,7 @@
     <details class="nav-disclosure" name="global-sections">
      <summary><span class="nav-sr">Projekte</span> <span class="nav-sr">Menü</span><i aria-hidden="true"></i></summary>
      <div class="nav-panel nav-panel-projects">
-      <div class="nav-links"><a href="/projekte/traffic/" data-related="pressemitteilung-ai4eu-traffic.html" data-i18n-ignore>AIFOREU Traffic</a><a href="/projekte/workforce/" data-i18n-ignore>AIFOREU Workforce</a></div>
+      <div class="nav-links"><a href="/projekte/traffic/" data-related="pressemitteilung-ai4eu-traffic.html" data-i18n-ignore>AIFOREU Traffic</a><a href="/projekte/workforce/" data-source-language="de">Softwareentwicklung</a></div>
      </div>
     </details>
    </div>
@@ -91,7 +93,11 @@
         <p class="opening-lead">Sie zeigen einmal, wie Sie einen Auftrag bearbeiten. Die Workforce nimmt Anrufe an, prüft Unterlagen und trägt die Daten in Ihre Software ein.</p>
         <div class="opening-actions">
           <a class="cine-button" href="/kontakt.html?thema=AIFOREU%20Workforce#termin" data-source-language="de">Demo buchen</a>
-          <a class="cine-link" href="/workforce/">Workforce entdecken</a>
+          <button type="button" class="opening-example" aria-controls="workforce-preview" aria-expanded="false" hidden>
+            <svg viewBox="0 0 14 16" aria-hidden="true" width="12" height="14" fill="currentColor"><path d="M1 1L13 8L1 15Z"/></svg>
+            <span>Beispiel ansehen</span><span>Nächstes Beispiel</span>
+          </button>
+          <a class="cine-link" data-discover href="/workforce/">Workforce entdecken</a>
         </div>
       </div>
       <div class="opening-showcase">
@@ -120,31 +126,62 @@
 <section class="call-chapter cine-paper" id="produkte" aria-labelledby="agentario-title">
   <div class="cine-width" id="agentario-scene">
     <span id="rundgang"></span><span id="wege"></span>
-    <header class="chapter-heading home-example" data-sample>
-      <div>
+    <div class="home-example delivery" data-sample>
+      <div class="delivery-question">
         <h2 id="agentario-title">„Kommt die Lieferung noch diese Woche?“</h2>
-      </div>
-      <div class="chapter-intro">
-        <p>Im Auftrag steht Donnerstag. Das Lager hat den Termin noch nicht bestätigt.</p>
-        <audio preload="none" data-call-audio src="voice/assets/audio/demo-uebergabe.mp3?v=c7acaf2e60ab"></audio>
-        <a role="button" class="listen-example" data-call-play href="/voice/?beispiel=uebergabe#demo">
+        <p>Der Kunde wünscht sich die Lieferung am Donnerstag. Die Workforce prüft, ob das Lager schon zugesagt hat.</p>
+        <audio id="delivery-audio" preload="none" data-call-audio src="voice/assets/audio/demo-lieferanfrage.mp3?v=96235bbccfb6"></audio>
+        <a role="button" aria-controls="delivery-audio" class="listen-example" data-call-play href="/voice/?beispiel=uebergabe#demo">
           <span class="listen-handset" data-i18n-ignore aria-hidden="true">📞</span><svg class="listen-pause" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
           <span data-call-action="play">
-            <span data-call-prompt="start">Anruf anhören</span>
+            <span data-call-prompt="start">Anfrage anhören</span>
             <span data-call-prompt="resume" hidden>Fortsetzen</span>
             <span data-call-prompt="again" hidden>Erneut anhören</span>
           </span>
           <span data-call-action="pause" hidden>Pausieren</span>
           <span data-call-action="read" hidden>Transkript</span>
-          <svg class="listen-track" viewBox="0 0 168 22" width="126" height="22" aria-hidden="true" fill="none" stroke-width="2.4" stroke-linecap="round">
-            <defs><path id="listen-trace" d="M2 5v12M6 3v16M10 3v16M14 2v18M18 4v14M22 3v16M26 5v12M30 9v4M34 2v18M38 4v14M42 4v14M46 3v16M50 4v14M54 3v16M58 6v10M62 10v2M66 10v2M70 3v16M74 5v12M78 3v16M82 2v18M86 10v2M90 4v14M94 2v18M98 4v14M102 6v10M106 2v18M110 4v14M114 4v14M118 10v2M122 9v4M126 1v20M130 7v8M134 3v16M138 5v12M142 4v14M146 3v16M150 3v16M154 4v14M158 3v16M162 5v12M166 10v2"/></defs>
+          <svg class="listen-track" viewBox="0 0 224 30" preserveAspectRatio="none" width="126" height="22" aria-hidden="true" fill="none" stroke-width="2.1" stroke-linecap="round">
+            <defs><path id="listen-trace" d="M2 11.2v7.6M6 11.2v7.6M10 11.2v7.6M14 13.8v2.4M18 9.7v10.6M22 9.7v10.6M26 9.7v10.6M30 12.1v5.8M34 7.0v16.0M38 4.8v20.4M42 7.3v15.4M46 4.2v21.6M50 3.9v22.2M54 4.7v20.6M58 3.4v23.2M62 11.5v7.0M66 3.5v23.0M70 6.4v17.2M74 7.8v14.4M78 13.4v3.2M82 7.6v14.8M86 2.0v26.0M90 5.7v18.6M94 5.3v19.4M98 6.2v17.6M102 5.0v20.0M106 7.2v15.6M110 5.2v19.6M114 5.6v18.8M118 4.7v20.6M122 5.5v19.0M126 7.0v16.0M130 10.9v8.2M134 13.8v2.4M138 13.1v3.8M142 5.5v19.0M146 5.6v18.8M150 5.2v19.6M154 12.6v4.8M158 5.0v20.0M162 2.2v25.6M166 4.2v21.6M170 12.7v4.6M174 13.9v2.2M178 6.2v17.6M182 2.5v25.0M186 5.1v19.8M190 4.8v20.4M194 10.5v9.0M198 8.7v12.6M202 5.1v19.8M206 3.4v23.2M210 5.3v19.4M214 5.3v19.4M218 6.3v17.4M222 13.8v2.4"/></defs>
             <use href="#listen-trace" stroke="#bababc"/>
             <use href="#listen-trace" stroke="currentColor" class="listen-progress"/>
           </svg>
+          <span class="listen-time" data-i18n-ignore aria-hidden="true">0:11</span>
         </a>
-        <span class="listen-lines" role="status"><span data-at="1.65" hidden>AIFOREU Voice, guten Tag!</span><span data-at="4.027" hidden>Hallo, ich hab noch eine Frage zu meinem Auftrag.</span><span data-at="6.701" hidden>Ja, klar. Worum geht’s?</span><span data-at="8.735" hidden>Um die Lieferung. Kommt die noch diese Woche?</span><span data-at="11.009" hidden>Moment, ich geb Ihre Frage ans Service-Team weiter.</span></span>
+        <span class="listen-lines" aria-hidden="true"><span data-at="1.65" hidden>AIFOREU Voice, guten Tag!</span><span data-at="4.027" hidden>Hallo, ich hab noch eine Frage zu meinem Auftrag.</span><span data-at="6.701" hidden>Ja, klar. Worum geht’s?</span><span data-at="8.735" hidden>Um die Lieferung. Kommt die noch diese Woche?</span></span>
+        <span class="listen-transcript"><strong>Transkript</strong> <span>AIFOREU Voice, guten Tag!</span> <span>Hallo, ich hab noch eine Frage zu meinem Auftrag.</span> <span>Ja, klar. Worum geht’s?</span> <span>Um die Lieferung. Kommt die noch diese Woche?</span></span>
+        <div class="demo-line-slot" data-source-language="de" hidden>
+          <button type="button" class="browser-call" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.3 2.5a1.8 1.8 0 0 0-2.2-.7L3 2.7C1.7 3.3 1.4 4.5 1.7 6c1.5 8.3 8 14.8 16.3 16.3 1.5.3 2.7 0 3.3-1.3l.9-2.1a1.8 1.8 0 0 0-.7-2.2l-4.1-2.4a1.8 1.8 0 0 0-2.1.2l-1.8 1.6a15 15 0 0 1-5.6-5.6l1.6-1.8a1.8 1.8 0 0 0 .2-2.1z"/></svg>
+            <span>Selbst anrufen</span>
+          </button>
+        </div>
       </div>
-    </header>
+      <div class="delivery-stage">
+        <div class="delivery-stack">
+          <div class="delivery-sheet">
+            <h3><span data-i18n-ignore aria-hidden="true">📦</span> <span>Auftrag</span> 1042</h3>
+            <dl><dt>Wunschtermin</dt><dd>Donnerstag</dd></dl>
+            <fieldset>
+              <legend>Bestätigung aus dem Lager</legend>
+              <div class="delivery-choice">
+                <label><input type="radio" aria-controls="delivery-answer" name="warehouse" value="open" checked><span>Noch offen</span></label>
+                <label><input type="radio" aria-controls="delivery-answer" name="warehouse" value="confirmed"><span>Bestätigt</span></label>
+              </div>
+            </fieldset>
+            <div class="delivery-result" id="delivery-answer" aria-live="polite" aria-atomic="true">
+              <div class="delivery-open">
+                <strong><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M12 6.5V12L15.5 14"/></svg>Rückfrage ans Team</strong>
+                <p>„Könnt ihr im Lager klären, ob Auftrag 1042 bis Donnerstag ankommt?“</p>
+              </div>
+              <div class="delivery-confirmed">
+                <strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.3 13.2L9.1 18.4 20.3 5.2"/></svg>Antwort am Telefon</strong>
+                <p>„Ja, das Lager hat die Lieferung für Donnerstag bestätigt.“</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="home-field">
    <div class="cine-width">
@@ -268,22 +305,30 @@
  <p class="footer-wordmark" aria-hidden="true" data-i18n-ignore>AI<span class="wizard-perch">F<span class="wizard-wave" data-wizard="wave"><picture><img src="assets/wizard/wave.webp?v=5e54b87fc3aa" alt="" width="560" height="400" decoding="async" loading="lazy"></picture><video muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1" data-src="assets/wizard/wave.mp4?v=6c822edbca43"></video></span></span>OREU</p>
  <div class="wrap footer-bottom"><span>© 2026 AIFOREU GmbH</span><div><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="#cookie-auswahl" data-cookie-einstellungen hidden>Cookie-Einstellungen</a><a href="#inhalt">Nach oben ↑</a></div></div>
 </footer>
-<link rel="stylesheet" href="/assets/cookie-auswahl.v1.css?v=4bb0eb67d8a7">
+<link rel="stylesheet" href="/assets/cookie-auswahl.v1.css?v=9a24370b3ecd">
 <section id="cookie-auswahl" aria-labelledby="cookie-frage" data-source-language="de" hidden>
- <h2 id="cookie-frage" tabindex="-1"><span class="cookie-emoji" aria-hidden="true" data-i18n-ignore>🍪</span>Dürfen wir Statistik-Cookies verwenden?</h2>
- <h2 id="cookie-verwaltung" tabindex="-1" hidden>Ihre Cookie-Einstellungen</h2>
- <p>Mit Ihrer Zustimmung zählen wir Aufrufe unserer Produktseiten, gestartete Audio-Demos und wie oft die Terminwahl geöffnet wird.</p>
- <p class="cookie-hinweis">Cloudflare und GitHub können Anfragedaten in den USA verarbeiten. Sie können Ihre Einwilligung jederzeit widerrufen.</p>
+ <details>
+  <summary>
+   <span class="cookie-title" id="cookie-frage"><span class="cookie-emoji" aria-hidden="true" data-i18n-ignore>🍪</span>Statistik-Cookies erlauben?</span>
+   <span class="cookie-title" id="cookie-verwaltung" hidden>Ihre Cookie-Einstellungen</span>
+   <span class="cookie-more">Datenschutz</span>
+   <span class="cookie-purpose">Wir zählen Aufrufe von Produktseiten, gestartete Hörbeispiele und Klicks auf die Terminwahl.</span>
+  </summary>
+  <p class="cookie-hinweis">Cloudflare und GitHub können Anfragedaten in den USA verarbeiten. Sie können Ihre Einwilligung jederzeit widerrufen.</p>
+  <a class="cookie-details" href="/datenschutz.html#statistik">Datenschutzerklärung</a>
+ </details>
  <div class="cookie-aktionen"><button type="button" data-wahl="nein">Ablehnen</button><button type="button" data-wahl="ja">Statistik erlauben</button></div>
  <div class="cookie-aktionen" data-widerruf hidden><button type="button" data-wahl="nein">Einwilligung widerrufen</button><button type="button" data-schliessen>Schließen</button></div>
- <a class="cookie-details" href="/datenschutz.html#statistik">Details zum Datenschutz</a>
 </section>
 <script defer src="assets/welcome.js?v=a54fc74d036a"></script>
-<script defer src="/assets/cookie-auswahl.v1.js?v=e08854d8f9ee"></script>
+<script defer src="/assets/cookie-auswahl.v1.js?v=83ef90687a9c"></script>
 <script src="assets/navigation.js?v=93862acc1d81"></script>
-<script src="assets/page-film.js?v=cc0a3df5e465" defer></script><script src="assets/lu-schluss.js?v=18e1a972fd77" defer></script><script src="assets/wizard.js?v=1771a73f83ef" defer></script>
-<script defer src="assets/showcase.js?v=fee7ba262a22"></script>
-<script src="assets/order.js?v=3d50219f2a79" defer></script>
+<script src="assets/page-film.js?v=cc0a3df5e465" defer></script><script src="assets/lu-schluss.js?v=18e1a972fd77" defer></script><script src="assets/wizard.js?v=bb285047205f" defer></script>
+<script defer src="assets/showcase.js?v=64035e128f2c"></script>
+<script src="assets/order.js?v=92a928d45029" defer></script>
 <script type="module" src="/assets/ive/demo/approval.js?v=3b45df4f920c"></script>
+<script type="module">
+import('/voice/assets/gespraech/sprechzimmer.js?v=29e3248565dc').catch(() => {});
+</script>
 </body>
 </html>

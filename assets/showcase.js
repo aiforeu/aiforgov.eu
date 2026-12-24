@@ -136,18 +136,32 @@
     }
     frame=requestAnimationFrame(draw);
   }
-  cue.hidden=false;
-  cue.addEventListener('click',()=>{
-    if(document.activeElement!==cue)cue.focus({preventScroll:true});
+  const trigger=document.querySelector('.opening-example');
+  const controls=[cue,trigger].filter(Boolean);
+  for(const control of controls){
+    control.hidden=false;
+    control.addEventListener('click',showPreview);
+    control.addEventListener('keydown',event=>{
+      if(event.key!=='Escape'||!shown)return;
+      event.preventDefault();
+      closePreview();
+    });
+  }
+  if(trigger)document.querySelector('[data-discover]').hidden=true;
+  function expanded(value){
+    for(const control of controls)control.setAttribute('aria-expanded',String(value));
+  }
+  function showPreview(event){
+    event.currentTarget.focus({preventScroll:true});
     choose();
     shown=true;
     stage.toggleAttribute('data-choreography',!rest());
     stage.dataset.point='';
-    cue.setAttribute('aria-expanded','true');
+    expanded(true);
     updateCopy();
     refresh();
     sweep();
-  });
+  }
   function closePreview(){
     if(!shown)return;
     shown=false;
@@ -156,17 +170,12 @@
     preview.removeAttribute('data-ready');
     delete stage.dataset.preview;
     delete stage.dataset.point;
-    cue.setAttribute('aria-expanded','false');
+    expanded(false);
     refresh();updateCopy();
   }
   // The animation clock pauses offscreen. Let the last visible frame finish.
   preview.addEventListener('animationend',event=>{
     if(event.animationName==='follow-workflow'||event.animationName==='read-still')closePreview();
-  });
-  cue.addEventListener('keydown',event=>{
-    if(event.key!=='Escape'||!shown)return;
-    event.preventDefault();
-    closePreview();
   });
   if('IntersectionObserver' in window){
     new IntersectionObserver(entries=>{
