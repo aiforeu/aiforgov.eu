@@ -9,8 +9,9 @@ html:not([data-view="wizzi"]) .wizard-answer{display:none}
 .write{stroke-dasharray:1.02;stroke-dashoffset:0}
 @keyframes handwriting{from{stroke-dashoffset:1.02}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:no-preference){
- .ink.drawing .write{animation:handwriting var(--duration) linear calc(var(--delay) + var(--wait,0ms)) both}
-
+ /* The headline draws once on first paint, independently of Wizzi's video. */
+ .ink.drawing .write,#glas-head :is(.takes,.m-stroke) .write{
+   animation:handwriting var(--duration) linear calc(var(--delay) + var(--wait,0ms)) both}
 }
 /* Translucent navigation over the glass. */
 /* A continuous, satin top edge cut from the same sheet as the hero. */
@@ -53,7 +54,8 @@ html:not([data-design]):is([data-view=mix],[data-view=glas]) .global-header .glo
   .print{font-weight:353;font-variation-settings:"opsz" 48;letter-spacing:-.019em}
   .quiet-prefix{color:rgb(235 239 255 / .72)}
 }
-.takes{display:block;width:7.6em;margin:.115em 0 0 -.007em;transform:rotate(-.33deg);transform-origin:left center;--wait:210ms}
+#glas-head{--wait:180ms}
+.takes{display:block;width:7.6em;margin:.115em 0 0 -.007em;transform:rotate(-.33deg);transform-origin:left center}
 .glass-copy p{font:415 clamp(16px,1.22vw,20px)/1.43 var(--cine-sans);max-width:26em;letter-spacing:-.026em;margin:clamp(25px,3.8vh,53px) 0 0;color:#f7f8fd}
 .glass-actions{display:flex;align-items:center;gap:clamp(21px,2vw,36px);margin-top:clamp(24px,3.5vh,40px)}
 .glass-actions a,.study-foot a:not(.global-brand){display:inline-flex;align-items:center;gap:10px;min-height:46px;color:inherit;text-decoration:none;font:475 15px/1.3 var(--cine-sans);letter-spacing:-.029em}

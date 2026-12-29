@@ -36,9 +36,8 @@
 <link rel="stylesheet" href="/assets/phone.css?v=f90359f76f6b">
 <script defer src="/assets/sound-focus.js?v=775b5f2af3ca"></script>
 <link rel="stylesheet" href="/assets/praxis.css?v=6c4d39f5f5fd">
-<link rel="stylesheet" href="/assets/call-direct.css?v=5be6a5695f5e">
 <meta name="theme-color" content="#0e142f">
-<link rel="preload" href="/mix/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin><link id="glass-sheet" rel="preload" href="/mix/ribbed.webp" as="image" type="image/webp"><link rel="stylesheet" href="/mix/design.css?v=81ecf1f5d9e8"><script defer src="/mix/page.js?v=49aab227eee6"></script>
+<link rel="preload" href="/mix/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin><link id="glass-sheet" rel="preload" href="/mix/ribbed.webp" as="image" type="image/webp"><link rel="stylesheet" href="/mix/design.css?v=88c3bfca6f26"><script defer src="/mix/page.js?v=49aab227eee6"></script>
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/aiforeu-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/aiforeu-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=aiforeu">
@@ -109,28 +108,21 @@
   <div class="pickup-sound"><a class="button primary" href="/kontakt.html?thema=Telefonie#termin" data-source-language="de"><span class="team-faces" aria-hidden="true"><img src="/assets/people/michael-ramich-face-96.webp?v=4c1d1ea7a851" width="96" height="96" alt=""><img src="/assets/people/maximilian-schwarz-96.webp" width="96" height="96" alt=""></span>Demo buchen</a>
    <a class="button primary" data-continue-call="2" href="/workforce/desktop/?beispiel=lieferung" hidden>Auftrag prüfen</a>
    <a class="button primary" data-continue-call="0" href="/workforce/workflows/?beispiel=termin" hidden>Termin bestätigen</a>
+  </div>
+  <div class="call-samples">
    <button type="button" class="demo-play vc-sample" aria-describedby="pickup-topic">
     <svg class="pickup-bell" width="100" height="100" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-     <path class="pickup-handle" d="M37.4 28.5c2.1-.6 4.1.3 5.2 2.8l4.3 9.3c.9 1.8.4 4.1-1.1 5.5l-3.1 3c2.3 4 5.7 7.4 9.5 9.3l3.2-3c1.4-1.5 3.5-2 5.3-1.2l9 4.1c2.2 1 3.4 3.3 2.7 5.7l-1.2 4.3c-.7 2.7-3.4 4.3-6.1 4.1-19.4-1.9-35-17.5-37.3-36.5-.3-2.8 1.4-5.3 4-6z" fill="currentColor"/>
-     <g class="pickup-chime" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
-      <path d="M55 38a8.6 8.6 0 0 1 7 7"/><path d="M55 31a15.6 15.6 0 0 1 14 14"/><path d="M55 24a22.6 22.6 0 0 1 21 21"/>
-     </g>
+     <path class="sample-start" fill="currentColor" d="M25 10L91 50 25 90Z"/>
      <path class="pickup-pause" fill="currentColor" d="M37 33h9v34h-9zm17 0h9v34h-9z"/>
     </svg>
     <span class="demo-play-label pickup-hidden">Anruf anhören</span>
    </button>
-  </div>
   <div class="demo-tabs" role="group" id="pickup-topic" aria-label="Beispielgespräch auswählen">
    <button type="button" data-demo-scene="2" aria-pressed="true">Übergabe</button>
    <button type="button" data-demo-scene="0" aria-pressed="false">Termin</button>
    <button type="button" data-demo-scene="1" aria-pressed="false">Auskunft</button>
   </div>
-        <div class="demo-line-slot" data-source-language="de" hidden>
-          <button type="button" class="browser-call" aria-haspopup="dialog">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.3 2.5a1.8 1.8 0 0 0-2.2-.7L3 2.7C1.7 3.3 1.4 4.5 1.7 6c1.5 8.3 8 14.8 16.3 16.3 1.5.3 2.7 0 3.3-1.3l.9-2.1a1.8 1.8 0 0 0-.7-2.2l-4.1-2.4a1.8 1.8 0 0 0-2.1.2l-1.8 1.6a15 15 0 0 1-5.6-5.6l1.6-1.8a1.8 1.8 0 0 0 .2-2.1z"/></svg>
-            <span>Selbst anrufen</span>
-          </button>
-        </div>
+  </div>
   <div class="demo-stage" tabindex="0" role="log" aria-label="Gesprächsverlauf" aria-live="off" hidden>
    <ol class="demo-conversation"></ol>
   </div>
@@ -216,7 +208,5 @@
 </section>
 <script defer src="/assets/welcome.js?v=a54fc74d036a"></script>
 <script defer src="/assets/cookie-auswahl.v1.js?v=83ef90687a9c"></script>
-<!-- site-footer:end --><script src="assets/site.js?v=9230fbe59d09" defer></script><script src="assets/motion.js?v=09855ddfb81e" defer></script><!-- voice-series --><script src="/assets/voice-collection.js?v=2fd8e30df1ec" defer></script><!-- /voice-series --><script defer src="/assets/voice-light.js?v=cadc6d6f30d6"></script><script type="module">
-import('/voice/assets/gespraech/sprechzimmer.js?v=29e3248565dc').catch(() => {});
-</script>
+<!-- site-footer:end --><script src="assets/site.js?v=9230fbe59d09" defer></script><script src="assets/motion.js?v=09855ddfb81e" defer></script><!-- voice-series --><script src="/assets/voice-collection.js?v=2fd8e30df1ec" defer></script><!-- /voice-series --><script defer src="/assets/voice-light.js?v=cadc6d6f30d6"></script>
 </body></html>
