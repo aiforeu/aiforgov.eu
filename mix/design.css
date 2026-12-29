@@ -1605,7 +1605,7 @@ html[data-design] #landing-contact-title.m-accent .m-stroke{margin-inline:auto}
 html[data-design] #funding-title .m-stroke{color:var(--ice)}
 html[data-design] .blog-text .m-accent{--accent-size:clamp(29px,2.4vw,39px)}
 
-/* Only the homepage diffuses its edges. */
-html[data-page=home] .home-field,html[data-page=home] .project-reel{
+/* Keep the soft edges on the project reel only. */
+html[data-page=home] .project-reel{
   --fold:clamp(34px,4.7vw,85px);
   mask-image:linear-gradient(transparent,#000 var(--fold),#000 calc(100% - var(--fold)),transparent)}
