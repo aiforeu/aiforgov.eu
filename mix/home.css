@@ -174,12 +174,6 @@ html:not([data-design]):is([data-view=mix],[data-view=glas]) .global-header .glo
 /* A quiet proof section before the customer call. */
 #proof{text-align:center;padding:clamp(82px,8.4vw,145px) 0 clamp(78px,7vw,110px)}
 #proof h2{color:#151718;font:330 clamp(32px,3vw,53px)/1.08 var(--face);max-width:23em;text-wrap:balance;letter-spacing:-.035em;margin:0 auto}
-#proof ul{display:flex;list-style:none;padding:0;justify-content:space-between;align-items:center;gap:4.5%;margin:clamp(52px,5vw,95px) auto 0}
-#proof li{display:flex;align-items:center;justify-content:center;flex:1;min-width:0}
-#proof li:nth-child(3){flex:1.56}
-#proof img{display:block;width:100%;height:clamp(46px,4.2vw,72px);max-width:160px;object-fit:contain;filter:brightness(0);opacity:.61}
-#proof .trust-gdg{max-width:258px}
-#proof .trust-iotec{max-width:100px}
 #beispiel{scroll-margin-top:82px;padding:clamp(60px,8vw,148px) 0 0;border-top:1px solid #dfe0df}
 #beispiel .delivery-question{padding-top:0}
 #beispiel .delivery-question h2{font:320 clamp(45px,4.55vw,80px)/1.01 var(--face);letter-spacing:-.039em;color:var(--paper-text);text-wrap:balance}
@@ -198,20 +192,10 @@ html:not([data-design]):is([data-view=mix],[data-view=glas]) .global-header .glo
 .glass-copy p{text-wrap:balance}
 @media(max-width:910px){
   #proof{padding:76px 0}
-  #proof ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 32px}
-  #proof img{max-width:112px}
-  #proof .trust-gdg{max-width:182px}
   #beispiel .delivery-question h2{font-size:clamp(36px,5.1vw,48px)}
 }
 @media(max-width:700px){
   #proof h2{text-align:left;font-size:clamp(28px,6.8vw,40px);max-width:17em;margin:0}
-  #proof li:nth-child(3){order:4}
-  #proof li:nth-child(4){order:1}
-  #proof li:nth-child(5){order:2}
-  #proof .trust-iotec{max-width:72px}
-  #proof li:nth-child(6){order:3}
-  #proof img{height:38px}
-  #proof ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:35px 36px}
   #beispiel{padding-top:52px;scroll-margin-top:36px}
   #beispiel .delivery-question h2{font-size:clamp(36px,9vw,54px);max-width:14em;text-wrap:pretty}
   .study-foot{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding:23px 0}

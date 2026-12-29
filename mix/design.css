@@ -64,14 +64,36 @@ html{
   --ice:#b49aff;--paper-ink:#5136ef;--vanilla:#ffe392;--lilac:#e6c6ff;--scarlet:#f22232;--chalk:#fff4dc;
   --paint:var(--ice);--strip:0px}
 
-/* Use each organisation's own colour artwork, including the two previously white marks. */
-:is(#proof,.mix-logos) li{position:relative}
+/* One row of eight marks on wide screens, four or two on narrower ones. */
+:is(#proof ul,#referenzen .mix-logos){
+  display:grid;grid-template-columns:.94fr 1.15fr 1.85fr 1.1fr 1.18fr .8fr 1.16fr .64fr;
+  align-items:center;gap:32px clamp(20px,2.4vw,46px);
+  width:100%;max-width:none;list-style:none;padding:0;margin:0}
+#proof ul[role=list]{margin:clamp(52px,5vw,95px) auto 0}
+:is(#proof,#referenzen .mix-logos) li{
+  position:relative;display:flex;align-items:center;justify-content:center;min-width:0;height:auto;margin:0}
+:is(#proof,#referenzen .mix-logos) li img{
+  display:block;position:static;width:100%;height:clamp(48px,4vw,68px);
+  max-width:160px;max-height:none;object-fit:contain}
+:is(#proof,#referenzen .mix-logos) li img.trust-gdg{max-width:258px}
+:is(#proof,#referenzen .mix-logos) li img.trust-iotec{max-width:98px}
+:is(#proof,#referenzen .mix-logos) li img.trust-smartcityhouse{max-width:138px}
+/* TIEMANN's wordmark sits on an opaque red square. Retain its internal contrast. */
+.trust-tiemann{--rest-filter:grayscale(1) contrast(2.5)}
+@media(max-width:1150px){
+  :is(#proof ul,#referenzen .mix-logos){grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 4%}
+}
+@media(max-width:720px){
+  :is(#proof ul,#referenzen .mix-logos){grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 8%}
+  :is(#proof,#referenzen .mix-logos) li img{max-width:114px;height:44px}
+  :is(#proof,#referenzen .mix-logos) li img.trust-iotec{max-width:76px}
+}
 :is(#proof,.mix-logos) .brand-reveal{display:flex;align-items:center;justify-content:center;position:relative;
   width:100%;margin:0;padding:0;border:0;background:transparent;color:inherit;cursor:default;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :is(#proof,.mix-logos) .brand-reveal:focus-visible{outline:2px solid #152ba8;outline-offset:6px}
 :is(#proof,.mix-logos) .brand-reveal img{
-  transition:filter .25s ease,opacity .25s ease;filter:brightness(0);opacity:.61}
+  transition:filter .25s ease,opacity .25s ease;filter:var(--rest-filter,brightness(0));opacity:.61}
 :is(#proof,.mix-logos) .brand-reveal:is(:focus-visible,[aria-pressed=true]) img{
   filter:brightness(1);opacity:1}
 @media(hover:hover){
@@ -567,16 +589,6 @@ html[data-page=company] #partnerstimme figcaption :is(strong,span){font:520 15px
 html[data-page=company] #partnerstimme figcaption span{font-weight:420;font-size:14px;color:#55587a}
 html[data-page=company] #referenzen{margin-top:var(--tail);padding-top:var(--tail);border-top:1px solid var(--line);display:flex;flex-direction:column-reverse;gap:clamp(36px,4vw,72px);align-items:center}
 html[data-page=company] #referenzen .references-caption{color:var(--deep);margin:0;text-align:center;font:340 clamp(31px,3vw,54px)/1.13 var(--m-serif);letter-spacing:-.033em}
-html[data-page=company] #referenzen .mix-logos{
-  display:grid;grid-template-columns:1fr 1fr 1.7fr 1fr 1fr 1fr;gap:4%;align-items:center;
-  justify-content:center;width:100%;max-width:none;padding:0;margin:0}
-html[data-page=company] #referenzen .mix-logos li{display:flex;min-width:0;margin:0;align-items:center;justify-content:center}
-html[data-page=company] #referenzen .mix-logos li img{
-  display:block;position:static;height:clamp(44px,4.2vw,72px);max-width:160px;width:100%;object-fit:contain}
-html[data-page=company] #referenzen .mix-logos li img.trust-gdg{max-width:258px}
-html[data-page=company] #referenzen .mix-logos li img.trust-iotec{max-width:96px}
-html[data-page=company] #referenzen .mix-logos .brand-reveal:not(:is(:hover,:focus-visible,[aria-pressed=true])) img{opacity:.61;filter:brightness(0)}
-html[data-page=company] #referenzen .mix-logos .brand-reveal:is(:hover,:focus-visible,[aria-pressed=true]) img{filter:none;opacity:1}
 html[data-page=company] .company-funding{background:linear-gradient(115deg,#0a0c2cef,#0a0c2cb8),url(still-wide.jpg) center/cover;padding-block:var(--section);color:white}
 html[data-page=company] .company-funding h2{color:white;font:325 var(--middle)/1.05 var(--m-serif);letter-spacing:-.03em}
 html[data-page=company] .company-funding p{color:#ecedf7;font:420 var(--text)/1.55 var(--m-sans)}
@@ -589,7 +601,6 @@ html[data-page=company] .company-page-cta .team-faces{--avatar:clamp(36px,4.5vw,
  html[data-page=contact] .contact-booking .contact-person-link{max-width:none}
  html[data-page=contact] .project-contact-layout{gap:4%}
  html[data-page=company] .team-roster{gap:4%}
- html[data-page=company] #referenzen .mix-logos{grid-template-columns:repeat(3,1fr);gap:32px}
 }
 @media(max-width:760px){
  html[data-page=contact] body.studio-shell main .film-hero.m-stage .film-hero-copy,
@@ -605,10 +616,7 @@ html[data-page=company] .company-page-cta .team-faces{--avatar:clamp(36px,4.5vw,
  html[data-page=company] .team-person-copy .team-role{font-size:12px}
  html[data-page=company] #partnerstimme{align-items:flex-start}
  html[data-page=company] #partnerstimme blockquote p{font-size:18px;text-align:left;text-wrap:pretty}
- html[data-page=company] #referenzen .references-caption{text-align:left;font-size:29px}
- html[data-page=company] #referenzen .mix-logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 8%}
- html[data-page=company] #referenzen .mix-logos li img{max-width:114px;height:40px}
- html[data-page=company] #referenzen .mix-logos li img.trust-iotec{max-width:76px}
+ html[data-page=company] #referenzen .references-caption{text-align:left;text-wrap:balance;font-size:clamp(28px,6.8vw,40px);letter-spacing:-.035em}
  html[data-page=company] .company-page-cta .book-direct{gap:10px}
  html[data-page=contact] .project-contact-layout{display:grid;grid-template-columns:1fr;gap:32px}
  html[data-page=contact] .contact-booking .contact-booking-head{padding:25px;display:flex;align-items:flex-start;flex-direction:column}
