@@ -291,6 +291,30 @@ function makeActor(node,video) {
   let glass=null;
   try { glass=makeGlass(one('.glass-light'),one('#fragment').textContent); }
   catch(e) {console.warn('Glas im Standbildmodus',e.message)}
+  // Warm up the same light just before the workflow enters the viewport.
+  // makeGlass handles visibility, reduced motion and context loss after that.
+  const field=one('.home-field');
+  if(field&&glass&&!navigator.connection?.saveData){
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    const near=new IntersectionObserver(entries=>{
+      if(!entries.at(-1).isIntersecting||motion.matches)return;
+      near.disconnect();
+      motion.removeEventListener('change',observe);
+      const light=document.createElement('canvas');
+      light.className='workflow-light';
+      light.setAttribute('aria-hidden','true');
+      field.prepend(light);
+      try {
+        if(!makeGlass(light,one('#fragment').textContent))light.remove();
+      }catch{light.remove()}
+    },{rootMargin:'320px 0px'});
+    function observe(){
+      if(motion.matches)near.disconnect();
+      else near.observe(field);
+    }
+    motion.addEventListener('change',observe);
+    observe();
+  }
   const triggers=all('[aria-controls="spot"]');
   const examples=[
     ['Kalender','„Geht Donnerstag um 14:30 Uhr?“','Termin eingetragen','M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2Zm2-3v6m10-6v6M3 11h18m-14 5h4'],

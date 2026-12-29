@@ -544,8 +544,18 @@ html[data-page=home] #agentario-scene{margin:0 auto;width:100%;max-width:none;pa
 html[data-page=home] #produkte{padding:0;margin:0;background:white;overflow:visible}
 html[data-page=home] .cine-width{width:var(--measure);max-width:1560px;margin-inline:auto;padding-inline:0}
 html[data-page=home] .home-field{
+  position:relative;isolation:isolate;
   margin:var(--section) 0 0;padding:clamp(54px,6vw,112px) 0 var(--section);
-  background:linear-gradient(115deg,#080a30cb,#061424ad 53%,#0b0d3098),url(still-wide.jpg) 55% 52%/cover}
+  background:#080d26 url(still-wide.jpg) center/cover}
+html[data-page=home] .home-field>.workflow-light{
+  position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:0;pointer-events:none}
+html[data-page=home] .home-field::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(#05092222 36%,#05092288 70%,#05092296)}
+@media(max-width:900px){
+  html[data-page=home] .home-field{--glass-focus:.865;background-position:86.5% center}
+  html[data-page=home] .home-field::before{background:#05092259}
+}
 html[data-page=home] .home-field .ap-overview{background:none;gap:clamp(24px,4.2vw,80px);margin:0;padding:0;border:0}
 html[data-page=home] .home-field .ap-product{background:none;padding:0;border:0;border-radius:0;color:white}
 html[data-page=home] .home-field .ap-product h3{
@@ -569,13 +579,21 @@ html[data-page=home] .project-reel>.film-hero-media{position:absolute;inset:0;z-
 html[data-page=home] .project-reel>.film-hero-media :is(img,video,picture){width:100%;height:100%;object-fit:cover}
 html[data-page=home] .home-traffic{
   color:white;padding:var(--section) 0;min-height:clamp(465px,39vw,760px);display:flex;align-items:center;
-  background:linear-gradient(90deg,#101508cf,#0f180b62 62%,#1b260c58),linear-gradient(0deg,#0c10059e,transparent 71%);isolation:isolate}
+  background:none;isolation:isolate}
+/* Keep the open part of the aerial film in its original colours. */
+html[data-page=home] .home-traffic :is(.traffic-copy,.home-traffic-meta){
+  position:relative;text-shadow:0 1px 5px #0008}
+html[data-page=home] .home-traffic :is(.traffic-copy,.home-traffic-meta)::before{
+  content:"";position:absolute;inset:-46% -51%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse closest-side,#03060991 8%,#03060980 58%,transparent)}
+html[data-page=home] .home-traffic .home-traffic-secondary{
+  text-shadow:0 1px 3px #000b,0 1px 10px #0008}
 html[data-page=home] .home-traffic-layout{
   display:grid;grid-template-columns:1.28fr .78fr;gap:8%;align-items:end;justify-content:space-between}
 html[data-page=home] .home-traffic :is(h2,p,.traffic-copy p,.cine-link,.home-traffic-credit a){color:white}
 html[data-page=home] .home-traffic .home-traffic-funding{
   width:min(100%,358px);height:auto;max-width:100%;margin-top:11px;padding:0;
-  background:none;filter:none;border-radius:0}
+  background:none;filter:drop-shadow(0 1px 3px #000a);border-radius:0}
 html[data-page=home] .project-reel>.film-hero-media::after{display:none}
 html[data-page=home] .home-traffic .home-traffic-layout{padding-block:0;align-items:end}
 html[data-page=home] .home-traffic .traffic-copy{padding:0}
@@ -583,7 +601,7 @@ html[data-page=home] .home-traffic .traffic-copy h2{max-width:14ch;hyphens:manua
 html[data-page=home] .home-traffic .home-traffic-meta{gap:14px}
 html[data-page=home] .home-traffic .home-traffic-credit{font:400 12px/1.53 var(--m-mono);color:#edf2e2;letter-spacing:-.03em}
 html[data-page=home] .home-traffic .home-traffic-credit a{white-space:normal}
-html[data-page=home] .home-traffic .cine-button{background:white;color:var(--night);border-radius:2px}
+html[data-page=home] .home-traffic .cine-button{background:white;color:var(--night);border-radius:2px;text-shadow:none}
 html[data-page=home] .story-dawn{
   padding:0;background:#f8fbfb;color:var(--night);min-height:0;border:0;overflow:visible;display:flex;align-items:center;text-align:center}
 html[data-page=home] .story-dawn .story-dawn-copy{padding-block:var(--section)}
@@ -598,7 +616,6 @@ html[data-page=home] .story-dawn .story-dawn-foot a{color:inherit}
 @media(max-width:850px){
  html[data-page=home] .home-traffic-layout{grid-template-columns:1fr;gap:48px}
  html[data-page=home] .home-traffic .home-traffic-meta{justify-items:start;justify-self:start;text-align:left}
- html[data-page=home] .home-traffic{background:linear-gradient(110deg,#07092eb8,#08182870),linear-gradient(180deg,transparent 14%,#07082d8a)}
  html[data-page=home] .home-traffic-layout .home-traffic-meta{max-width:440px}
  html[data-page=home] .home-approach .chapter-heading{grid-template-columns:1fr;gap:16px}
 }
