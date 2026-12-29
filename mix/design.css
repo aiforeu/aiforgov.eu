@@ -1154,6 +1154,19 @@ html[data-page=platform] #root .platform-intro h1{max-width:100%;margin:0}
 html[data-page=platform] #root .platform-intro .wf-lead{margin:clamp(22px,2.4vw,36px) 0 0;max-width:26em}
 html[data-page=platform] #root .platform-intro .m-stroke{--hand-scale:.99em}
 html[data-page=platform] #root .platform-shot{margin:0;align-self:center;color:#fff}
+/* Keep the same waveform through the first spoken line and the reply. */
+.appointment-art .voice-print{
+  display:flex;align-items:center;justify-content:space-between;direction:ltr;pointer-events:none;
+  width:86%;height:55%}
+.appointment-art .voice-print i{
+  display:block;width:1.04%;height:max(1.05cqw,var(--height));border-radius:1cqw;
+  background:linear-gradient(180deg,#f3efff,#d1c2ff 20%,var(--ice) 54%,#8582f9 90%,#c2b9ff)}
+@media(prefers-reduced-motion:no-preference){
+  .appointment-art[data-part="0"] .voice-print i{
+    --peak:max(0,calc(1 - 7 * abs(var(--at) - var(--played,0))));
+    opacity:calc(.78 + var(--peak) * .22);
+    transform:scaleY(calc(.86 + var(--peak) * (.2 + var(--volume,.55) * .42)))}
+}
 html[data-page=platform] #root .appointment-art .book-paper{background:#fafbff;color:#15183b;border-radius:3px}
 html[data-page=platform] #root .platform-spoken{font:400 clamp(22px,2vw,34px)/1.26 var(--m-serif);color:white;letter-spacing:-.02em}
 html[data-page=platform] #root .platform-spoken small{font:400 13px/1.4 var(--m-mono);color:#ecedf7}
