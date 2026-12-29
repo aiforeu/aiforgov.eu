@@ -1154,28 +1154,48 @@ html[data-page=platform] #root .platform-intro h1{max-width:100%;margin:0}
 html[data-page=platform] #root .platform-intro .wf-lead{margin:clamp(22px,2.4vw,36px) 0 0;max-width:26em}
 html[data-page=platform] #root .platform-intro .m-stroke{--hand-scale:.99em}
 html[data-page=platform] #root .platform-shot{margin:0;align-self:center;color:#fff}
-/* Keep the same waveform through the first spoken line and the reply. */
+/* One audio player. Both the text action and the artwork control it. */
+.appointment-art .voice-toggle{
+  position:absolute;z-index:1;inset:9% 9%;width:82%;height:82%;padding:0;margin:0;
+  display:block;border:0;appearance:none;background:transparent;box-shadow:none;
+  color:#e4ddff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.appointment-art .voice-toggle:focus-visible{
+  outline:2px solid #e3dcff;outline-offset:6px;border-radius:4px}
 .appointment-art .voice-print{
-  display:flex;align-items:center;justify-content:space-between;direction:ltr;pointer-events:none;
-  width:86%;height:55%}
+  display:flex;align-items:center;justify-content:space-between;direction:ltr;
+  width:100%;height:53%;transform:translateY(23%)}
 .appointment-art .voice-print i{
-  display:block;width:1.04%;height:max(1.05cqw,var(--height));border-radius:1cqw;
-  background:linear-gradient(180deg,#f3efff,#d1c2ff 20%,var(--ice) 54%,#8582f9 90%,#c2b9ff)}
+  --near:max(0,calc(1 - 6 * abs(var(--at) - var(--pointer,-1))));
+  display:block;width:max(1.7px,.65%);height:max(.65cqw,var(--height));
+  border-radius:1cqw;background:linear-gradient(#faf7ff,#cabeff 58%,#ab90ff);
+  opacity:.88;transition:opacity .15s,transform .18s ease-out}
+.appointment-art .voice-toggle:is(:hover,:focus-visible) .voice-print i{
+  opacity:1;background:linear-gradient(#fff,#e2dbff 58%,#b5a2ff)}
+.appointment-art .voice-toggle:active .voice-print i{background:#fff}
 @media(prefers-reduced-motion:no-preference){
-  .appointment-art[data-part="0"] .voice-print i{
-    --peak:max(0,calc(1 - 7 * abs(var(--at) - var(--played,0))));
-    opacity:calc(.78 + var(--peak) * .22);
-    transform:scaleY(calc(.86 + var(--peak) * (.2 + var(--volume,.55) * .42)))}
+ .appointment-art[data-part="0"] .voice-print i{
+   --speak:0;transform:scaleY(calc(1 + .38 * var(--near) + var(--speak)))}
+ .appointment-art .voice-print i{animation:voice-wake .85s calc(.92s * var(--at)) ease-out both}
+ .appointment-art[data-part="0"] .voice-toggle:active .voice-print{transform:translateY(23%) scale(.99,.88)}
+ .appointment-film[data-playing="true"] .appointment-art[data-part="0"] .voice-print i{
+   --peak:max(0,calc(1 - 5 * abs(var(--at) - var(--played,0))));
+   --speak:calc(-.12 + .25 * var(--volume,0) + var(--peak) * (.28 + .54 * var(--volume,0)));
+   opacity:clamp(.65,calc(.68 + 12 * (var(--played,0) - var(--at))),1);
+   transition-duration:.08s}
+ .appointment-art[data-part="0"] .voice-print{transition:transform .23s ease-out}
+ .appointment-art[data-part="0"] .voice-print i:nth-child(3n){transition-duration:.13s}
+ .appointment-art[data-part="0"] .voice-print i:nth-child(3n + 1){transition-duration:.16s}
 }
+@keyframes voice-wake{0%,100%{scale:1}38%{scale:1 1.22}}
 html[data-page=platform] #root .appointment-art .book-paper{background:#fafbff;color:#15183b;border-radius:3px}
 html[data-page=platform] #root .platform-spoken{font:400 clamp(22px,2vw,34px)/1.26 var(--m-serif);color:white;letter-spacing:-.02em}
 html[data-page=platform] #root .platform-spoken small{font:400 13px/1.4 var(--m-mono);color:#ecedf7}
 html[data-page=platform] #root .platform-track{width:100%;padding-block:15px 28px;border-color:#fff6}
 html[data-page=platform] #root .platform-track button{font:460 14px/1.4 var(--m-sans);letter-spacing:-.02em;color:#e6e8f7}
-html[data-page=platform] #root .platform-track button[aria-current]{color:#fff}
+html[data-page=platform] #root .platform-track button:is([aria-pressed=true],:hover,:focus-visible){color:#fff}
 html[data-page=platform] #root .platform-track .platform-stroke{background:#a6b6ff}
-html[data-page=platform] #root .platform-track .platform-run{border:1px solid #fff8;border-radius:50%;font-size:20px}
-html[data-page=platform] #root .platform-track .platform-run:hover{background:#fff2}
+html[data-page=platform] #root .platform-track button[aria-pressed=false] .platform-stroke{background:#dce1ff52}
+html[data-page=platform] #root .platform-track button:is(:hover,:focus-visible) .platform-stroke{background:#fff}
 html[data-page=platform] #root .platform-intro .wf-link{display:inline-flex;align-items:center;gap:11px}
 html[data-page=platform] #root .platform-intro .wf-link .team-faces{--avatar:25px}
 /* Desktop and invoice demos. The working document stays white on ice. */
