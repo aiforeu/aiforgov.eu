@@ -1,12 +1,11 @@
 <!doctype html>
-<html lang="de">
+<html data-clean data-design="mix" data-page="lost" data-route="404" data-ink="eis" lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
   <base href="/">
   <title>Seite nicht gefunden – AIFOREU</title>
-  <link rel="icon" href="/assets/favicon-32.png">
   <link rel="stylesheet" href="/assets/wizard.css?v=97fdc92f2772">
   <style>
     * { box-sizing: border-box; }
@@ -35,16 +34,82 @@
       p { font-size: 1rem; margin-bottom: 1.4rem; }
     }
   </style>
+<link rel="stylesheet" href="/assets/navigation.css"><script defer src="/assets/navigation.js"></script><meta name="theme-color" content="#0e142f">
+<link rel="preload" href="/mix/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin><link id="glass-sheet" rel="preload" href="/mix/ribbed.webp" as="image" type="image/webp"><link rel="stylesheet" href="/mix/design.css?v=aeed0bc30bb6"><script defer src="/mix/page.js?v=49aab227eee6"></script>
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/aiforeu-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/aiforeu-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=aiforeu">
 </head>
 <body>
-  <header><a href="/" aria-label="AIFOREU Startseite"><img src="/assets/aiforeu-mark.svg" width="32" height="22" alt="">AIFOREU</a></header>
-  <main>
+<template id="mix-faces"><span class="team-faces" aria-hidden="true"><img src="/assets/people/michael-ramich-face-96.webp?v=4c1d1ea7a851" width="96" height="96" alt=""><img src="/assets/people/maximilian-schwarz-96.webp" width="96" height="96" alt=""></span></template><template id="mix-stage" data-stage="main"></template><svg id="mix-filters" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
+  <defs>
+    <!-- The stills and the film share this sRGB ramp. Keep neutral and warm areas untouched. -->
+    <filter id="mix-dye" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" values="0 .72 .28 0 0   0 .72 .28 0 0   0 .72 .28 0 0   0 0 0 1 0"/>
+      <feComponentTransfer result="fabric">
+        <feFuncR type="table" tableValues="0.00000 0.09412 0.27451 0.45490 0.58431 0.70588 0.82353 0.89412 0.94510 1.00000"/>
+        <feFuncG type="table" tableValues="0.00000 0.08235 0.21569 0.34902 0.50196 0.60392 0.79216 0.90196 0.95294 1.00000"/>
+        <feFuncB type="table" tableValues="0.00000 0.20784 0.46667 0.74118 0.87451 1.00000 1.00000 1.00000 1.00000 1.00000"/>
+      </feComponentTransfer>
+      <feColorMatrix in="SourceGraphic" result="cool" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0   -13 9.36 3.64 0 -.96"/>
+      <feComposite in="fabric" in2="cool" operator="in" result="dyed"/>
+      <feComposite in="dyed" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>
+</svg>
+<style>
+  :is(.ice-pose,.lost>img,[data-wizard] :is(video,img)),
+  :is(.post-pose,.post-delivery,.watch-wizzi img,.watch-wizzi canvas,.vc-light img,.vc-light canvas),
+  .wf-onward .wf-pass::before,
+  html[data-page=not-found] #root .uc-container::before,
+  html[data-page=not-found] #root .uc-container::after{filter:url("#mix-dye")!important}
+</style>
+
+
+  <a class="global-skip" href="#inhalt" data-source-language="de">Zum Inhalt springen</a>
+<header class="global-header" data-source-language="de">
+ <div class="global-header-inner">
+  <a class="global-brand" href="/index.html" aria-label="AIFOREU – Startseite"><img src="/assets/aiforeu-mark.svg" alt="" width="32" height="22"><span>AIFOREU</span></a>
+  <nav class="global-navigation" aria-label="Hauptnavigation" data-source-language="de">
+   <div class="nav-section" data-nav-section="agentario">
+    <a class="nav-overview" href="/workforce/">AIFOREU Workforce</a>
+    <details class="nav-disclosure" name="global-sections">
+     <summary><span class="nav-sr">AIFOREU Workforce</span> <span class="nav-sr">Menü</span><i aria-hidden="true"></i></summary>
+     <div class="nav-panel nav-panel-platform">
+      <div class="nav-links"><a href="/voice/" data-related="voice/" data-source-language="de">Telefonie</a><a href="/workforce/desktop/" data-source-language="de">Aufgabe zeigen</a><a href="/workforce/workflows/" data-related="workflow-beispiele.html" data-source-language="de">Workflows</a></div>
+      <div class="nav-links"><a href="/workforce/use-cases/" data-related="workforce/for/" data-related-alt="terminbeispiel.html">Einsatzfälle</a><a href="/workforce/security/">Sicherheit</a><a href="/workforce/compare/">Vergleich</a></div>
+     </div>
+    </details>
+   </div>
+   <div class="nav-section" data-nav-section="projects">
+    <a class="nav-overview" href="/projekte/">Projekte</a>
+    <details class="nav-disclosure" name="global-sections">
+     <summary><span class="nav-sr">Projekte</span> <span class="nav-sr">Menü</span><i aria-hidden="true"></i></summary>
+     <div class="nav-panel nav-panel-projects">
+      <div class="nav-links"><a href="/projekte/traffic/" data-related="pressemitteilung-ai4eu-traffic.html" data-i18n-ignore>AIFOREU Traffic</a><a href="/projekte/workforce/" data-source-language="de">Softwareentwicklung</a></div>
+     </div>
+    </details>
+   </div>
+   <a href="/unternehmen.html">Unternehmen</a>
+   <a href="/blog.html" data-related="blog-">Blog</a>
+  </nav>
+  <a class="global-contact" data-source-language="de" href="/kontakt.html?thema=AIFOREU%20Workforce#termin"><span class="team-faces" aria-hidden="true"><img src="/assets/people/michael-ramich-face-96.webp?v=4c1d1ea7a851" width="96" height="96" alt=""><img src="/assets/people/maximilian-schwarz-96.webp" width="96" height="96" alt=""></span>Demo buchen</a>
+  <span data-site-language-switch></span>
+  <button class="global-menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="global-menu" aria-haspopup="dialog"><span class="global-menu-lines" aria-hidden="true"><span></span><span></span></span></button>
+ </div>
+</header>
+<dialog class="global-menu" id="global-menu" aria-label="Hauptnavigation" data-source-language="de">
+ <div class="global-menu-top"><a class="global-brand" href="/index.html" aria-label="AIFOREU – Startseite"><img src="/assets/aiforeu-mark.svg" alt="" width="32" height="22"><span>AIFOREU</span></a><button class="global-menu-close" type="button" autofocus><span class="nav-sr">Schließen</span><span class="global-menu-lines" aria-hidden="true"><span></span><span></span></span></button></div>
+ <div class="global-menu-body"><div data-mobile-navigation></div><a class="global-menu-contact" data-source-language="de" href="/kontakt.html?thema=AIFOREU%20Workforce#termin"><span class="team-faces" aria-hidden="true"><img src="/assets/people/michael-ramich-face-96.webp?v=4c1d1ea7a851" width="96" height="96" alt=""><img src="/assets/people/maximilian-schwarz-96.webp" width="96" height="96" alt=""></span>Demo buchen</a></div>
+</dialog>
+
+  <main id="inhalt" tabindex="-1">
     <div class="note">
       <h1>Seite nicht gefunden</h1>
       <p>Unsere Angebote finden Sie auf der Startseite. Die Artikel zu KI und Automatisierung stehen in unserem <a href="/blog.html">Praxisblog</a>.</p>
       <a class="home" href="/">Zur Startseite</a>
     </div>
-    <div class="lost" data-wizard="lost" aria-hidden="true"><picture><img src="assets/wizard/lost.webp?v=57edc0b6f1fb" alt="" width="680" height="680" fetchpriority="high"></picture><video muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1" data-src="assets/wizard/lost.mp4?v=8f1c933511b8"></video></div>
+    <div class="lost" aria-hidden="true"><img src="/mix/wizzi-pose.webp" alt=""></div>
   </main>
   <script defer src="/assets/wizard.js?v=bb285047205f"></script>
 </body>

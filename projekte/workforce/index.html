@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de" data-source-language="de">
+<html data-clean data-design="mix" data-page="software" data-route="workforce" data-ink="eis" lang="de" data-source-language="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
+
 <title>Softwareentwicklung für Unternehmen – AIFOREU Workforce</title>
 <meta name="description" content="Wir passen AIFOREU Workforce an Ihre Abläufe an und verbinden sie mit der Software, die Ihr Team bereits nutzt.">
 <meta property="og:type" content="website">
@@ -12,13 +12,11 @@
 <meta property="og:locale" content="de_DE">
 <link rel="canonical" href="https://aiforgov.eu/projekte/workforce/">
 <meta property="og:url" content="https://aiforgov.eu/projekte/workforce/">
-<meta property="og:image" content="https://aiforgov.eu/assets/og-aiforeu.png">
+<meta property="og:image" content="https://aiforgov.eu/assets/aiforeu-workforce.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="AIFOREU">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="/assets/aiforeu-mark.svg">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts.css?v=5b9c99c4a9eb">
 <link rel="stylesheet" href="/assets/site.css?v=d3c6ccfb5f90">
 <link rel="stylesheet" href="/assets/brand-colors.css?v=7c7f5326cc4d">
@@ -31,8 +29,38 @@
 <script src="/assets/languages.js?v=83c98569cd0a" defer></script>
 <!-- shared-language:end -->
 <link rel="stylesheet" href="/assets/portfolio.css?v=cef3c779ebac">
+<meta name="theme-color" content="#0e142f">
+<link rel="preload" href="/mix/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin><link id="glass-sheet" rel="preload" href="/mix/ribbed.webp" as="image" type="image/webp"><link rel="stylesheet" href="/mix/design.css?v=aeed0bc30bb6"><script defer src="/mix/page.js?v=49aab227eee6"></script>
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/aiforeu-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/aiforeu-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=aiforeu">
 </head>
 <body class="projects-page film-page gray-room-page product-ui-page studio-shell">
+<template id="mix-faces"><span class="team-faces" aria-hidden="true"><img src="/assets/people/michael-ramich-face-96.webp?v=4c1d1ea7a851" width="96" height="96" alt=""><img src="/assets/people/maximilian-schwarz-96.webp" width="96" height="96" alt=""></span></template><template id="mix-stage" data-stage=".software-project &gt; header"></template><svg id="mix-filters" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
+  <defs>
+    <!-- The stills and the film share this sRGB ramp. Keep neutral and warm areas untouched. -->
+    <filter id="mix-dye" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" values="0 .72 .28 0 0   0 .72 .28 0 0   0 .72 .28 0 0   0 0 0 1 0"/>
+      <feComponentTransfer result="fabric">
+        <feFuncR type="table" tableValues="0.00000 0.09412 0.27451 0.45490 0.58431 0.70588 0.82353 0.89412 0.94510 1.00000"/>
+        <feFuncG type="table" tableValues="0.00000 0.08235 0.21569 0.34902 0.50196 0.60392 0.79216 0.90196 0.95294 1.00000"/>
+        <feFuncB type="table" tableValues="0.00000 0.20784 0.46667 0.74118 0.87451 1.00000 1.00000 1.00000 1.00000 1.00000"/>
+      </feComponentTransfer>
+      <feColorMatrix in="SourceGraphic" result="cool" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0   -13 9.36 3.64 0 -.96"/>
+      <feComposite in="fabric" in2="cool" operator="in" result="dyed"/>
+      <feComposite in="dyed" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>
+</svg>
+<style>
+  :is(.ice-pose,.lost>img,[data-wizard] :is(video,img)),
+  :is(.post-pose,.post-delivery,.watch-wizzi img,.watch-wizzi canvas,.vc-light img,.vc-light canvas),
+  .wf-onward .wf-pass::before,
+  html[data-page=not-found] #root .uc-container::before,
+  html[data-page=not-found] #root .uc-container::after{filter:url("#mix-dye")!important}
+</style>
+
+
 <a class="global-skip" href="#inhalt" data-source-language="de">Zum Inhalt springen</a>
 <header class="global-header" data-source-language="de">
  <div class="global-header-inner">
@@ -60,14 +88,14 @@
    <a href="/unternehmen.html">Unternehmen</a>
    <a href="/blog.html" data-related="blog-">Blog</a>
   </nav>
-  <a class="global-contact" data-source-language="de" href="/kontakt.html?thema=AIFOREU%20Workforce#termin">Demo buchen</a>
+  <a class="global-contact" data-source-language="de" href="/kontakt.html?thema=AIFOREU%20Workforce#termin"><span class="team-faces" aria-hidden="true"><img src="/assets/people/michael-ramich-face-96.webp?v=4c1d1ea7a851" width="96" height="96" alt=""><img src="/assets/people/maximilian-schwarz-96.webp" width="96" height="96" alt=""></span>Demo buchen</a>
   <span data-site-language-switch></span>
   <button class="global-menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="global-menu" aria-haspopup="dialog"><span class="global-menu-lines" aria-hidden="true"><span></span><span></span></span></button>
  </div>
 </header>
 <dialog class="global-menu" id="global-menu" aria-label="Hauptnavigation" data-source-language="de">
  <div class="global-menu-top"><a class="global-brand" href="/index.html" aria-label="AIFOREU – Startseite"><img src="/assets/aiforeu-mark.svg" alt="" width="32" height="22"><span>AIFOREU</span></a><button class="global-menu-close" type="button" autofocus><span class="nav-sr">Schließen</span><span class="global-menu-lines" aria-hidden="true"><span></span><span></span></span></button></div>
- <div class="global-menu-body"><div data-mobile-navigation></div><a class="global-menu-contact" data-source-language="de" href="/kontakt.html?thema=AIFOREU%20Workforce#termin">Demo buchen</a></div>
+ <div class="global-menu-body"><div data-mobile-navigation></div><a class="global-menu-contact" data-source-language="de" href="/kontakt.html?thema=AIFOREU%20Workforce#termin"><span class="team-faces" aria-hidden="true"><img src="/assets/people/michael-ramich-face-96.webp?v=4c1d1ea7a851" width="96" height="96" alt=""><img src="/assets/people/maximilian-schwarz-96.webp" width="96" height="96" alt=""></span>Demo buchen</a></div>
 </dialog>
 <main id="inhalt" tabindex="-1">
 
@@ -109,7 +137,7 @@
   <div class="footer-funding"><h2>Forschung &amp; Partner</h2><img src="/assets/eu-kofinanziert-white.png" alt="Kofinanziert von der Europäischen Union – Europa für Niedersachsen" width="1200" height="114" loading="lazy"><div class="footer-partners"><a class="footer-partner" href="https://www.transformit.eu/" aria-label="Partner transformIT europe"><img src="/assets/transformit-europe-white.png" alt="transformIT europe" width="551" height="158" loading="lazy"></a><a class="footer-partner footer-partner-iotec" href="https://iotec.de/"><img src="/assets/company/trust/iotec_white.svg" alt="iotec" width="283" height="142" loading="lazy"></a><a class="footer-partner footer-partner-tc" href="https://traffic-consult.com/"><img src="/assets/company/trust/traffic-consult-white.svg" alt="Möllenkamp Traffic Consult" width="120" height="30" loading="lazy"></a></div></div>
  </div>
  <p class="footer-wordmark" aria-hidden="true" data-i18n-ignore>AIFOREU</p>
- <div class="wrap footer-bottom"><span>© 2026 AIFOREU GmbH</span><div><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="#cookie-auswahl" data-cookie-einstellungen hidden>Cookie-Einstellungen</a><a href="#inhalt">Nach oben ↑</a></div></div>
+ <div class="wrap footer-bottom"><span>© 2026 AIFOREU GmbH</span><div><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><span data-site-language-switch></span><a href="#cookie-auswahl" data-cookie-einstellungen hidden>Cookie-Einstellungen</a><a href="#inhalt">Nach oben ↑</a></div></div>
 </footer>
 <link rel="stylesheet" href="/assets/cookie-auswahl.v1.css?v=9a24370b3ecd">
 <section id="cookie-auswahl" aria-labelledby="cookie-frage" data-source-language="de" hidden>
